@@ -2,7 +2,7 @@
 import { Theme } from "./Theme";
 import { GitHubMark, Icon } from "./Icons";
 import { reportJson } from "./discovery";
-import { TASKS, TIMEOUT_S, agentModelEvidence, anchorAttempts, anchorEvidence, anchorInterruption, catalogue, type Entry } from "./results";
+import { OYA_RERUN, TASKS, TIMEOUT_S, agentModelEvidence, anchorAttempts, anchorEvidence, anchorInterruption, catalogue, type Entry } from "./results";
 import { Results } from "./view";
 
 const REPOSITORY = "https://github.com/oya-browser/browserwars";
@@ -51,7 +51,7 @@ function Method({ entries }: { entries: Entry[] }) {
       <p>Shared agent uses one agent across hosts.</p>
       {model && <p>Both agent studies requested <code>{model.requested}</code>.{" "}
         <a href="https://aistudio.google.com/docs/changelog#10-08-2026">Google automatically routes these requests</a> to <code>{model.reported}</code>.
-        In the original December 16 studies, the Gemini API reported that version for all {model.passed} passing attempts.
+        In the original December 16 studies and Oya’s December 20 rerun, the Gemini API reported that version for all {model.passed} passing attempts.
         In Own agents and replay, the version applies only to the shared step that reads the final answer.
         Navigation models are reported separately where available.</p>}
       <p>Same script measures handover, first page, script execution, command latency and estimated cost without a model.</p>
@@ -60,6 +60,10 @@ function Method({ entries }: { entries: Entry[] }) {
       <p>The December 16 study completed all {TASKS} WebArena Verified 1.2.3 shopping_admin tasks in one run. Each attempt got a
         fresh signed-in session, {TIMEOUT_S} seconds and the official grader. Browser Use was also told to use its extract action.
         First-run scores use all {TASKS} tasks.</p>
+      <p>Oya’s results in this study are from a later run. After Oya {OYA_RERUN.release} changed how it saves and replays
+        playbooks, Oya was run again by itself on December 20 with the same tasks, time limit and grader. The other
+        hosts were not run again, so their results are still from December 16. Oya’s December 16 results were 10 of 20
+        first runs and 6 of 10 replays.</p>
       <p>For N+1, the denominator is that host’s first-run passes. Each pass gets one chance to repeat the same task
         in a fresh signed-in session. Only a saved workflow that passes the grader with zero navigation model calls counts.
         Failed first runs never count as replay misses. Hosts without paired replays receive no rank.</p>

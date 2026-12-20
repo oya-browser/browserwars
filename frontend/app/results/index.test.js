@@ -3,6 +3,7 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import native from "./native.json";
+import oyaRerun from "./oya-rerun.json";
 import anchor from "./anchor-native.json";
 import script from "./script.json";
 import earlier from "./script-earlier.json";
@@ -71,7 +72,7 @@ describe("studies", () => {
 
   test("each native value is the evidence's own", () => {
     for (const slug of ["browser-use", "browserbase", "oya"]) {
-      const { first, replay } = native.native[slug];
+      const { first, replay } = (slug === "oya" ? oyaRerun : native).native[slug];
       expect(cell(nativeStudy, slug, "firstPassed")).toEqual({ value: first.passed, text: `${first.passed}/${TASKS}` });
       expect(cell(nativeStudy, slug, "replayPassed").value).toBe(replay.passed / first.passed * 100);
       expect(cell(nativeStudy, slug, "replayMisses").text).toBe(String(first.passed - replay.passed));
@@ -79,7 +80,7 @@ describe("studies", () => {
       expect(cell(nativeStudy, slug, "firstTime").text).toBe(`${seconds(first.completion_ms)} (${first.passed} runs)`);
       expect(cell(nativeStudy, slug, "firstTokens").text).toBe(`${tokens(first.input, first.output)} (${first.passed} runs)`);
     }
-    const { replay } = native.native.oya;
+    const { replay } = oyaRerun.native.oya;
     expect(cell(nativeStudy, "oya", "replayTime").text).toBe(`${seconds(replay.completion_ms)} (${replay.passed} runs)`);
     expect(cell(nativeStudy, "oya", "replayCalls").text).toBe(`0 in ${replay.passed} runs`);
   });
@@ -113,7 +114,7 @@ describe("studies", () => {
   });
 
   test("the current run never inherits a previous interruption", () => {
-    expect(nativeStudy.runs).toEqual(native.runs);
+    expect(nativeStudy.runs).toEqual([...native.runs, ...RUNS.rerun]);
     expect(nativeStudy.caveat.includes("Task 183 was rerun")).toBe(native.discarded.length > 0);
     expect(native.tasks.length).toBe(20);
     expect(new Set(native.tasks).size).toBe(20);
@@ -184,9 +185,9 @@ describe("sort", () => {
 
 describe("evidence copies", () => {
   const source = (name) => join(import.meta.dir, "../../../bench/hosts/runs", RUNS[name].join("+"),
-    name === "native" && RUNS.native.length === 1 ? "aggregate.json" : "summary.json");
+    ["native", "rerun"].includes(name) && RUNS[name].length === 1 ? "aggregate.json" : "summary.json");
   // runs/ is not in git, so this only checks a machine that holds the evidence.
-  for (const [name, copy] of [["native", native], ["script", script], ["interrupted", interrupted]]) {
+  for (const [name, copy] of [["native", native], ["rerun", oyaRerun], ["script", script], ["interrupted", interrupted]]) {
     test.skipIf(!existsSync(source(name)))(`the ${name} copy is unchanged from its evidence`, () => {
       expect(copy).toEqual(JSON.parse(readFileSync(source(name), "utf8")));
     });

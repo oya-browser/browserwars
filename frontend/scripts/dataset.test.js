@@ -42,7 +42,8 @@ test("missing replays are distinct from measured zero and ties share a rank", ()
   expect(row("native", "replayPassed", "Anchor Browser")).toMatchObject({
     rank: null, value: null, observed_from: "2026-12-18", note: "No paired replays for 9 passes",
   });
-  for (const host of ["Browser Use", "Browserbase"]) expect(row("native", "firstPassed", host).rank).toBe(1);
+  expect(row("native", "firstPassed", "Oya")).toMatchObject({ rank: 1, observed_from: "2026-12-20", observed_to: "2026-12-20" });
+  for (const host of ["Browser Use", "Browserbase"]) expect(row("native", "firstPassed", host).rank).toBe(2);
   expect(row("concurrency", "time", "Oya").rank).toBeNull();
 });
 

@@ -110,7 +110,7 @@ test("nothing on the page calls a winner or singles out a host", () => {
 test("the first run uses all 20 tasks and replay uses each host’s first-run passes", () => {
   const panel = section("native");
   const table = panel.split("<tbody>")[1].split("</tbody>")[0];
-  for (const grade of ["6/10 (60%)", "1/11 (9.1%)", "0/11 (0%)"]) {
+  for (const grade of ["13/14 (92.9%)", "1/11 (9.1%)", "0/11 (0%)"]) {
     expect(panel.split("</figure>")[1]).toContain(grade);
     expect(table).toContain(grade);
   }
@@ -140,7 +140,7 @@ test("the methodology separates the requested Gemini ID from the version reporte
   expect(method).toContain("Both agent studies requested <code>gemini-3.5-flash</code>");
   expect(method).toContain('href="https://aistudio.google.com/docs/changelog#10-08-2026"');
   expect(method).toContain("to <code>gemini-3.6-flash</code>");
-  expect(method).toContain("all 45 passing attempts");
+  expect(method).toContain("all 56 passing attempts");
   expect(method).toContain("only to the shared step that reads the final answer");
   expect(method).toContain("for navigation in");
   expect(method).toContain("Two startup requests failed before the agent reached the prepared page.");
@@ -153,7 +153,7 @@ test("a measured zero keeps an empty track; a host with no number gets words and
   expect(chart.match(/class="bar/g)).toHaveLength(2);
   expect(chart.match(/class="track"/g)).toHaveLength(3);
   expect(chart).toContain(">0/11 (0%)<");
-  expect(chart).toContain("width:60%");
+  expect(chart).toContain(`width:${13 / 14 * 100}%`);
   expect(chart).not.toContain("width:100%");
   expect(chart.match(/>Not offered</g)).toHaveLength(2);
   expect(chart).toContain("Higher is better");
@@ -220,8 +220,8 @@ test("the native comparison and table keep standalone demonstrations outside N+1
     expect(pick).toContain(`<dd>${label}</dd>`);
     expect(row).toContain(`<td>${label}</td>`);
   }
-  expect(pick).toContain("<dt>N+1 replay pass rate</dt><dd>No paired replays for 9 passes</dd><dd>6/10 (60%)</dd>");
-  expect(pick).toContain("<dt>Replay misses</dt><dd>No paired replays</dd><dd>4</dd>");
+  expect(pick).toContain("<dt>N+1 replay pass rate</dt><dd>No paired replays for 9 passes</dd><dd>13/14 (92.9%)</dd>");
+  expect(pick).toContain("<dt>Replay misses</dt><dd>No paired replays</dd><dd>1</dd>");
   expect(row + pick).not.toMatch(/Pilot|15\.676 s|0\/9|Not measured/);
   expect(html).not.toContain("no integration for Anchor Browser");
   expect(html).not.toContain("Not offered. Anchor Browser");

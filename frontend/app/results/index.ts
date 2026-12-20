@@ -1,5 +1,6 @@
 // Published studies, read from unchanged copies of their evidence summaries, as metrics per host.
 import native from "./native.json";
+import oyaRerun from "./oya-rerun.json";
 import anchor from "./anchor-native.json";
 import automation from "./anchor-automation.json";
 import { automationPilot } from "./automation";
@@ -31,13 +32,13 @@ export function anchorInterruption({ outcome, task }: NonNullable<typeof anchor.
  * Public summaries come from the listed folders under bench/hosts/runs.
  * The native aggregator retains every completed task without exposing private attempts.
  */
-export const RUNS = { ...ARCHIVE, native: native.runs, script: ["20261216T200348532213Z"], interrupted: ["20261215T170233393763Z"], earlier: ["20261215T154043032167Z"] };
+export const RUNS = { ...ARCHIVE, native: native.runs, rerun: oyaRerun.runs, script: ["20261216T200348532213Z"], interrupted: ["20261215T170233393763Z"], earlier: ["20261215T154043032167Z"] };
 
 /** Count graded passes across the two verified studies without exposing individual attempt records. */
 export function agentModelEvidence() {
   const model = verifiedAgentModel(RUNS);
   if (!model) return null;
-  const own = Object.values(native.native).reduce((total, h) => total + h.first.passed + (h.replay.passed ?? 0), 0);
+  const own = Object.values({ ...native.native, oya: oyaRerun.native.oya }).reduce((total, h) => total + h.first.passed + (h.replay.passed ?? 0), 0);
   const shared = Object.values(baseline.providers).reduce((total, h) => total + h.passed, 0);
   return { ...model, passed: own + shared };
 }
@@ -78,8 +79,21 @@ type ScriptHost = {
 };
 
 const anchorPilot = automationPilot(automation);
+/**
+ * Oya's rows come from a later run of Oya alone, after a release that changed its results. The other hosts were
+ * not run again, so the report says which day and release each side is from wherever the numbers appear.
+ */
+export const OYA_RERUN = { run: oyaRerun.runs[0], day: oyaRerun.day, release: "v1.0.398" };
+if (oyaRerun.runs.length !== 1 || oyaRerun.rounds !== native.rounds || oyaRerun.timeout_s !== native.timeout_s ||
+    oyaRerun.discarded.length || String(oyaRerun.tasks) !== String(native.tasks)) {
+  throw new Error("The Oya rerun must cover the same tasks, rounds and time limit as the original native study.");
+}
+const longDate = (day: string) => new Date(day).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+const rerunNote = `Oya was run again by itself on ${longDate(OYA_RERUN.day)} on ${OYA_RERUN.release}, on the same ${native.tasks.length} tasks. ` +
+  `The other hosts’ results are from ${longDate(native.day)}.`;
 const hosts: Record<string, NativeHost> = {
   ...native.native,
+  oya: oyaRerun.native.oya,
   anchor: { mechanism: "No workflow saved", first: anchor.first, replay: anchor.replay },
 };
 const anchorSample = completeAnchor(anchor, native, verifiedAgentModel(RUNS));
@@ -221,8 +235,10 @@ export function studies(): Study[] {
         ` ${anchorNote}` +
         " Those runs used Perform Web Task without workflow capture. No saved workflows were available for N+1." +
         (native.discarded.length ? " Task 183 was rerun after an interruption." : "") +
-        placementNote(RUNS.native[0], native.native.oya.blocks + native.native.oya.generated), runs: RUNS.native,
-      intro: `${TASKS} tasks, one round each, ${TIMEOUT_S} seconds per run. N+1 measures how often a first-run success repeats without an LLM navigating the browser.`,
+        ` ${rerunNote}` +
+        placementNote(OYA_RERUN.run, oyaRerun.native.oya.blocks + oyaRerun.native.oya.generated),
+      runs: [...RUNS.native, OYA_RERUN.run],
+      intro: `${TASKS} tasks, one round each, ${TIMEOUT_S} seconds per run. N+1 measures how often a first-run success repeats without an LLM navigating the browser. ${rerunNote}`,
       metrics: NATIVE_METRICS, hosts: alphabetical(Object.keys(hosts)).map(nativeRow), automation: anchorPilot },
     { id: "script", group: "Browser infrastructure", status: "Measured", day: evidenceDay(RUNS.script[0]),
       label: "Same script", title: "Same script",

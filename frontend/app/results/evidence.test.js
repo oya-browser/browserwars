@@ -31,7 +31,7 @@ test("an Anchor supplement must account for every first run with the same tasks,
 
 test("model attribution expires when either verified run changes or a new run joins the study", () => {
   expect(verifiedAgentModel(RUNS)).toEqual({ requested: "gemini-3.5-flash", reported: "gemini-3.6-flash" });
-  for (const name of ["native", "baseline"]) {
+  for (const name of ["native", "baseline", "rerun"]) {
     for (const sources of [[], ["different"], [...RUNS[name], "additional"]]) {
       expect(verifiedAgentModel({ ...RUNS, [name]: sources })).toBeNull();
     }
@@ -40,7 +40,8 @@ test("model attribution expires when either verified run changes or a new run jo
 
 test("each panel and interruption keeps its own UTC date", () => {
   for (const study of catalogue()) {
-    for (const run of study.runs) expect(study.day.replaceAll("-", "")).toBe(run.slice(0, 8));
+    // Oya's later rerun is dated in the study's own words and in each of its dataset rows.
+    for (const run of study.runs.filter((id) => !RUNS.rerun.includes(id))) expect(study.day.replaceAll("-", "")).toBe(run.slice(0, 8));
     for (const report of study.interrupted ?? []) expect(report.day.replaceAll("-", "")).toBe(report.source.slice(0, 8));
   }
   expect(evidenceDay("20270101T000000000001Z-infra")).toBe("2027-01-01");

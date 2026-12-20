@@ -1,6 +1,6 @@
 // Export only fields already visible in the public report. No directory or environment discovery.
 import { mkdir, writeFile } from "node:fs/promises";
-import { anchorEvidence, catalogue, ranked, type HostRow, type Metric, type Study } from "../app/results";
+import { anchorEvidence, catalogue, OYA_RERUN, ranked, type HostRow, type Metric, type Study } from "../app/results";
 import { HOME } from "../app/discovery";
 
 const OUTPUT = new URL("../../data/", import.meta.url);
@@ -11,9 +11,10 @@ const PUBLISHER = "Oya Browser publishes BrowserWars and is one of the hosts tes
 
 function dates(study: Study, host: HostRow) {
   const anchor = study.id === "native" && host.slug === "anchor";
+  const rerun = study.id === "native" && host.slug === "oya";
   return {
-    observed_from: anchor ? DATES[0] : study.day,
-    observed_to: anchor ? DATES.at(-1) : study.day,
+    observed_from: anchor ? DATES[0] : rerun ? OYA_RERUN.day : study.day,
+    observed_to: anchor ? DATES.at(-1) : rerun ? OYA_RERUN.day : study.day,
   };
 }
 

@@ -7,10 +7,11 @@
       "title": "Own agents and replay",
       "group": "Agent browsers",
       "day": "2026-12-16",
-      "method": "20 tasks, one round each, 120 seconds per run. N+1 measures how often a first-run success repeats without an LLM navigating the browser.",
-      "limitations": "Diagnostic · One round per task. Provider regions are unverified. Anchor Browser ran separately on December 18, 2026 using the same 20 tasks. Those runs used Perform Web Task without workflow capture. No saved workflows were available for N+1. Oya v1.0.385 starts · 30 warm · 0 Daytona · 0 unverified.",
+      "method": "20 tasks, one round each, 120 seconds per run. N+1 measures how often a first-run success repeats without an LLM navigating the browser. Oya was run again by itself on December 20, 2026 on v1.0.398, on the same 20 tasks. The other hosts’ results are from December 16, 2026.",
+      "limitations": "Diagnostic · One round per task. Provider regions are unverified. Anchor Browser ran separately on December 18, 2026 using the same 20 tasks. Those runs used Perform Web Task without workflow capture. No saved workflows were available for N+1. Oya was run again by itself on December 20, 2026 on v1.0.398, on the same 20 tasks. The other hosts’ results are from December 16, 2026.",
       "runs": [
-        "20261216T230610083662Z"
+        "20261216T230610083662Z",
+        "20261220T103642044766Z"
       ],
       "source": "https://browserwars.ai/#native",
       "metrics": [

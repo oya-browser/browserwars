@@ -6,6 +6,5 @@
   "20261216T201229390745Z-infra": { "warm": 1, "daytona": 1, "unverified": 0 },
   "20261216T201408213399Z-infra": { "warm": 1, "daytona": 0, "unverified": 0, "release": "v1.0.385" },
   "20261216T205846989134Z": { "warm": 1, "daytona": 0, "unverified": 0, "release": "v1.0.385" },
-  "20261216T210806028489Z": { "warm": 11, "daytona": 0, "unverified": 0, "release": "v1.0.385" },
-  "20261216T230610083662Z": { "warm": 30, "daytona": 0, "unverified": 0, "release": "v1.0.385" }
+  "20261216T210806028489Z": { "warm": 11, "daytona": 0, "unverified": 0, "release": "v1.0.385" }
 }

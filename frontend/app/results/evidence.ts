@@ -19,9 +19,10 @@ type AnchorSample = NativeSample & {
 };
 
 /** Plans record the request and passing attempts record the response version. Recheck both on refresh. */
-export function verifiedAgentModel({ native, baseline }: { native: string[]; baseline: string[] }) {
+export function verifiedAgentModel({ native, baseline, rerun }: { native: string[]; baseline: string[]; rerun: string[] }) {
   if (native.length !== 1 || native[0] !== "20261216T230610083662Z" ||
-      baseline.length !== 1 || baseline[0] !== "20261216T205846989134Z") return null;
+      baseline.length !== 1 || baseline[0] !== "20261216T205846989134Z" ||
+      rerun.length !== 1 || rerun[0] !== "20261220T103642044766Z") return null;
   return { requested: "gemini-3.5-flash", reported: "gemini-3.6-flash" };
 }
 

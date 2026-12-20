@@ -3,11 +3,11 @@ native,2026-12-18,2026-12-18,Anchor Browser,saves,Saves as,No workflow saved,,,,
 native,2026-12-16,2026-12-16,Browser Use,saves,Saves as,Workflow definition,,,,,false,Workflow definition,none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Browserbase,saves,Saves as,Action cache,,,,,false,Action cache,none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Kernel,saves,Saves as,Not offered,,,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
-native,2026-12-16,2026-12-16,Oya,saves,Saves as,Generated Playwright,,,,,false,Generated Playwright,none,,https://browserwars.ai/#native
+native,2026-12-20,2026-12-20,Oya,saves,Saves as,Generated Playwright,,,,,false,Generated Playwright,none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Steel,saves,Saves as,Not offered,,,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
-native,2026-12-16,2026-12-16,Browser Use,firstPassed,First run passed,11/20,11,tasks,11,20,false,,higher,1,https://browserwars.ai/#native
-native,2026-12-16,2026-12-16,Browserbase,firstPassed,First run passed,11/20,11,tasks,11,20,false,,higher,1,https://browserwars.ai/#native
-native,2026-12-16,2026-12-16,Oya,firstPassed,First run passed,10/20,10,tasks,10,20,false,,higher,3,https://browserwars.ai/#native
+native,2026-12-20,2026-12-20,Oya,firstPassed,First run passed,14/20,14,tasks,14,20,false,,higher,1,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browser Use,firstPassed,First run passed,11/20,11,tasks,11,20,false,,higher,2,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browserbase,firstPassed,First run passed,11/20,11,tasks,11,20,false,,higher,2,https://browserwars.ai/#native
 native,2026-12-18,2026-12-18,Anchor Browser,firstPassed,First run passed,9/20,9,tasks,9,20,false,,higher,4,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Kernel,firstPassed,First run passed,Not offered,,tasks,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,higher,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Steel,firstPassed,First run passed,Not offered,,tasks,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,higher,,https://browserwars.ai/#native
@@ -15,21 +15,21 @@ native,2026-12-18,2026-12-18,Anchor Browser,firstMisses,First run misses,"9 time
 native,2026-12-16,2026-12-16,Browser Use,firstMisses,First run misses,"5 timed out, 2 wrong answers, 1 extraction failure, 1 test site error",,,,,false,"5 timed out, 2 wrong answers, 1 extraction failure, 1 test site error",none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Browserbase,firstMisses,First run misses,"4 wrong answers, 3 timed out, 1 generation failed, 1 test site error",,,,,false,"4 wrong answers, 3 timed out, 1 generation failed, 1 test site error",none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Kernel,firstMisses,First run misses,Not offered,,,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
-native,2026-12-16,2026-12-16,Oya,firstMisses,First run misses,"8 timed out, 1 extraction failure, 1 wrong answer",,,,,false,"8 timed out, 1 extraction failure, 1 wrong answer",none,,https://browserwars.ai/#native
+native,2026-12-20,2026-12-20,Oya,firstMisses,First run misses,"4 timed out, 1 wrong answer, 1 test site error",,,,,false,"4 timed out, 1 wrong answer, 1 test site error",none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Steel,firstMisses,First run misses,Not offered,,,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
 native,2026-12-18,2026-12-18,Anchor Browser,firstTime,"Median time, passed first runs",40.8 s (9 runs),,,,,false,40.8 s (9 runs),none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Browser Use,firstTime,"Median time, passed first runs",80.9 s (11 runs),,,,,false,80.9 s (11 runs),none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Browserbase,firstTime,"Median time, passed first runs",76.7 s (11 runs),,,,,false,76.7 s (11 runs),none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Kernel,firstTime,"Median time, passed first runs",Not offered,,,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
-native,2026-12-16,2026-12-16,Oya,firstTime,"Median time, passed first runs",42.4 s (10 runs),,,,,false,42.4 s (10 runs),none,,https://browserwars.ai/#native
+native,2026-12-20,2026-12-20,Oya,firstTime,"Median time, passed first runs",44.4 s (14 runs),,,,,false,44.4 s (14 runs),none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Steel,firstTime,"Median time, passed first runs",Not offered,,,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
 native,2026-12-18,2026-12-18,Anchor Browser,firstTokens,"Median tokens, passed first runs",Unmeasured (9 runs),,,,,false,Unmeasured (9 runs),none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Browser Use,firstTokens,"Median tokens, passed first runs","73,703 + 8,018 (11 runs)",,,,,false,"73,703 + 8,018 (11 runs)",none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Browserbase,firstTokens,"Median tokens, passed first runs","164,315 + 287 (11 runs)",,,,,false,"164,315 + 287 (11 runs)",none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Kernel,firstTokens,"Median tokens, passed first runs",Not offered,,,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
-native,2026-12-16,2026-12-16,Oya,firstTokens,"Median tokens, passed first runs","75,834 + 158 (10 runs)",,,,,false,"75,834 + 158 (10 runs)",none,,https://browserwars.ai/#native
+native,2026-12-20,2026-12-20,Oya,firstTokens,"Median tokens, passed first runs","95,267 + 284 (14 runs)",,,,,false,"95,267 + 284 (14 runs)",none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Steel,firstTokens,"Median tokens, passed first runs",Not offered,,,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
-native,2026-12-16,2026-12-16,Oya,replayPassed,N+1 replay pass rate,6/10 (60%),60,%,6,10,false,,higher,1,https://browserwars.ai/#native
+native,2026-12-20,2026-12-20,Oya,replayPassed,N+1 replay pass rate,13/14 (92.9%),92.85714285714286,%,13,14,false,,higher,1,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Browserbase,replayPassed,N+1 replay pass rate,1/11 (9.1%),9.090909090909092,%,1,11,false,,higher,2,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Browser Use,replayPassed,N+1 replay pass rate,0/11 (0%),0,%,0,11,false,,higher,3,https://browserwars.ai/#native
 native,2026-12-18,2026-12-18,Anchor Browser,replayPassed,N+1 replay pass rate,No paired replays for 9 passes,,%,,,false,No paired replays for 9 passes,higher,,https://browserwars.ai/#native
@@ -39,19 +39,19 @@ native,2026-12-18,2026-12-18,Anchor Browser,replayMisses,Replay misses,No paired
 native,2026-12-16,2026-12-16,Browser Use,replayMisses,Replay misses,11,,,,,false,11,none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Browserbase,replayMisses,Replay misses,10,,,,,false,10,none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Kernel,replayMisses,Replay misses,Not offered,,,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
-native,2026-12-16,2026-12-16,Oya,replayMisses,Replay misses,4,,,,,false,4,none,,https://browserwars.ai/#native
+native,2026-12-20,2026-12-20,Oya,replayMisses,Replay misses,1,,,,,false,1,none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Steel,replayMisses,Replay misses,Not offered,,,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
 native,2026-12-18,2026-12-18,Anchor Browser,replayTime,"Median time, passed replays",No paired replays,,,,,false,No paired replays,none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Browser Use,replayTime,"Median time, passed replays",No replay passed,,,,,false,No replay passed,none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Browserbase,replayTime,"Median time, passed replays",13.4 s (1 run),,,,,false,13.4 s (1 run),none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Kernel,replayTime,"Median time, passed replays",Not offered,,,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
-native,2026-12-16,2026-12-16,Oya,replayTime,"Median time, passed replays",15.7 s (6 runs),,,,,false,15.7 s (6 runs),none,,https://browserwars.ai/#native
+native,2026-12-20,2026-12-20,Oya,replayTime,"Median time, passed replays",18.2 s (13 runs),,,,,false,18.2 s (13 runs),none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Steel,replayTime,"Median time, passed replays",Not offered,,,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
 native,2026-12-18,2026-12-18,Anchor Browser,replayCalls,"Navigation model calls, passed replays",No paired replays,,,,,false,No paired replays,none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Browser Use,replayCalls,"Navigation model calls, passed replays",No replay passed,,,,,false,No replay passed,none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Browserbase,replayCalls,"Navigation model calls, passed replays",0 in 1 run,,,,,false,0 in 1 run,none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Kernel,replayCalls,"Navigation model calls, passed replays",Not offered,,,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
-native,2026-12-16,2026-12-16,Oya,replayCalls,"Navigation model calls, passed replays",0 in 6 runs,,,,,false,0 in 6 runs,none,,https://browserwars.ai/#native
+native,2026-12-20,2026-12-20,Oya,replayCalls,"Navigation model calls, passed replays",0 in 13 runs,,,,,false,0 in 13 runs,none,,https://browserwars.ai/#native
 native,2026-12-16,2026-12-16,Steel,replayCalls,"Navigation model calls, passed replays",Not offered,,,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
 baseline,2026-12-16,2026-12-16,Anchor Browser,passed,Passed,1/1,,,1,1,false,1/1,none,,https://browserwars.ai/#baseline
 baseline,2026-12-16,2026-12-16,Browser Use,passed,Passed,1/1,,,1,1,false,1/1,none,,https://browserwars.ai/#baseline
