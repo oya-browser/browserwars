@@ -1,0 +1,24 @@
+{
+  // The API, as its own Worker. It deploys on its own schedule and is reachable by things that
+  // are not the website — a cron trigger, a webhook, a mobile client — which is the reason it is
+  // not a folder of Next.js route handlers.
+  "name": "browserwars-api",
+  // Only the matching web Worker's service binding should reach this API.
+  "workers_dev": false,
+  "preview_urls": false,
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Traces come from Cloudflare's native Workers tracing, not an SDK inside the bundle.
+  "observability": { "enabled": true },
+
+  // Bindings and vars are NOT inherited by named environments — wrangler replaces them wholesale.
+  // Anything that must exist in both is written out twice, on purpose: a binding that silently
+  // falls through to the top level is how dev ends up writing to prod. When this Worker gains a
+  // D1 database or an R2 bucket, each environment gets its own, with its own id.
+  "env": {
+    "dev":  { "name": "browserwars-api-dev",  "vars": { "ENVIRONMENT": "dev" } },
+    "prod": { "name": "browserwars-api-prod", "vars": { "ENVIRONMENT": "prod" } }
+  }
+}

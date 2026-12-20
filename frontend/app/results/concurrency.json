@@ -1,0 +1,164 @@
+{
+  "20261216T201229390745Z-infra": {
+    "attempts": [
+      {
+        "cleanup_failed": false,
+        "metrics": {
+          "all_ready_ms": 6214,
+          "ready": 2,
+          "requested": 2
+        },
+        "outcome": "measured",
+        "provider": "oya"
+      }
+    ],
+    "complete": true,
+    "plan": {
+      "max_billable_sessions": 2,
+      "plan_label": "Undisclosed",
+      "protocol": "browserwars-infra/1",
+      "providers": [
+        "oya"
+      ],
+      "settings": {
+        "sessions": 2
+      },
+      "study": "concurrency"
+    }
+  },
+  "20261216T201348218778Z-infra": {
+    "attempts": [
+      {
+        "cleanup_failed": false,
+        "metrics": {
+          "all_ready_ms": 912,
+          "ready": 2,
+          "requested": 2
+        },
+        "outcome": "measured",
+        "provider": "browser-use"
+      }
+    ],
+    "complete": true,
+    "plan": {
+      "max_billable_sessions": 2,
+      "plan_label": "Undisclosed",
+      "protocol": "browserwars-infra/1",
+      "providers": [
+        "browser-use"
+      ],
+      "settings": {
+        "sessions": 2
+      },
+      "study": "concurrency"
+    }
+  },
+  "20261216T201351197110Z-infra": {
+    "attempts": [
+      {
+        "cleanup_failed": false,
+        "metrics": {
+          "all_ready_ms": 1754,
+          "ready": 2,
+          "requested": 2
+        },
+        "outcome": "measured",
+        "provider": "browserbase"
+      }
+    ],
+    "complete": true,
+    "plan": {
+      "max_billable_sessions": 2,
+      "plan_label": "Undisclosed",
+      "protocol": "browserwars-infra/1",
+      "providers": [
+        "browserbase"
+      ],
+      "settings": {
+        "sessions": 2
+      },
+      "study": "concurrency"
+    }
+  },
+  "20261216T201355256792Z-infra": {
+    "attempts": [
+      {
+        "cleanup_failed": false,
+        "metrics": {
+          "all_ready_ms": 1859,
+          "ready": 2,
+          "requested": 2
+        },
+        "outcome": "measured",
+        "provider": "steel"
+      }
+    ],
+    "complete": true,
+    "plan": {
+      "max_billable_sessions": 2,
+      "plan_label": "Undisclosed",
+      "protocol": "browserwars-infra/1",
+      "providers": [
+        "steel"
+      ],
+      "settings": {
+        "sessions": 2
+      },
+      "study": "concurrency"
+    }
+  },
+  "20261216T201359505137Z-infra": {
+    "attempts": [
+      {
+        "cleanup_failed": false,
+        "metrics": {
+          "all_ready_ms": 1400,
+          "ready": 2,
+          "requested": 2
+        },
+        "outcome": "measured",
+        "provider": "kernel"
+      }
+    ],
+    "complete": true,
+    "plan": {
+      "max_billable_sessions": 2,
+      "plan_label": "Undisclosed",
+      "protocol": "browserwars-infra/1",
+      "providers": [
+        "kernel"
+      ],
+      "settings": {
+        "sessions": 2
+      },
+      "study": "concurrency"
+    }
+  },
+  "20261216T201403072941Z-infra": {
+    "attempts": [
+      {
+        "cleanup_failed": false,
+        "metrics": {
+          "all_ready_ms": 1737,
+          "ready": 2,
+          "requested": 2
+        },
+        "outcome": "measured",
+        "provider": "anchor"
+      }
+    ],
+    "complete": true,
+    "plan": {
+      "max_billable_sessions": 2,
+      "plan_label": "Undisclosed",
+      "protocol": "browserwars-infra/1",
+      "providers": [
+        "anchor"
+      ],
+      "settings": {
+        "sessions": 2
+      },
+      "study": "concurrency"
+    }
+  }
+}

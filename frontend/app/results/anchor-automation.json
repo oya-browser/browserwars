@@ -1,0 +1,39 @@
+[
+  {
+    "day": "2026-12-18",
+    "first": {
+      "elapsed_ms": 24456,
+      "outcome": "pass"
+    },
+    "generation": {
+      "elapsed_ms": 61576,
+      "outcome": "generation_failed",
+      "planned_agents": null
+    },
+    "replay": null,
+    "route": "session",
+    "run": "20261218T235115565444Z",
+    "task": 344
+  },
+  {
+    "day": "2026-12-18",
+    "first": {
+      "elapsed_ms": 28722,
+      "outcome": "pass"
+    },
+    "generation": {
+      "elapsed_ms": 29966,
+      "outcome": "ready",
+      "planned_agents": 0
+    },
+    "replay": {
+      "agent_steps": 0,
+      "elapsed_ms": 15676,
+      "model_calls": null,
+      "outcome": "pass"
+    },
+    "route": "demonstration",
+    "run": "20261218T235922669836Z",
+    "task": 344
+  }
+]

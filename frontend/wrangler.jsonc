@@ -1,0 +1,35 @@
+{
+  // Next.js on Workers. OpenNext compiles the app into a Worker; `main` and `assets` point at its
+  // output, so both only exist after a build.
+  "name": "browserwars-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+
+  // Traces come from Cloudflare's native Workers tracing, not an SDK inside the bundle.
+  "observability": { "enabled": true },
+
+  // Bindings and vars are NOT inherited by named environments — wrangler replaces them wholesale.
+  // Anything that must exist in dev and prod is written out twice, on purpose: a binding that
+  // silently falls through to the top level is how dev ends up talking to prod.
+  "env": {
+    "dev": {
+      "name": "browserwars-web-dev",
+      "vars": { "ENVIRONMENT": "dev" },
+      "services": [{ "binding": "API", "service": "browserwars-api-dev" }]
+    },
+    "prod": {
+      "name": "browserwars-web-prod",
+      // Both public hostnames serve the same release through their existing proxied DNS records.
+      "routes": [
+        { "pattern": "browserwars.ai/*", "zone_name": "browserwars.ai" },
+        { "pattern": "www.browserwars.ai/*", "zone_name": "browserwars.ai" }
+      ],
+      "workers_dev": false,
+      "preview_urls": true,
+      "vars": { "ENVIRONMENT": "prod" },
+      "services": [{ "binding": "API", "service": "browserwars-api-prod" }]
+    }
+  }
+}

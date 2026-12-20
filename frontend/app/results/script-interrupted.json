@@ -1,0 +1,164 @@
+{
+  "errors": [
+    {
+      "cleanup_failed": false,
+      "outcome": "startup_error",
+      "phase": "startup",
+      "provider": "kernel",
+      "round": 5,
+      "task": 344
+    }
+  ],
+  "exclusions": [
+    "unverified provider regions",
+    "incomplete schedule",
+    "infrastructure or grading failure",
+    "missing or different browser_build",
+    "missing or different start_hash"
+  ],
+  "providers": {
+    "anchor": {
+      "attempts": 5,
+      "bill_ms": 60000.0,
+      "builds": [
+        "136.0.7103.25"
+      ],
+      "handover_ms": 1662.0,
+      "partial": true,
+      "passed": 5,
+      "ready_ms": 4534.5,
+      "roundtrip_ms": 25.0,
+      "script_ms": 2079.5,
+      "usd": 0.010833333
+    },
+    "browser-use": {
+      "attempts": 5,
+      "bill_ms": 60000.0,
+      "builds": [
+        "158.0.8127.88"
+      ],
+      "handover_ms": 561.0,
+      "partial": true,
+      "passed": 5,
+      "ready_ms": 3867.0,
+      "roundtrip_ms": 23.0,
+      "script_ms": 1930.5,
+      "usd": 0.001
+    },
+    "browserbase": {
+      "attempts": 5,
+      "bill_ms": 12985.5,
+      "builds": [
+        "159.0.8154.59"
+      ],
+      "handover_ms": 925.0,
+      "partial": false,
+      "passed": 5,
+      "ready_ms": 6856.5,
+      "roundtrip_ms": 74.5,
+      "script_ms": 3032.0,
+      "usd": 0.00043285000000000003
+    },
+    "kernel": {
+      "attempts": 5,
+      "bill_ms": 16500.0,
+      "builds": [
+        "158.0.8127.107"
+      ],
+      "handover_ms": 857.5,
+      "partial": false,
+      "passed": 4,
+      "ready_ms": 12271.0,
+      "roundtrip_ms": 32.5,
+      "script_ms": 2867.0,
+      "usd": 0.0022000045
+    },
+    "oya": {
+      "attempts": 5,
+      "bill_ms": 25966.0,
+      "builds": [
+        "152.0.7977.130"
+      ],
+      "handover_ms": 4521.0,
+      "partial": false,
+      "passed": 5,
+      "ready_ms": 10572.5,
+      "roundtrip_ms": 149.5,
+      "script_ms": 4443.5,
+      "usd": 0.000721278
+    },
+    "steel": {
+      "attempts": 5,
+      "bill_ms": 17500.0,
+      "builds": [
+        "159.1.0.28"
+      ],
+      "handover_ms": 1900.5,
+      "partial": false,
+      "passed": 5,
+      "ready_ms": 10098.0,
+      "roundtrip_ms": 39.5,
+      "script_ms": 3698.5,
+      "usd": 0.000486111
+    }
+  },
+  "rates": {
+    "anchor_egress_usd_per_gb": "0.20",
+    "anchor_usd_per_session": "0.01",
+    "as_of": "2026-12-13",
+    "basis": "Estimated before credits and subscriptions",
+    "browser_use_egress_usd_per_gb": "0.20",
+    "hosting": {
+      "anchor": {
+        "ceil_ms": 60000,
+        "plan": "Usage, $0.01 per session, read 2026-12-14",
+        "source": "https://docs.anchorbrowser.io/pricing",
+        "usd_per_hour": "0.05"
+      },
+      "browser-use": {
+        "ceil_ms": 60000,
+        "plan": "Cloud, one minute minimum",
+        "source": "https://browser-use.com/pricing",
+        "usd_per_hour": "0.06"
+      },
+      "browserbase": {
+        "ceil_ms": 1,
+        "plan": "Developer overage",
+        "source": "https://www.browserbase.com/pricing",
+        "usd_per_hour": "0.12"
+      },
+      "kernel": {
+        "ceil_ms": 1000,
+        "plan": "Headful 8 GB, active CDP",
+        "source": "https://www.kernel.sh/pricing",
+        "usd_per_hour": "0.48000096"
+      },
+      "oya": {
+        "ceil_ms": 1,
+        "plan": "Developer overage, linear estimate",
+        "source": "https://oyabrowser.com/pricing",
+        "usd_per_hour": "0.10"
+      },
+      "steel": {
+        "ceil_ms": 1000,
+        "plan": "Launch",
+        "source": "https://steel.dev/pricing",
+        "usd_per_hour": "0.10"
+      }
+    },
+    "kernel_usd_per_gb_second": "0.0000166667",
+    "model": "gemini-3.6-flash",
+    "model_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "standard_usd_per_million": {
+      "cached": "0.075",
+      "input": "0.75",
+      "output": "3.75"
+    },
+    "valid_through": "2026-12-31"
+  },
+  "rounds": 6,
+  "runner_region": null,
+  "shared_rounds": 4,
+  "study": "script",
+  "tasks": {}
+}

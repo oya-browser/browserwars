@@ -1,0 +1,148 @@
+{
+  "errors": [],
+  "providers": {
+    "anchor": {
+      "attempts": 4,
+      "bill_ms": 60000.0,
+      "builds": [
+        "136.0.7103.25"
+      ],
+      "handover_ms": 1934.5,
+      "partial": true,
+      "passed": 4,
+      "ready_ms": 4324.0,
+      "roundtrip_ms": 24.5,
+      "script_ms": 2023.0,
+      "usd": 0.010833333
+    },
+    "browser-use": {
+      "attempts": 4,
+      "bill_ms": 60000.0,
+      "builds": [
+        "158.0.8127.88"
+      ],
+      "handover_ms": 576.0,
+      "partial": true,
+      "passed": 4,
+      "ready_ms": 3640.0,
+      "roundtrip_ms": 23.0,
+      "script_ms": 1883.0,
+      "usd": 0.001
+    },
+    "browserbase": {
+      "attempts": 4,
+      "bill_ms": 12471.0,
+      "builds": [
+        "159.0.8154.59"
+      ],
+      "handover_ms": 918.0,
+      "partial": false,
+      "passed": 4,
+      "ready_ms": 6360.5,
+      "roundtrip_ms": 73.0,
+      "script_ms": 2876.0,
+      "usd": 0.00041569999999999997
+    },
+    "kernel": {
+      "attempts": 4,
+      "bill_ms": 10000.0,
+      "builds": [
+        "158.0.8127.107"
+      ],
+      "handover_ms": 843.5,
+      "partial": false,
+      "passed": 4,
+      "ready_ms": 6238.0,
+      "roundtrip_ms": 33.0,
+      "script_ms": 2136.0,
+      "usd": 0.001333336
+    },
+    "oya": {
+      "attempts": 4,
+      "bill_ms": 20448.0,
+      "builds": [
+        "152.0.7977.130"
+      ],
+      "handover_ms": 3707.5,
+      "partial": false,
+      "passed": 4,
+      "ready_ms": 7388.0,
+      "roundtrip_ms": 107.5,
+      "script_ms": 3597.5,
+      "usd": 0.0005679999999999999
+    },
+    "steel": {
+      "attempts": 4,
+      "bill_ms": 18000.0,
+      "builds": [
+        "159.1.0.28"
+      ],
+      "handover_ms": 1816.0,
+      "partial": false,
+      "passed": 4,
+      "ready_ms": 11212.5,
+      "roundtrip_ms": 38.0,
+      "script_ms": 2977.0,
+      "usd": 0.0005
+    }
+  },
+  "rates": {
+    "anchor_egress_usd_per_gb": "0.20",
+    "anchor_usd_per_session": "0.01",
+    "as_of": "2026-12-13",
+    "basis": "Estimated before credits and subscriptions",
+    "browser_use_egress_usd_per_gb": "0.20",
+    "hosting": {
+      "anchor": {
+        "ceil_ms": 60000,
+        "plan": "Usage, $0.01 per session, read 2026-12-14",
+        "source": "https://docs.anchorbrowser.io/pricing",
+        "usd_per_hour": "0.05"
+      },
+      "browser-use": {
+        "ceil_ms": 60000,
+        "plan": "Cloud, one minute minimum",
+        "source": "https://browser-use.com/pricing",
+        "usd_per_hour": "0.06"
+      },
+      "browserbase": {
+        "ceil_ms": 1,
+        "plan": "Developer overage",
+        "source": "https://www.browserbase.com/pricing",
+        "usd_per_hour": "0.12"
+      },
+      "kernel": {
+        "ceil_ms": 1000,
+        "plan": "Headful 8 GB, active CDP",
+        "source": "https://www.kernel.sh/pricing",
+        "usd_per_hour": "0.48000096"
+      },
+      "oya": {
+        "ceil_ms": 1,
+        "plan": "Developer overage, linear estimate",
+        "source": "https://oyabrowser.com/pricing",
+        "usd_per_hour": "0.10"
+      },
+      "steel": {
+        "ceil_ms": 1000,
+        "plan": "Launch",
+        "source": "https://steel.dev/pricing",
+        "usd_per_hour": "0.10"
+      }
+    },
+    "kernel_usd_per_gb_second": "0.0000166667",
+    "model": "gemini-3.6-flash",
+    "model_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "standard_usd_per_million": {
+      "cached": "0.075",
+      "input": "0.75",
+      "output": "3.75"
+    },
+    "valid_through": "2026-12-31"
+  },
+  "rounds": 6,
+  "runner_region": null,
+  "shared_rounds": 4,
+  "study": "script",
+  "tasks": {}
+}

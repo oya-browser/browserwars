@@ -1,0 +1,121 @@
+{
+  "providers": {
+    "oya": {
+      "mechanism": "Oya classic playbook \u00b7 guarded performance replay",
+      "blocks": 4,
+      "saved": 3,
+      "completed": 3,
+      "cache_hits": null,
+      "cache_misses": null,
+      "failures": 1,
+      "skipped": 1,
+      "fallback": 0,
+      "matched": 0,
+      "speedup": null,
+      "pairs": []
+    },
+    "browser-use": {
+      "mechanism": "workflow-use deterministic controller",
+      "blocks": 4,
+      "saved": 2,
+      "completed": 2,
+      "cache_hits": null,
+      "cache_misses": null,
+      "failures": 0,
+      "skipped": 2,
+      "fallback": 0,
+      "matched": 0,
+      "speedup": null,
+      "pairs": []
+    },
+    "browserbase": {
+      "mechanism": "Stagehand v3 local ActCache (runner seeded)",
+      "blocks": 4,
+      "saved": 4,
+      "completed": 4,
+      "cache_hits": 4,
+      "cache_misses": 0,
+      "failures": 2,
+      "skipped": 0,
+      "fallback": 0,
+      "matched": 1,
+      "speedup": 3.2647962591850366,
+      "pairs": [
+        {
+          "hosting_saved_usd": 0.000569666,
+          "fresh_tokens": 32706,
+          "optimized_tokens": 5541,
+          "task": 344,
+          "round": 1,
+          "speedup": 3.2647962591850366,
+          "net_ms": 15985,
+          "fresh_usd": {
+            "hosting": 0.001764233,
+            "model": 0.0422067,
+            "feature": 0.0,
+            "egress": 0.0,
+            "total": 0.043970933,
+            "subtotal": 0.043970933
+          },
+          "optimized_usd": {
+            "hosting": 0.001194567,
+            "model": 0.01838595,
+            "feature": 0.0,
+            "egress": 0.0,
+            "total": 0.019580517,
+            "subtotal": 0.019580517
+          },
+          "savings_usd": 0.024390416,
+          "savings_pct": 55.46940748334816
+        }
+      ]
+    },
+    "steel": {
+      "mechanism": "Shared Playwright CDP script (native cache unverified)",
+      "blocks": 4,
+      "saved": 3,
+      "completed": 3,
+      "cache_hits": null,
+      "cache_misses": null,
+      "failures": 1,
+      "skipped": 1,
+      "fallback": 0,
+      "matched": 0,
+      "speedup": null,
+      "pairs": []
+    },
+    "kernel": {
+      "mechanism": "Kernel in-VM Playwright script (native cache unverified)",
+      "blocks": 4,
+      "saved": 3,
+      "completed": 3,
+      "cache_hits": null,
+      "cache_misses": null,
+      "failures": 3,
+      "skipped": 2,
+      "fallback": 0,
+      "matched": 0,
+      "speedup": null,
+      "pairs": []
+    },
+    "anchor": {
+      "mechanism": "Shared Playwright CDP script (native cache unverified)",
+      "blocks": 4,
+      "saved": 4,
+      "completed": 4,
+      "cache_hits": null,
+      "cache_misses": null,
+      "failures": 2,
+      "skipped": 0,
+      "fallback": 0,
+      "matched": 0,
+      "speedup": null,
+      "pairs": []
+    }
+  },
+  "exclusions": [
+    "unverified provider regions",
+    "cleanup or usage incomplete",
+    "unsuccessful or unmatched blocks"
+  ]
+}

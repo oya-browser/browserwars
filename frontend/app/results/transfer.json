@@ -1,0 +1,88 @@
+{
+  "attempts": [
+    {
+      "cleanup_failed": false,
+      "metrics": {
+        "download_intact": true,
+        "download_ms": 1168,
+        "upload_intact": true,
+        "upload_ms": 1389
+      },
+      "outcome": "measured",
+      "provider": "oya"
+    },
+    {
+      "cleanup_failed": false,
+      "metrics": {
+        "download_intact": true,
+        "download_ms": 166,
+        "upload_intact": true,
+        "upload_ms": 271
+      },
+      "outcome": "measured",
+      "provider": "browser-use"
+    },
+    {
+      "cleanup_failed": false,
+      "metrics": {
+        "download_intact": true,
+        "download_ms": 562,
+        "upload_intact": true,
+        "upload_ms": 886
+      },
+      "outcome": "measured",
+      "provider": "browserbase"
+    },
+    {
+      "cleanup_failed": false,
+      "metrics": {
+        "download_intact": true,
+        "download_ms": 276,
+        "upload_intact": true,
+        "upload_ms": 423
+      },
+      "outcome": "measured",
+      "provider": "steel"
+    },
+    {
+      "cleanup_failed": false,
+      "metrics": {
+        "download_intact": true,
+        "download_ms": 231,
+        "upload_intact": true,
+        "upload_ms": 399
+      },
+      "outcome": "measured",
+      "provider": "kernel"
+    },
+    {
+      "cleanup_failed": false,
+      "metrics": {
+        "download_intact": true,
+        "download_ms": 138,
+        "upload_intact": true,
+        "upload_ms": 239
+      },
+      "outcome": "measured",
+      "provider": "anchor"
+    }
+  ],
+  "complete": true,
+  "plan": {
+    "max_billable_sessions": 6,
+    "plan_label": null,
+    "protocol": "browserwars-infra/1",
+    "providers": [
+      "oya",
+      "browser-use",
+      "browserbase",
+      "steel",
+      "kernel",
+      "anchor"
+    ],
+    "settings": {
+      "bytes": 65536
+    },
+    "study": "transfer"
+  }
+}

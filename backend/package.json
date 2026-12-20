@@ -1,0 +1,21 @@
+{
+  "name": "browserwars-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --env dev",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "deploy:dev": "wrangler deploy --env dev",
+    "deploy:prod": "wrangler versions upload --env prod"
+  },
+  "dependencies": {
+    "hono": "^4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4",
+    "@types/bun": "^1",
+    "typescript": "^5",
+    "wrangler": "^4"
+  }
+}

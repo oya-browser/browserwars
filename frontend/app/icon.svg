@@ -1,0 +1,4 @@
+<!-- Three parallel measurement bars identify the report, even at favicon size. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+ <path fill="#315cf5" d="M0 28 7 9h7L7 28Zm10 0L19 4h7l-9 24Zm10 0 5-14h7l-5 14Z"/>
+</svg>

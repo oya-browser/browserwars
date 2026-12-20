@@ -1,0 +1,36 @@
+<!-- Two original browser sprites racing across a pixel landscape. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 96" shape-rendering="crispEdges">
+<defs>
+ <pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse"><path fill="#92b4ff" d="M0 0h1v1H0z"/></pattern>
+ <pattern id="checks" width="10" height="10" patternUnits="userSpaceOnUse"><path fill="#fff" d="M0 0h10v10H0z"/><path fill="#152247" d="M0 0h5v5H0zm5 5h5v5H5z"/></pattern>
+ <g id="cloud"><path fill="#cadcff" d="M0 11h4V8h6V5h4V2h10v3h4v4h6v2h4v2H0z"/><path fill="#fff" d="M1 10h4V7h6V4h4V1h8v3h4v4h6v2h3v1H1z"/></g>
+ <path id="star" d="M0 0h1v2h2v1H1v2H0V3h-2V2h2z"/>
+ <g id="bot" stroke="none">
+   <!-- Motion lines, soles, arms and bent legs -->
+   <path fill="currentColor" d="M-17 13H1v1h-18zm-9 5H0v2h-26zm9 6H2v1h-19zm-4 13h12v1h-12z"/>
+   <path fill="#142041" d="M7 25H-3v2h-5v4h-2v6h3v2h7v-3h3v-4h5v8H2v-2h-6v3h-2v7h3v2H8v-2h4v-3h3v-4h5v4h4v7h3v2h12v-3h2v-5h-2v-2h-6v-6h-4v-5h6v3h8v-2h3v-8h-2v-2h-7v2h-4v-4H7z"/>
+   <path fill="currentColor" d="M-6 30h5v-2h6v2H1v3h-3v3h-5v-4h1zm17-1h15v8H10zm25 0h3v-2h4v6h-6v-2h-1zM-3 41h4v2h6v4h-10zm30 6h10v4H27z"/>
+   <path fill="#fff" d="M14 31h8v3h-8zm-20 0h4v2h-4zm46-3h2v2h-2zM-3 46h9v1h-9zm31 4h9v1h-9z"/>
+   <!-- Window chrome and visor -->
+   <path fill="#142041" d="M6 0h28v2h3v2h2v19h-2v3h-3v2H4v-2H1v-3h-2V5h2V2h5z"/>
+   <path fill="currentColor" d="M5 3h28v2h3v17h-2v3H4v-2H2V6h3z"/>
+   <path fill="#fff" opacity=".42" d="M5 3h28v2H5v17H3V6h2z"/>
+   <path fill="#fff" d="M7 6h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2zM10 10h24v2h1v9h-2v2H10v-2H8v-9h2z"/>
+   <path fill="#142041" d="M18 13h3v6h-3zm11 0h3v6h-3z"/>
+   <path fill="#a3bcff" d="M11 21h21v1H11z"/>
+ </g>
+</defs>
+<use xlink:href="#cloud" x="16" y="24"/><use xlink:href="#cloud" transform="translate(83 5) scale(.75)"/><use xlink:href="#cloud" x="155" y="13"/>
+<path fill="#dbe7ff" d="M2 78v-3h10v-3h6v-3h5v-3h6v-4h6v-3h5v3h4v3h5v4h7v-3h5v-6h7v-4h7v-6h7v-4h6v-5h5v4h6v6h8v5h6v5h6v-4h8v-6h9v4h5v6h9v4h5v-5h7v-6h6v-4h5v-4h5v-5h7v5h4v5h4v5h5v4h9v-5h8v-5h8v-4h7v-4h5v4h5v33H2z"/>
+<path fill="url(#dots)" d="M54 78v-6h11V62h8v-8h8v-6h8v-6h4v9h-4v8h-4v9h12v10zm100-2V65h8v-8h6v-6h5v-4h5v-5h5v12h-4v7h-6v7h-5v8zm59 1V60h9V50h8v-5h5v32z"/>
+<path fill="#afcaff" d="M68 80v-6h8v-3h5v-3h6v3h4v3h10v-6h6v-4h8v-5h6v4h6v4h8v5h5v3h12v-3h6v-3h10v3h15v-4h6v-4h8v4h10v5h14v-4h8v-4h11v15z"/>
+<path fill="#263453" d="M201 79V15h3v64zM200 12h5v5h-5z"/>
+<path fill="url(#checks)" transform="translate(204 15)" d="M0 0h12v2h9v2h9v-2h4v20h-4v2h-9v-2h-9v-2H0z"/>
+<path fill="#799ffa" d="M2 79h238v2H2zM24 85h26v1H24zm41 4h38v1H65zm51-4h60v1h-60zm72 5h34v1h-34z"/>
+<path fill="#233768" d="M36 79h31v2H36zm80 0h43v2h-43zm78-2h16v2h-16z"/>
+<use xlink:href="#bot" transform="translate(40 31) scale(.82)" color="#576989"/>
+<use xlink:href="#bot" transform="translate(116 17) scale(1.09)" color="#2857ff"/>
+<g fill="#2857ff"><use xlink:href="#star" x="108" y="18"/><use xlink:href="#star" x="76" y="29"/><use xlink:href="#star" x="179" y="33"/><use xlink:href="#star" x="25" y="53"/></g>
+<path fill="#fff" d="M83 72h6v-3h9v5h8v4H79v-3h4zM19 75h5v-3h5v2h4v4H19z"/>
+<path fill="#5082ff" d="M95 65h3v3h-3zm-7 5h3v2h-3zm-15 4h4v2h-4zM12 72h3v2h-3zm92-1h4v2h-4z"/>
+</svg>

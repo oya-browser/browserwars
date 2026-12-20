@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022"],
+    "types": ["@cloudflare/workers-types", "bun"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    // Hono infers the route table from the chained calls in src/index.ts. Without this the
+    // inference blows past the default depth on a real API and every route degrades to `any`.
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx"
+  },
+  "include": ["src"]
+}

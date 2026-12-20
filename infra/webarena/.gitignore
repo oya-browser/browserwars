@@ -1,0 +1,2 @@
+# Machine-local gateway and tunnel credentials never enter source control.
+.private/

@@ -1,0 +1,153 @@
+{
+  "errors": [],
+  "exclusions": [
+    "unverified provider regions",
+    "missing or different browser_build",
+    "missing or different start_hash"
+  ],
+  "providers": {
+    "anchor": {
+      "attempts": 6,
+      "bill_ms": 60000.0,
+      "builds": [
+        "136.0.7103.25"
+      ],
+      "handover_ms": 1573.5,
+      "partial": true,
+      "passed": 6,
+      "ready_ms": 4606.5,
+      "roundtrip_ms": 23.5,
+      "script_ms": 2080.5,
+      "usd": 0.010833333
+    },
+    "browser-use": {
+      "attempts": 6,
+      "bill_ms": 60000.0,
+      "builds": [
+        "158.0.8127.88"
+      ],
+      "handover_ms": 612.5,
+      "partial": true,
+      "passed": 6,
+      "ready_ms": 3608.0,
+      "roundtrip_ms": 23.0,
+      "script_ms": 2132.0,
+      "usd": 0.001
+    },
+    "browserbase": {
+      "attempts": 6,
+      "bill_ms": 12249.5,
+      "builds": [
+        "159.0.8154.59"
+      ],
+      "handover_ms": 929.5,
+      "partial": false,
+      "passed": 6,
+      "ready_ms": 6305.5,
+      "roundtrip_ms": 72.5,
+      "script_ms": 2792.0,
+      "usd": 0.0004083165
+    },
+    "kernel": {
+      "attempts": 6,
+      "bill_ms": 9000.0,
+      "builds": [
+        "158.0.8127.107"
+      ],
+      "handover_ms": 803.0,
+      "partial": false,
+      "passed": 6,
+      "ready_ms": 5101.5,
+      "roundtrip_ms": 32.5,
+      "script_ms": 2063.5,
+      "usd": 0.001200002
+    },
+    "oya": {
+      "attempts": 6,
+      "bill_ms": 14930.5,
+      "builds": [
+        "152.0.7977.130"
+      ],
+      "handover_ms": 1724.0,
+      "partial": false,
+      "passed": 6,
+      "ready_ms": 6434.0,
+      "roundtrip_ms": 73.5,
+      "script_ms": 3247.0,
+      "usd": 0.00041473599999999997
+    },
+    "steel": {
+      "attempts": 6,
+      "bill_ms": 10000.0,
+      "builds": [
+        "159.1.0.28"
+      ],
+      "handover_ms": 1410.5,
+      "partial": false,
+      "passed": 6,
+      "ready_ms": 4890.5,
+      "roundtrip_ms": 37.0,
+      "script_ms": 2489.5,
+      "usd": 0.000277778
+    }
+  },
+  "rates": {
+    "anchor_egress_usd_per_gb": "0.20",
+    "anchor_usd_per_session": "0.01",
+    "as_of": "2026-12-13",
+    "basis": "Estimated before credits and subscriptions",
+    "browser_use_egress_usd_per_gb": "0.20",
+    "hosting": {
+      "anchor": {
+        "ceil_ms": 60000,
+        "plan": "Usage, $0.01 per session, read 2026-12-14",
+        "source": "https://docs.anchorbrowser.io/pricing",
+        "usd_per_hour": "0.05"
+      },
+      "browser-use": {
+        "ceil_ms": 60000,
+        "plan": "Cloud, one minute minimum",
+        "source": "https://browser-use.com/pricing",
+        "usd_per_hour": "0.06"
+      },
+      "browserbase": {
+        "ceil_ms": 1,
+        "plan": "Developer overage",
+        "source": "https://www.browserbase.com/pricing",
+        "usd_per_hour": "0.12"
+      },
+      "kernel": {
+        "ceil_ms": 1000,
+        "plan": "Headful 8 GB, active CDP",
+        "source": "https://www.kernel.sh/pricing",
+        "usd_per_hour": "0.48000096"
+      },
+      "oya": {
+        "ceil_ms": 1,
+        "plan": "Developer overage, linear estimate",
+        "source": "https://oyabrowser.com/pricing",
+        "usd_per_hour": "0.10"
+      },
+      "steel": {
+        "ceil_ms": 1000,
+        "plan": "Launch",
+        "source": "https://steel.dev/pricing",
+        "usd_per_hour": "0.10"
+      }
+    },
+    "kernel_usd_per_gb_second": "0.0000166667",
+    "model": "gemini-3.6-flash",
+    "model_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "standard_usd_per_million": {
+      "cached": "0.075",
+      "input": "0.75",
+      "output": "3.75"
+    },
+    "valid_through": "2026-12-31"
+  },
+  "rounds": 6,
+  "runner_region": null,
+  "shared_rounds": 6,
+  "study": "script",
+  "tasks": {}
+}

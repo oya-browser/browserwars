@@ -1,0 +1,45 @@
+# Only the named connector reaches the gateway. Magento has no published ports or internet route.
+name: browserwars-webarena
+services:
+  site:
+    image: am1n3e/webarena-verified-shopping_admin@sha256:d0531dd27ed98d0c459ff9e88118bf2ed8b660b0ed99c38837db46c065a5be13
+    platform: linux/amd64
+    # External DNS is unavailable on the isolated fixture network. Bound resolver waits.
+    dns_opt: ["timeout:1", "attempts:1"]
+    environment:
+      WA_ENV_CTRL_EXTERNAL_SITE_URL: https://webarena.oyabrowser.com/
+    networks: [fixture]
+    restart: unless-stopped
+  gateway:
+    image: node@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+    entrypoint: ["node", "/gateway.mjs"]
+    user: "${LOCAL_UID:?run arena.sh}:${LOCAL_GID:?run arena.sh}"
+    volumes:
+      - ./gateway.mjs:/gateway.mjs:ro
+      - ./.private/auth:/auth:ro
+      # Kept apart from the lease folder: in the cluster that folder is the control service's to write.
+      - ./.private/auth/password:/operator/password:ro
+    networks: [fixture, front]
+    depends_on: [site]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  connector:
+    image: cloudflare/cloudflared@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254
+    user: "${LOCAL_UID:?run arena.sh}:${LOCAL_GID:?run arena.sh}"
+    command: ["tunnel", "--no-autoupdate", "--config", "/etc/edge/config.yml", "run"]
+    volumes:
+      - ./.private/edge:/etc/edge:ro
+    networks: [front, internet]
+    depends_on: [gateway]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+networks:
+  fixture:
+    internal: true
+  front:
+    internal: true
+  internet: {}

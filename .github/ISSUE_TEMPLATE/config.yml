@@ -1,0 +1,9 @@
+# Routes sensitive reports away from public issues.
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/oya-browser/browserwars/security/advisories/new
+    about: Report security problems privately. Do not open a public issue.
+  - name: Methodology
+    url: https://github.com/oya-browser/browserwars/blob/main/bench/hosts/METHOD.md
+    about: Read how the studies are run and graded before disputing a result.

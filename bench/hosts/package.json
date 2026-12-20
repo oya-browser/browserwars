@@ -1,0 +1,5 @@
+{
+  "name": "browserwars-host-replay",
+  "private": true,
+  "dependencies": { "@browserbasehq/stagehand": "3.7.5" }
+}

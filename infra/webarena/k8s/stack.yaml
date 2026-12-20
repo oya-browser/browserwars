@@ -1,0 +1,181 @@
+# The hosted WebArena fixture as pods: Magento alone in one pod so a trial reset is a pod
+# replacement, and the gateway, tunnel connector and trial control together in another so the
+# lease file control writes reaches the gateway without leaving the pod. Runners are elsewhere.
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: control, namespace: browserwars-webarena }
+---
+# Trial control may replace the fixture pod and nothing else in the cluster.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: reset-site, namespace: browserwars-webarena }
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list, delete]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: reset-site, namespace: browserwars-webarena }
+subjects: [{ kind: ServiceAccount, name: control, namespace: browserwars-webarena }]
+roleRef: { kind: Role, name: reset-site, apiGroup: rbac.authorization.k8s.io }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: site, namespace: browserwars-webarena }
+spec:
+  selector: { app: site }
+  ports: [{ port: 80, targetPort: 80 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: site, namespace: browserwars-webarena }
+spec:
+  replicas: 1
+  # Two fixtures must never answer at once: the old database dies before the new one starts.
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: site } }
+  template:
+    metadata: { labels: { app: site } }
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 5
+      # Magento waits on external lookups it cannot make; bound them as the compose file does.
+      dnsConfig:
+        options: [{ name: timeout, value: "1" }, { name: attempts, value: "1" }]
+      containers:
+        - name: site
+          image: am1n3e/webarena-verified-shopping_admin@sha256:d0531dd27ed98d0c459ff9e88118bf2ed8b660b0ed99c38837db46c065a5be13
+          env:
+            - { name: WA_ENV_CTRL_EXTERNAL_SITE_URL, value: "https://webarena.oyabrowser.com/" }
+          ports: [{ containerPort: 80 }]
+          # The image's init flushes Magento's cache about a minute in. A runner let in before that
+          # passes its check, and the provider's browser then pays for the rebuild as startup time.
+          startupProbe:
+            exec: { command: [sh, -c, "supervisorctl status env-ctrl-init | grep -q EXITED"] }
+            periodSeconds: 2
+            failureThreshold: 150
+          readinessProbe:
+            tcpSocket: { port: 80 }
+            periodSeconds: 2
+          resources:
+            requests: { cpu: "1", memory: 4Gi }
+            # Every lease holder is an administrator of this container: bound what it can take from the node.
+            limits: { cpu: "3", memory: 8Gi, ephemeral-storage: 20Gi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile: { type: RuntimeDefault }
+---
+# Only the gateway's pod reaches Magento, and Magento reaches nothing.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: site-isolated, namespace: browserwars-webarena }
+spec:
+  podSelector: { matchLabels: { app: site } }
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: [{ podSelector: { matchLabels: { app: stack } } }]
+      ports: [{ port: 80 }]
+  egress: []
+---
+# Traffic arrives only through the connector's outbound tunnel, so nothing in the cluster may dial the gateway.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: stack-no-ingress, namespace: browserwars-webarena }
+spec:
+  podSelector: { matchLabels: { app: stack } }
+  policyTypes: [Ingress]
+  ingress: []
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: stack, namespace: browserwars-webarena }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: stack } }
+  template:
+    metadata: { labels: { app: stack } }
+    spec:
+      serviceAccountName: control
+      # Only the control container gets the cluster token, through its own mount below. The
+      # internet-facing gateway and the connector hold nothing that can touch the cluster.
+      automountServiceAccountToken: false
+      # One identity for all three, so the gateway can read the 0600 lease control writes.
+      securityContext: { runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000, runAsNonRoot: true }
+      # The tunnel's ingress names the gateway by its compose hostname.
+      hostAliases: [{ ip: 127.0.0.1, hostnames: [gateway] }]
+      volumes:
+        - { name: auth, emptyDir: {} }
+        - { name: gateway, configMap: { name: gateway } }
+        # Absent until cutover: a second connector on the same tunnel would split live traffic.
+        - { name: edge, secret: { secretName: edge, optional: true } }
+        # The operator's own way in between trials. Without it nobody but a lease holder gets in.
+        - { name: operator, secret: { secretName: operator, optional: true } }
+        - name: cluster
+          projected:
+            sources:
+              - serviceAccountToken: { path: token, expirationSeconds: 3600 }
+              - configMap: { name: kube-root-ca.crt, items: [{ key: ca.crt, path: ca.crt }] }
+              - downwardAPI: { items: [{ path: namespace, fieldRef: { fieldPath: metadata.namespace } }] }
+      containers:
+        - name: gateway
+          image: node@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+          command: [node, /gateway.mjs]
+          volumeMounts:
+            # A single file, not the ConfigMap's symlinked directory: the gateway only serves
+            # when the path it was started with is the module's own.
+            - { name: gateway, mountPath: /gateway.mjs, subPath: gateway.mjs, readOnly: true }
+            - { name: auth, mountPath: /auth, readOnly: true }
+            - { name: operator, mountPath: /operator, readOnly: true }
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ALL] }
+          resources: { requests: { cpu: 50m, memory: 64Mi } }
+        - name: control
+          image: node@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+          command: [node, /control.mjs]
+          volumeMounts:
+            - { name: gateway, mountPath: /control.mjs, subPath: control.mjs, readOnly: true }
+            - { name: auth, mountPath: /auth }
+            - { name: cluster, mountPath: /var/run/secrets/kubernetes.io/serviceaccount, readOnly: true }
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ALL] }
+          resources: { requests: { cpu: 50m, memory: 64Mi } }
+        - name: connector
+          image: cloudflare/cloudflared@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254
+          args: [tunnel, --no-autoupdate, --config, /etc/edge/config.yml, run]
+          volumeMounts: [{ name: edge, mountPath: /etc/edge, readOnly: true }]
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ALL] }
+          resources: { requests: { cpu: 50m, memory: 64Mi } }
+---
+# Keeps the several-GB fixture image on every node. A reset must fit the runner's three minutes
+# wherever the new pod lands, and a cold pull alone takes most of that. It runs no Magento.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: { name: site-image, namespace: browserwars-webarena }
+spec:
+  selector: { matchLabels: { app: site-image } }
+  template:
+    metadata: { labels: { app: site-image } }
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: hold
+          image: am1n3e/webarena-verified-shopping_admin@sha256:d0531dd27ed98d0c459ff9e88118bf2ed8b660b0ed99c38837db46c065a5be13
+          command: [sleep, infinity]
+          securityContext:
+            runAsUser: 65534
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ALL] }
+          resources:
+            requests: { cpu: 1m, memory: 8Mi }
+            limits: { memory: 32Mi }

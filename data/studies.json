@@ -1,0 +1,431 @@
+{
+  "publisher": "Oya Browser publishes BrowserWars and is one of the hosts tested.",
+  "method": "https://browserwars.ai/#method",
+  "studies": [
+    {
+      "id": "native",
+      "title": "Own agents and replay",
+      "group": "Agent browsers",
+      "day": "2026-12-16",
+      "method": "20 tasks, one round each, 120 seconds per run. N+1 measures how often a first-run success repeats without an LLM navigating the browser.",
+      "limitations": "Diagnostic · One round per task. Provider regions are unverified. Anchor Browser ran separately on December 18, 2026 using the same 20 tasks. Those runs used Perform Web Task without workflow capture. No saved workflows were available for N+1. Oya v1.0.385 starts · 30 warm · 0 Daytona · 0 unverified.",
+      "runs": [
+        "20261216T230610083662Z"
+      ],
+      "source": "https://browserwars.ai/#native",
+      "metrics": [
+        {
+          "key": "saves",
+          "label": "Saves as",
+          "define": "What the vendor keeps from the first run to replay it.",
+          "direction": "none",
+          "unit": ""
+        },
+        {
+          "key": "firstPassed",
+          "label": "First run passed",
+          "define": "Tasks of 20 where the official grader accepted the first run's answer.",
+          "direction": "higher",
+          "unit": "tasks"
+        },
+        {
+          "key": "firstMisses",
+          "label": "First run misses",
+          "define": "Why the other first runs did not pass, as the runner or grader recorded it.",
+          "direction": "none",
+          "unit": ""
+        },
+        {
+          "key": "firstTime",
+          "label": "Median time, passed first runs",
+          "define": "Median from task start to final answer for successful runs. Includes shared answer extraction and excludes grading. Each host's median covers different tasks.",
+          "direction": "none",
+          "unit": ""
+        },
+        {
+          "key": "firstTokens",
+          "label": "Median tokens, passed first runs",
+          "define": "Median of each vendor's own reported count, input + output, over the runs that passed, without the shared answer extraction.",
+          "direction": "none",
+          "unit": ""
+        },
+        {
+          "key": "replayPassed",
+          "label": "N+1 replay pass rate",
+          "define": "Of each host’s first-run passes, how many passed again in a fresh session with verified zero model calls during navigation? Gemini reads the answer afterward.",
+          "direction": "higher",
+          "unit": "%"
+        },
+        {
+          "key": "replayMisses",
+          "label": "Replay misses",
+          "define": "First-run passes that did not pass again without a navigation model call. Failed first runs are excluded.",
+          "direction": "none",
+          "unit": ""
+        },
+        {
+          "key": "replayTime",
+          "label": "Median time, passed replays",
+          "define": "Median over the replays that passed, including the shared answer extraction. Each host's median covers different tasks.",
+          "direction": "none",
+          "unit": ""
+        },
+        {
+          "key": "replayCalls",
+          "label": "Navigation model calls, passed replays",
+          "define": "Each counted replay must have a measured zero. The separate Gemini answer reader is excluded.",
+          "direction": "none",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "baseline",
+      "title": "Shared agent",
+      "group": "Agent browsers",
+      "day": "2026-12-16",
+      "method": "One agent attempted WebArena task 41 once per host. 6 of 6 attempts passed. Timings cover only rounds every host passed.",
+      "limitations": "Diagnostic · Provider regions are unverified. Browser builds and starting states differ or are missing. Oya v1.0.385 starts · 1 warm · 0 Daytona · 0 unverified.",
+      "runs": [
+        "20261216T205846989134Z"
+      ],
+      "source": "https://browserwars.ai/#baseline",
+      "metrics": [
+        {
+          "key": "passed",
+          "label": "Passed",
+          "define": "Graded successes out of all attempts.",
+          "direction": "none",
+          "unit": ""
+        },
+        {
+          "key": "startup",
+          "label": "Startup",
+          "define": "Session start through sign-in, before the first agent observation.",
+          "direction": "lower",
+          "unit": "ms"
+        },
+        {
+          "key": "completion",
+          "label": "Completion",
+          "define": "Time from the first observation through the final answer. Excludes grading.",
+          "direction": "lower",
+          "unit": "ms"
+        },
+        {
+          "key": "input",
+          "label": "Input tokens",
+          "define": "Model input for this attempt.",
+          "direction": "lower",
+          "unit": "tokens"
+        },
+        {
+          "key": "output",
+          "label": "Output tokens",
+          "define": "Model output for this attempt.",
+          "direction": "lower",
+          "unit": "tokens"
+        },
+        {
+          "key": "total",
+          "label": "Total tokens",
+          "define": "Input and output tokens for this attempt.",
+          "direction": "none",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "script",
+      "title": "Same script",
+      "group": "Browser infrastructure",
+      "day": "2026-12-16",
+      "method": "No model. One checked-in Playwright script, run 6 times from the same runner over CDP on every host. Timings use the 6 rounds every host passed.",
+      "limitations": "Diagnostic · Provider regions are unverified. Browser builds and starting states differ or are missing. The charts use only the complete six-host run. Anchor’s estimate includes $0.01 per session. Oya v1.0.385 starts · 6 warm · 0 Daytona · 0 unverified.",
+      "runs": [
+        "20261216T200348532213Z"
+      ],
+      "source": "https://browserwars.ai/#script",
+      "metrics": [
+        {
+          "key": "passed",
+          "label": "Passed",
+          "define": "Attempts the official grader accepted.",
+          "direction": "none",
+          "unit": ""
+        },
+        {
+          "key": "handover",
+          "label": "Handed over",
+          "define": "From the SDK's create request until Playwright is connected over CDP. Oya's includes one extra request that creates the no-proxy identity. Median of 6 rounds passed by every host.",
+          "direction": "lower",
+          "unit": "ms"
+        },
+        {
+          "key": "firstPage",
+          "label": "First page",
+          "define": "From that connection until the signed-in dashboard has loaded, including the same 0.5 s pause on every host. Median of 6 rounds passed by every host.",
+          "direction": "lower",
+          "unit": "ms"
+        },
+        {
+          "key": "script",
+          "label": "Script",
+          "define": "The checked-in steps, each waiting for the next element. No fixed pauses. Median of 6 rounds passed by every host.",
+          "direction": "lower",
+          "unit": "ms"
+        },
+        {
+          "key": "roundTrip",
+          "label": "Round trip",
+          "define": "Each round measures 20 no-op calls and takes the median. Network distance affects this value. Median of 6 rounds passed by every host.",
+          "direction": "lower",
+          "unit": "ms"
+        },
+        {
+          "key": "cost",
+          "label": "Cost per run",
+          "define": "One run at public list rates dated 2026-12-13. Partial estimates exclude separately billed bandwidth. Median of 6 rounds passed by every host.",
+          "direction": "lower",
+          "unit": "USD"
+        },
+        {
+          "key": "billed",
+          "label": "Billed",
+          "define": "Time each host bills for one run. Billing minimums can make it longer than the session. Median of 6 rounds passed by every host.",
+          "direction": "lower",
+          "unit": "seconds"
+        }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "title": "Controlled compatibility",
+      "group": "Browser infrastructure",
+      "day": "2026-12-16",
+      "method": "Can a browser run common interactions on the same test page?",
+      "limitations": "Diagnostic · One observation per host across six hosts. No retries. Provider regions are unverified. Oya v1.0.385 starts · 1 warm · 0 Daytona · 0 unverified.",
+      "checks": [
+        "Fill a form and verify the submitted value.",
+        "Check a nested frame and a shadow DOM control.",
+        "Record a separate result for each check. The runner serves the page locally and contacts no third-party sites."
+      ],
+      "runs": [
+        "20261216T200615562507Z-infra"
+      ],
+      "source": "https://browserwars.ai/#compatibility",
+      "metrics": [
+        {
+          "key": "passed",
+          "label": "Checks passed",
+          "define": "One attempt per check. See the individual outcomes in the table.",
+          "direction": "higher",
+          "unit": "checks"
+        },
+        {
+          "key": "form",
+          "label": "Form",
+          "define": "The submitted text appeared in the output.",
+          "direction": "none",
+          "unit": ""
+        },
+        {
+          "key": "frame",
+          "label": "Nested frame",
+          "define": "Clicking the button inside the frame changed its label.",
+          "direction": "none",
+          "unit": ""
+        },
+        {
+          "key": "shadow",
+          "label": "Shadow DOM",
+          "define": "The control inside the shadow root responded to a click.",
+          "direction": "none",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "persistence",
+      "title": "Session persistence",
+      "group": "Browser infrastructure",
+      "day": "2026-12-16",
+      "method": "What survives when the host releases a browser and reopens its profile?",
+      "limitations": "Diagnostic · One observation per host across six hosts. No retries. Provider regions are unverified. Oya v1.0.385 starts · 2 warm · 0 Daytona · 0 unverified.",
+      "checks": [
+        "Write and verify a cookie and a local storage value in a fresh profile.",
+        "Release the browser and reopen that profile after 10 seconds.",
+        "Report each value independently. Remove the test profile after the run."
+      ],
+      "runs": [
+        "20261216T200746007798Z-infra"
+      ],
+      "source": "https://browserwars.ai/#persistence",
+      "metrics": [
+        {
+          "key": "passed",
+          "label": "Checks passed",
+          "define": "One attempt per check. See the individual outcomes in the table.",
+          "direction": "higher",
+          "unit": "checks"
+        },
+        {
+          "key": "cookie",
+          "label": "Cookie",
+          "define": "The saved cookie matched after reopening the provider profile.",
+          "direction": "none",
+          "unit": ""
+        },
+        {
+          "key": "storage",
+          "label": "Local storage",
+          "define": "The stored value matched after reopening the provider profile.",
+          "direction": "none",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "title": "File transfer",
+      "group": "Browser infrastructure",
+      "day": "2026-12-16",
+      "method": "Can a browser receive and return the same file intact?",
+      "limitations": "Diagnostic · One observation per host across six hosts. No retries. Provider regions are unverified. Oya v1.0.385 starts · 1 warm · 0 Daytona · 0 unverified.",
+      "checks": [
+        "Send a fixed 64 KiB file to the test page.",
+        "Read the bytes back through the browser connection.",
+        "Check both digests and record the time in each direction."
+      ],
+      "runs": [
+        "20261216T200550439634Z-infra"
+      ],
+      "source": "https://browserwars.ai/#transfer",
+      "metrics": [
+        {
+          "key": "upload_intact",
+          "label": "Upload intact",
+          "define": "The file in the browser matched the original SHA-256 digest.",
+          "direction": "none",
+          "unit": ""
+        },
+        {
+          "key": "download_intact",
+          "label": "Return intact",
+          "define": "The bytes read back over CDP matched the original SHA-256 digest.",
+          "direction": "none",
+          "unit": ""
+        },
+        {
+          "key": "upload_ms",
+          "label": "Upload",
+          "define": "Time to set the 64 KiB file on the page over CDP.",
+          "direction": "lower",
+          "unit": "ms"
+        },
+        {
+          "key": "download_ms",
+          "label": "Read back",
+          "define": "Time to retrieve the bytes over CDP, including decoding. No vendor file API.",
+          "direction": "lower",
+          "unit": "ms"
+        }
+      ]
+    },
+    {
+      "id": "idle",
+      "title": "Idle resume",
+      "group": "Browser infrastructure",
+      "day": "2026-12-16",
+      "method": "How quickly does a session respond after a minute without commands?",
+      "limitations": "Diagnostic · One observation per host across six hosts. No retries. Provider regions are unverified. Oya v1.0.385 starts · 1 warm · 0 Daytona · 0 unverified.",
+      "checks": [
+        "Confirm the browser is ready.",
+        "Wait 60 seconds with the connection open.",
+        "Send one command and record whether it succeeded and how long it took."
+      ],
+      "runs": [
+        "20261216T201408213399Z-infra"
+      ],
+      "source": "https://browserwars.ai/#idle",
+      "metrics": [
+        {
+          "key": "alive",
+          "label": "Responded",
+          "define": "One successful command after 60 seconds without commands.",
+          "direction": "none",
+          "unit": ""
+        },
+        {
+          "key": "response_ms",
+          "label": "Response time",
+          "define": "Elapsed time for the first successful command after the idle interval.",
+          "direction": "lower",
+          "unit": "ms"
+        }
+      ]
+    },
+    {
+      "id": "concurrency",
+      "title": "Concurrency",
+      "group": "Browser infrastructure",
+      "day": "2026-12-16",
+      "method": "Can the host start two sessions at the same time?",
+      "limitations": "Diagnostic · One two-session run per host. Account tiers are undisclosed. Oya starts · 1 warm · 1 Daytona · 0 unverified.",
+      "checks": [
+        "Record the account plan for each host.",
+        "Start two sessions together and hold them open until both attempts finish.",
+        "Report how many became ready out of two. Show time to readiness only if both succeeded."
+      ],
+      "runs": [
+        "20261216T201229390745Z-infra",
+        "20261216T201348218778Z-infra",
+        "20261216T201351197110Z-infra",
+        "20261216T201355256792Z-infra",
+        "20261216T201359505137Z-infra",
+        "20261216T201403072941Z-infra"
+      ],
+      "source": "https://browserwars.ai/#concurrency",
+      "metrics": [
+        {
+          "key": "ready",
+          "label": "Sessions ready",
+          "define": "How many of the two concurrent sessions became ready.",
+          "direction": "higher",
+          "unit": "sessions"
+        },
+        {
+          "key": "time",
+          "label": "Both ready",
+          "define": "Elapsed time until both sessions were ready. Only shown for two successes.",
+          "direction": "none",
+          "unit": "ms"
+        },
+        {
+          "key": "plan",
+          "label": "Plan",
+          "define": "Account tier at the time of the run. Undisclosed tiers cannot be compared.",
+          "direction": "none",
+          "unit": ""
+        }
+      ]
+    }
+  ],
+  "anchorFirstRuns": [
+    {
+      "run": "20261218T222950332205Z",
+      "day": "2026-12-18",
+      "attempts": 16
+    },
+    {
+      "run": "20261218T232019875113Z",
+      "day": "2026-12-18",
+      "attempts": 0
+    },
+    {
+      "run": "20261218T232241380308Z",
+      "day": "2026-12-18",
+      "attempts": 4
+    }
+  ]
+}

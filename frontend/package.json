@@ -1,0 +1,27 @@
+{
+  "name": "browserwars-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --no-env-file scripts/preview.tsx && next dev",
+    "build": "bun --no-env-file scripts/preview.tsx && next build",
+    "typecheck": "tsc --noEmit",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy:dev": "opennextjs-cloudflare build && wrangler deploy --env dev",
+    "deploy:prod": "opennextjs-cloudflare build && wrangler versions upload --env prod"
+  },
+  "dependencies": {
+    "hono": "^4",
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5",
+    "wrangler": "^4"
+  }
+}

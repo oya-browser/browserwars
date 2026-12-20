@@ -1,0 +1,31 @@
+node_modules/
+.next/
+/frontend/next-env.d.ts
+.open-next/
+.wrangler/
+dist/
+.DS_Store
+
+# Rendered from the catalogue and local SVGs before each Next build.
+/frontend/public/preview.png
+
+# Never commit real values.
+.env
+.env.*
+!.env.example
+
+# Local workspaces and private handover notes.
+.keel/
+HANDOVER.md
+*.pem
+*.key
+*.har
+*.log
+*.tfstate*
+
+# Local build caches
+*.tsbuildinfo
+
+# Keep local research inputs out of version control
+/plan.json
+/results.json

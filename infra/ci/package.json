@@ -1,0 +1,8 @@
+{
+  "name": "browserwars-ci",
+  "private": true,
+  "description": "Pin the official Bun binary for GitHub's Linux x64 runners independently of the app.",
+  "dependencies": {
+    "@oven/bun-linux-x64": "1.4.5"
+  }
+}

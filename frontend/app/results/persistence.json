@@ -1,0 +1,77 @@
+{
+  "attempts": [
+    {
+      "cleanup_failed": false,
+      "metrics": {
+        "cookie": true,
+        "storage": true
+      },
+      "outcome": "measured",
+      "provider": "oya"
+    },
+    {
+      "cleanup_failed": false,
+      "metrics": {
+        "cookie": true,
+        "storage": true
+      },
+      "outcome": "measured",
+      "provider": "browser-use"
+    },
+    {
+      "cleanup_failed": false,
+      "metrics": {
+        "cookie": true,
+        "storage": true
+      },
+      "outcome": "measured",
+      "provider": "browserbase"
+    },
+    {
+      "cleanup_failed": false,
+      "metrics": {
+        "cookie": true,
+        "storage": true
+      },
+      "outcome": "measured",
+      "provider": "steel"
+    },
+    {
+      "cleanup_failed": false,
+      "metrics": {
+        "cookie": true,
+        "storage": true
+      },
+      "outcome": "measured",
+      "provider": "kernel"
+    },
+    {
+      "cleanup_failed": false,
+      "metrics": {
+        "cookie": true,
+        "storage": true
+      },
+      "outcome": "measured",
+      "provider": "anchor"
+    }
+  ],
+  "complete": true,
+  "plan": {
+    "max_billable_sessions": 12,
+    "plan_label": null,
+    "protocol": "browserwars-infra/1",
+    "providers": [
+      "oya",
+      "browser-use",
+      "browserbase",
+      "steel",
+      "kernel",
+      "anchor"
+    ],
+    "settings": {
+      "save_seconds": 10,
+      "sessions": 2
+    },
+    "study": "persistence"
+  }
+}

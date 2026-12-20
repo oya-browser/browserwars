@@ -1,0 +1,229 @@
+study,observed_from,observed_to,host,metric,label,display,value,unit,numerator,denominator,partial,note,direction,rank,source
+native,2026-12-18,2026-12-18,Anchor Browser,saves,Saves as,No workflow saved,,,,,false,No workflow saved,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browser Use,saves,Saves as,Workflow definition,,,,,false,Workflow definition,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browserbase,saves,Saves as,Action cache,,,,,false,Action cache,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Kernel,saves,Saves as,Not offered,,,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Oya,saves,Saves as,Generated Playwright,,,,,false,Generated Playwright,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Steel,saves,Saves as,Not offered,,,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browser Use,firstPassed,First run passed,11/20,11,tasks,11,20,false,,higher,1,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browserbase,firstPassed,First run passed,11/20,11,tasks,11,20,false,,higher,1,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Oya,firstPassed,First run passed,10/20,10,tasks,10,20,false,,higher,3,https://browserwars.ai/#native
+native,2026-12-18,2026-12-18,Anchor Browser,firstPassed,First run passed,9/20,9,tasks,9,20,false,,higher,4,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Kernel,firstPassed,First run passed,Not offered,,tasks,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,higher,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Steel,firstPassed,First run passed,Not offered,,tasks,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,higher,,https://browserwars.ai/#native
+native,2026-12-18,2026-12-18,Anchor Browser,firstMisses,First run misses,"9 timed out, 2 extraction failures",,,,,false,"9 timed out, 2 extraction failures",none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browser Use,firstMisses,First run misses,"5 timed out, 2 wrong answers, 1 extraction failure, 1 test site error",,,,,false,"5 timed out, 2 wrong answers, 1 extraction failure, 1 test site error",none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browserbase,firstMisses,First run misses,"4 wrong answers, 3 timed out, 1 generation failed, 1 test site error",,,,,false,"4 wrong answers, 3 timed out, 1 generation failed, 1 test site error",none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Kernel,firstMisses,First run misses,Not offered,,,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Oya,firstMisses,First run misses,"8 timed out, 1 extraction failure, 1 wrong answer",,,,,false,"8 timed out, 1 extraction failure, 1 wrong answer",none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Steel,firstMisses,First run misses,Not offered,,,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
+native,2026-12-18,2026-12-18,Anchor Browser,firstTime,"Median time, passed first runs",40.8 s (9 runs),,,,,false,40.8 s (9 runs),none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browser Use,firstTime,"Median time, passed first runs",80.9 s (11 runs),,,,,false,80.9 s (11 runs),none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browserbase,firstTime,"Median time, passed first runs",76.7 s (11 runs),,,,,false,76.7 s (11 runs),none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Kernel,firstTime,"Median time, passed first runs",Not offered,,,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Oya,firstTime,"Median time, passed first runs",42.4 s (10 runs),,,,,false,42.4 s (10 runs),none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Steel,firstTime,"Median time, passed first runs",Not offered,,,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
+native,2026-12-18,2026-12-18,Anchor Browser,firstTokens,"Median tokens, passed first runs",Unmeasured (9 runs),,,,,false,Unmeasured (9 runs),none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browser Use,firstTokens,"Median tokens, passed first runs","73,703 + 8,018 (11 runs)",,,,,false,"73,703 + 8,018 (11 runs)",none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browserbase,firstTokens,"Median tokens, passed first runs","164,315 + 287 (11 runs)",,,,,false,"164,315 + 287 (11 runs)",none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Kernel,firstTokens,"Median tokens, passed first runs",Not offered,,,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Oya,firstTokens,"Median tokens, passed first runs","75,834 + 158 (10 runs)",,,,,false,"75,834 + 158 (10 runs)",none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Steel,firstTokens,"Median tokens, passed first runs",Not offered,,,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Oya,replayPassed,N+1 replay pass rate,6/10 (60%),60,%,6,10,false,,higher,1,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browserbase,replayPassed,N+1 replay pass rate,1/11 (9.1%),9.090909090909092,%,1,11,false,,higher,2,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browser Use,replayPassed,N+1 replay pass rate,0/11 (0%),0,%,0,11,false,,higher,3,https://browserwars.ai/#native
+native,2026-12-18,2026-12-18,Anchor Browser,replayPassed,N+1 replay pass rate,No paired replays for 9 passes,,%,,,false,No paired replays for 9 passes,higher,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Kernel,replayPassed,N+1 replay pass rate,Not offered,,%,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,higher,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Steel,replayPassed,N+1 replay pass rate,Not offered,,%,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,higher,,https://browserwars.ai/#native
+native,2026-12-18,2026-12-18,Anchor Browser,replayMisses,Replay misses,No paired replays,,,,,false,No paired replays,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browser Use,replayMisses,Replay misses,11,,,,,false,11,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browserbase,replayMisses,Replay misses,10,,,,,false,10,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Kernel,replayMisses,Replay misses,Not offered,,,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Oya,replayMisses,Replay misses,4,,,,,false,4,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Steel,replayMisses,Replay misses,Not offered,,,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
+native,2026-12-18,2026-12-18,Anchor Browser,replayTime,"Median time, passed replays",No paired replays,,,,,false,No paired replays,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browser Use,replayTime,"Median time, passed replays",No replay passed,,,,,false,No replay passed,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browserbase,replayTime,"Median time, passed replays",13.4 s (1 run),,,,,false,13.4 s (1 run),none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Kernel,replayTime,"Median time, passed replays",Not offered,,,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Oya,replayTime,"Median time, passed replays",15.7 s (6 runs),,,,,false,15.7 s (6 runs),none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Steel,replayTime,"Median time, passed replays",Not offered,,,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
+native,2026-12-18,2026-12-18,Anchor Browser,replayCalls,"Navigation model calls, passed replays",No paired replays,,,,,false,No paired replays,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browser Use,replayCalls,"Navigation model calls, passed replays",No replay passed,,,,,false,No replay passed,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Browserbase,replayCalls,"Navigation model calls, passed replays",0 in 1 run,,,,,false,0 in 1 run,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Kernel,replayCalls,"Navigation model calls, passed replays",Not offered,,,,,false,Kernel runs Playwright the customer supplies. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Oya,replayCalls,"Navigation model calls, passed replays",0 in 6 runs,,,,,false,0 in 6 runs,none,,https://browserwars.ai/#native
+native,2026-12-16,2026-12-16,Steel,replayCalls,"Navigation model calls, passed replays",Not offered,,,,,false,Steel exports an agent trace only. Vendor docs read 2026-12-13.,none,,https://browserwars.ai/#native
+baseline,2026-12-16,2026-12-16,Anchor Browser,passed,Passed,1/1,,,1,1,false,1/1,none,,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Browser Use,passed,Passed,1/1,,,1,1,false,1/1,none,,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Browserbase,passed,Passed,1/1,,,1,1,false,1/1,none,,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Kernel,passed,Passed,1/1,,,1,1,false,1/1,none,,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Oya,passed,Passed,1/1,,,1,1,false,1/1,none,,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Steel,passed,Passed,1/1,,,1,1,false,1/1,none,,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Browser Use,startup,Startup,"4,203 ms",4203,ms,,,false,,lower,1,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Anchor Browser,startup,Startup,"5,978 ms",5978,ms,,,false,,lower,2,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Kernel,startup,Startup,"6,148 ms",6148,ms,,,false,,lower,3,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Steel,startup,Startup,"6,232 ms",6232,ms,,,false,,lower,4,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Browserbase,startup,Startup,"7,236 ms",7236,ms,,,false,,lower,5,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Oya,startup,Startup,"8,460 ms",8460,ms,,,false,,lower,6,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Oya,completion,Completion,"2,513 ms",2513,ms,,,false,,lower,1,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Anchor Browser,completion,Completion,"3,140 ms",3140,ms,,,false,,lower,2,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Kernel,completion,Completion,"3,204 ms",3204,ms,,,false,,lower,3,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Steel,completion,Completion,"3,662 ms",3662,ms,,,false,,lower,4,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Browserbase,completion,Completion,"4,408 ms",4408,ms,,,false,,lower,5,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Browser Use,completion,Completion,"5,277 ms",5277,ms,,,false,,lower,6,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Anchor Browser,input,Input tokens,"2,240",2240,tokens,,,false,,lower,1,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Browser Use,input,Input tokens,"2,240",2240,tokens,,,false,,lower,1,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Browserbase,input,Input tokens,"2,240",2240,tokens,,,false,,lower,1,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Kernel,input,Input tokens,"2,240",2240,tokens,,,false,,lower,1,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Oya,input,Input tokens,"2,240",2240,tokens,,,false,,lower,1,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Steel,input,Input tokens,"2,240",2240,tokens,,,false,,lower,1,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Oya,output,Output tokens,307,307,tokens,,,false,,lower,1,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Browserbase,output,Output tokens,385,385,tokens,,,false,,lower,2,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Browser Use,output,Output tokens,436,436,tokens,,,false,,lower,3,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Anchor Browser,output,Output tokens,492,492,tokens,,,false,,lower,4,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Kernel,output,Output tokens,535,535,tokens,,,false,,lower,5,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Steel,output,Output tokens,554,554,tokens,,,false,,lower,6,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Anchor Browser,total,Total tokens,"2,732",,,,,false,"2,732",none,,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Browser Use,total,Total tokens,"2,676",,,,,false,"2,676",none,,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Browserbase,total,Total tokens,"2,625",,,,,false,"2,625",none,,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Kernel,total,Total tokens,"2,775",,,,,false,"2,775",none,,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Oya,total,Total tokens,"2,547",,,,,false,"2,547",none,,https://browserwars.ai/#baseline
+baseline,2026-12-16,2026-12-16,Steel,total,Total tokens,"2,794",,,,,false,"2,794",none,,https://browserwars.ai/#baseline
+script,2026-12-16,2026-12-16,Anchor Browser,passed,Passed,6/6,,,6,6,false,6/6,none,,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Browser Use,passed,Passed,6/6,,,6,6,false,6/6,none,,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Browserbase,passed,Passed,6/6,,,6,6,false,6/6,none,,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Kernel,passed,Passed,6/6,,,6,6,false,6/6,none,,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Oya,passed,Passed,6/6,,,6,6,false,6/6,none,,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Steel,passed,Passed,6/6,,,6,6,false,6/6,none,,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Browser Use,handover,Handed over,612.5 ms,612.5,ms,,,false,,lower,1,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Kernel,handover,Handed over,803 ms,803,ms,,,false,,lower,2,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Browserbase,handover,Handed over,929.5 ms,929.5,ms,,,false,,lower,3,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Steel,handover,Handed over,"1,410.5 ms",1410.5,ms,,,false,,lower,4,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Anchor Browser,handover,Handed over,"1,573.5 ms",1573.5,ms,,,false,,lower,5,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Oya,handover,Handed over,"1,724 ms",1724,ms,,,false,,lower,6,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Browser Use,firstPage,First page,"3,608 ms",3608,ms,,,false,,lower,1,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Anchor Browser,firstPage,First page,"4,606.5 ms",4606.5,ms,,,false,,lower,2,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Steel,firstPage,First page,"4,890.5 ms",4890.5,ms,,,false,,lower,3,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Kernel,firstPage,First page,"5,101.5 ms",5101.5,ms,,,false,,lower,4,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Browserbase,firstPage,First page,"6,305.5 ms",6305.5,ms,,,false,,lower,5,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Oya,firstPage,First page,"6,434 ms",6434,ms,,,false,,lower,6,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Kernel,script,Script,"2,063.5 ms",2063.5,ms,,,false,,lower,1,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Anchor Browser,script,Script,"2,080.5 ms",2080.5,ms,,,false,,lower,2,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Browser Use,script,Script,"2,132 ms",2132,ms,,,false,,lower,3,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Steel,script,Script,"2,489.5 ms",2489.5,ms,,,false,,lower,4,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Browserbase,script,Script,"2,792 ms",2792,ms,,,false,,lower,5,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Oya,script,Script,"3,247 ms",3247,ms,,,false,,lower,6,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Browser Use,roundTrip,Round trip,23 ms,23,ms,,,false,,lower,1,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Anchor Browser,roundTrip,Round trip,23.5 ms,23.5,ms,,,false,,lower,2,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Kernel,roundTrip,Round trip,32.5 ms,32.5,ms,,,false,,lower,3,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Steel,roundTrip,Round trip,37 ms,37,ms,,,false,,lower,4,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Browserbase,roundTrip,Round trip,72.5 ms,72.5,ms,,,false,,lower,5,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Oya,roundTrip,Round trip,73.5 ms,73.5,ms,,,false,,lower,6,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Steel,cost,Cost per run,$0.000278,0.000277778,USD,,,false,,lower,1,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Browserbase,cost,Cost per run,$0.000408,0.0004083165,USD,,,false,,lower,2,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Oya,cost,Cost per run,$0.000415,0.00041473599999999997,USD,,,false,,lower,3,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Browser Use,cost,Cost per run,$0.001000 partial,0.001,USD,,,true,,lower,4,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Kernel,cost,Cost per run,$0.001200,0.001200002,USD,,,false,,lower,5,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Anchor Browser,cost,Cost per run,$0.010833 partial,0.010833333,USD,,,true,,lower,6,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Kernel,billed,Billed,9.0 s,9,seconds,,,false,,lower,1,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Steel,billed,Billed,10.0 s,10,seconds,,,false,,lower,2,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Browserbase,billed,Billed,12.2 s,12.2495,seconds,,,false,,lower,3,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Oya,billed,Billed,14.9 s,14.9305,seconds,,,false,,lower,4,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Anchor Browser,billed,Billed,60.0 s,60,seconds,,,false,,lower,5,https://browserwars.ai/#script
+script,2026-12-16,2026-12-16,Browser Use,billed,Billed,60.0 s,60,seconds,,,false,,lower,5,https://browserwars.ai/#script
+compatibility,2026-12-16,2026-12-16,Anchor Browser,passed,Checks passed,3/3,3,checks,3,3,false,,higher,1,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Browser Use,passed,Checks passed,3/3,3,checks,3,3,false,,higher,1,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Browserbase,passed,Checks passed,3/3,3,checks,3,3,false,,higher,1,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Kernel,passed,Checks passed,3/3,3,checks,3,3,false,,higher,1,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Oya,passed,Checks passed,3/3,3,checks,3,3,false,,higher,1,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Steel,passed,Checks passed,3/3,3,checks,3,3,false,,higher,1,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Anchor Browser,form,Form,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Browser Use,form,Form,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Browserbase,form,Form,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Kernel,form,Form,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Oya,form,Form,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Steel,form,Form,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Anchor Browser,frame,Nested frame,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Browser Use,frame,Nested frame,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Browserbase,frame,Nested frame,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Kernel,frame,Nested frame,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Oya,frame,Nested frame,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Steel,frame,Nested frame,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Anchor Browser,shadow,Shadow DOM,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Browser Use,shadow,Shadow DOM,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Browserbase,shadow,Shadow DOM,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Kernel,shadow,Shadow DOM,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Oya,shadow,Shadow DOM,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+compatibility,2026-12-16,2026-12-16,Steel,shadow,Shadow DOM,Pass,,,,,false,Pass,none,,https://browserwars.ai/#compatibility
+persistence,2026-12-16,2026-12-16,Anchor Browser,passed,Checks passed,2/2,2,checks,2,2,false,,higher,1,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Browser Use,passed,Checks passed,2/2,2,checks,2,2,false,,higher,1,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Browserbase,passed,Checks passed,2/2,2,checks,2,2,false,,higher,1,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Kernel,passed,Checks passed,2/2,2,checks,2,2,false,,higher,1,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Oya,passed,Checks passed,2/2,2,checks,2,2,false,,higher,1,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Steel,passed,Checks passed,2/2,2,checks,2,2,false,,higher,1,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Anchor Browser,cookie,Cookie,Pass,,,,,false,Pass,none,,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Browser Use,cookie,Cookie,Pass,,,,,false,Pass,none,,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Browserbase,cookie,Cookie,Pass,,,,,false,Pass,none,,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Kernel,cookie,Cookie,Pass,,,,,false,Pass,none,,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Oya,cookie,Cookie,Pass,,,,,false,Pass,none,,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Steel,cookie,Cookie,Pass,,,,,false,Pass,none,,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Anchor Browser,storage,Local storage,Pass,,,,,false,Pass,none,,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Browser Use,storage,Local storage,Pass,,,,,false,Pass,none,,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Browserbase,storage,Local storage,Pass,,,,,false,Pass,none,,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Kernel,storage,Local storage,Pass,,,,,false,Pass,none,,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Oya,storage,Local storage,Pass,,,,,false,Pass,none,,https://browserwars.ai/#persistence
+persistence,2026-12-16,2026-12-16,Steel,storage,Local storage,Pass,,,,,false,Pass,none,,https://browserwars.ai/#persistence
+transfer,2026-12-16,2026-12-16,Anchor Browser,upload_intact,Upload intact,Pass,,,,,false,Pass,none,,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Browser Use,upload_intact,Upload intact,Pass,,,,,false,Pass,none,,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Browserbase,upload_intact,Upload intact,Pass,,,,,false,Pass,none,,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Kernel,upload_intact,Upload intact,Pass,,,,,false,Pass,none,,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Oya,upload_intact,Upload intact,Pass,,,,,false,Pass,none,,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Steel,upload_intact,Upload intact,Pass,,,,,false,Pass,none,,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Anchor Browser,download_intact,Return intact,Pass,,,,,false,Pass,none,,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Browser Use,download_intact,Return intact,Pass,,,,,false,Pass,none,,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Browserbase,download_intact,Return intact,Pass,,,,,false,Pass,none,,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Kernel,download_intact,Return intact,Pass,,,,,false,Pass,none,,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Oya,download_intact,Return intact,Pass,,,,,false,Pass,none,,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Steel,download_intact,Return intact,Pass,,,,,false,Pass,none,,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Anchor Browser,upload_ms,Upload,239 ms,239,ms,,,false,,lower,1,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Browser Use,upload_ms,Upload,271 ms,271,ms,,,false,,lower,2,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Kernel,upload_ms,Upload,399 ms,399,ms,,,false,,lower,3,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Steel,upload_ms,Upload,423 ms,423,ms,,,false,,lower,4,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Browserbase,upload_ms,Upload,886 ms,886,ms,,,false,,lower,5,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Oya,upload_ms,Upload,"1,389 ms",1389,ms,,,false,,lower,6,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Anchor Browser,download_ms,Read back,138 ms,138,ms,,,false,,lower,1,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Browser Use,download_ms,Read back,166 ms,166,ms,,,false,,lower,2,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Kernel,download_ms,Read back,231 ms,231,ms,,,false,,lower,3,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Steel,download_ms,Read back,276 ms,276,ms,,,false,,lower,4,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Browserbase,download_ms,Read back,562 ms,562,ms,,,false,,lower,5,https://browserwars.ai/#transfer
+transfer,2026-12-16,2026-12-16,Oya,download_ms,Read back,"1,168 ms",1168,ms,,,false,,lower,6,https://browserwars.ai/#transfer
+idle,2026-12-16,2026-12-16,Anchor Browser,alive,Responded,Pass,,,,,false,Pass,none,,https://browserwars.ai/#idle
+idle,2026-12-16,2026-12-16,Browser Use,alive,Responded,Pass,,,,,false,Pass,none,,https://browserwars.ai/#idle
+idle,2026-12-16,2026-12-16,Browserbase,alive,Responded,Pass,,,,,false,Pass,none,,https://browserwars.ai/#idle
+idle,2026-12-16,2026-12-16,Kernel,alive,Responded,Pass,,,,,false,Pass,none,,https://browserwars.ai/#idle
+idle,2026-12-16,2026-12-16,Oya,alive,Responded,Pass,,,,,false,Pass,none,,https://browserwars.ai/#idle
+idle,2026-12-16,2026-12-16,Steel,alive,Responded,Pass,,,,,false,Pass,none,,https://browserwars.ai/#idle
+idle,2026-12-16,2026-12-16,Anchor Browser,response_ms,Response time,20 ms,20,ms,,,false,,lower,1,https://browserwars.ai/#idle
+idle,2026-12-16,2026-12-16,Browser Use,response_ms,Response time,21 ms,21,ms,,,false,,lower,2,https://browserwars.ai/#idle
+idle,2026-12-16,2026-12-16,Kernel,response_ms,Response time,32 ms,32,ms,,,false,,lower,3,https://browserwars.ai/#idle
+idle,2026-12-16,2026-12-16,Steel,response_ms,Response time,40 ms,40,ms,,,false,,lower,4,https://browserwars.ai/#idle
+idle,2026-12-16,2026-12-16,Browserbase,response_ms,Response time,75 ms,75,ms,,,false,,lower,5,https://browserwars.ai/#idle
+idle,2026-12-16,2026-12-16,Oya,response_ms,Response time,77 ms,77,ms,,,false,,lower,6,https://browserwars.ai/#idle
+concurrency,2026-12-16,2026-12-16,Anchor Browser,ready,Sessions ready,2/2,2,sessions,2,2,false,,higher,1,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Browser Use,ready,Sessions ready,2/2,2,sessions,2,2,false,,higher,1,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Browserbase,ready,Sessions ready,2/2,2,sessions,2,2,false,,higher,1,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Kernel,ready,Sessions ready,2/2,2,sessions,2,2,false,,higher,1,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Oya,ready,Sessions ready,2/2,2,sessions,2,2,false,,higher,1,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Steel,ready,Sessions ready,2/2,2,sessions,2,2,false,,higher,1,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Anchor Browser,time,Both ready,"1,737 ms",,ms,,,false,"1,737 ms",none,,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Browser Use,time,Both ready,912 ms,,ms,,,false,912 ms,none,,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Browserbase,time,Both ready,"1,754 ms",,ms,,,false,"1,754 ms",none,,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Kernel,time,Both ready,"1,400 ms",,ms,,,false,"1,400 ms",none,,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Oya,time,Both ready,"6,214 ms",,ms,,,false,"6,214 ms",none,,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Steel,time,Both ready,"1,859 ms",,ms,,,false,"1,859 ms",none,,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Anchor Browser,plan,Plan,Undisclosed,,,,,false,Undisclosed,none,,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Browser Use,plan,Plan,Undisclosed,,,,,false,Undisclosed,none,,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Browserbase,plan,Plan,Undisclosed,,,,,false,Undisclosed,none,,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Kernel,plan,Plan,Undisclosed,,,,,false,Undisclosed,none,,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Oya,plan,Plan,Undisclosed,,,,,false,Undisclosed,none,,https://browserwars.ai/#concurrency
+concurrency,2026-12-16,2026-12-16,Steel,plan,Plan,Undisclosed,,,,,false,Undisclosed,none,,https://browserwars.ai/#concurrency

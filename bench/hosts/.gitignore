@@ -1,0 +1,10 @@
+# The public checkout must never contain credentials or raw run material.
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+runs/
+
+.workflow-use

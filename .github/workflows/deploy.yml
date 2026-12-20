@@ -1,0 +1,110 @@
+# Verify every change and publish only a current, tested main commit.
+name: BrowserWars
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: browserwars-checks-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install locked Linux Bun binary
+        timeout-minutes: 2
+        run: |
+          npm ci --prefix infra/ci --ignore-scripts --no-audit --no-fund
+          echo "$GITHUB_WORKSPACE/infra/ci/node_modules/@oven/bun-linux-x64/bin" >> "$GITHUB_PATH"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      - run: uv sync --frozen --python 3.12
+        working-directory: bench/hosts
+      - run: bun install --frozen-lockfile
+        working-directory: frontend
+      - run: bun install --frozen-lockfile
+        working-directory: backend
+      - run: make check
+
+  production:
+    if: github.repository == 'oya-browser/browserwars' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://browserwars.ai
+    concurrency:
+      group: browserwars-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Install locked Linux Bun binary
+        timeout-minutes: 2
+        run: |
+          npm ci --prefix infra/ci --ignore-scripts --no-audit --no-fund
+          echo "$GITHUB_WORKSPACE/infra/ci/node_modules/@oven/bun-linux-x64/bin" >> "$GITHUB_PATH"
+      - run: bun install --frozen-lockfile
+        working-directory: frontend
+      - run: bun install --frozen-lockfile
+        working-directory: backend
+      - name: Build production website
+        working-directory: frontend
+        run: |
+          ./node_modules/.bin/opennextjs-cloudflare build --env prod
+          cmp public/preview.png .open-next/assets/preview.png
+      - name: Promote verified versions and check both domains
+        run: node infra/publish.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+  # Discovery is independent of production health. A search outage cannot trigger a rollback.
+  indexnow:
+    name: Notify IndexNow (production)
+    needs: production
+    if: ${{ !cancelled() && needs.production.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Submit production sitemap
+        run: node infra/indexnow.mjs
+      - name: Report notification failure
+        if: failure()
+        run: echo '::warning title=IndexNow notification failed::Production succeeded. Check the sitemap and ownership file, then retry with node infra/indexnow.mjs.'

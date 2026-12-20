@@ -1,0 +1,81 @@
+{
+  "providers": {
+    "oya": {
+      "attempts": 1,
+      "passed": 1,
+      "success_pct": 100.0,
+      "input_tokens": 2240,
+      "output_tokens": 307,
+      "tokens_per_success": 2547.0,
+      "startup_ms": 8460,
+      "matched_successes": 1,
+      "completion_ms": 2513,
+      "total_tokens": 2547
+    },
+    "browser-use": {
+      "attempts": 1,
+      "passed": 1,
+      "success_pct": 100.0,
+      "input_tokens": 2240,
+      "output_tokens": 436,
+      "tokens_per_success": 2676.0,
+      "startup_ms": 4203,
+      "matched_successes": 1,
+      "completion_ms": 5277,
+      "total_tokens": 2676
+    },
+    "browserbase": {
+      "attempts": 1,
+      "passed": 1,
+      "success_pct": 100.0,
+      "input_tokens": 2240,
+      "output_tokens": 385,
+      "tokens_per_success": 2625.0,
+      "startup_ms": 7236,
+      "matched_successes": 1,
+      "completion_ms": 4408,
+      "total_tokens": 2625
+    },
+    "steel": {
+      "attempts": 1,
+      "passed": 1,
+      "success_pct": 100.0,
+      "input_tokens": 2240,
+      "output_tokens": 554,
+      "tokens_per_success": 2794.0,
+      "startup_ms": 6232,
+      "matched_successes": 1,
+      "completion_ms": 3662,
+      "total_tokens": 2794
+    },
+    "kernel": {
+      "attempts": 1,
+      "passed": 1,
+      "success_pct": 100.0,
+      "input_tokens": 2240,
+      "output_tokens": 535,
+      "tokens_per_success": 2775.0,
+      "startup_ms": 6148,
+      "matched_successes": 1,
+      "completion_ms": 3204,
+      "total_tokens": 2775
+    },
+    "anchor": {
+      "attempts": 1,
+      "passed": 1,
+      "success_pct": 100.0,
+      "input_tokens": 2240,
+      "output_tokens": 492,
+      "tokens_per_success": 2732.0,
+      "startup_ms": 5978,
+      "matched_successes": 1,
+      "completion_ms": 3140,
+      "total_tokens": 2732
+    }
+  },
+  "exclusions": [
+    "unverified provider regions",
+    "missing or different browser_build",
+    "missing or different start_hash"
+  ]
+}

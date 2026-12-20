@@ -1,0 +1,200 @@
+{
+  "publisher": "Oya Browser publishes BrowserWars and is one of the hosts tested.",
+  "excludedFromRankings": true,
+  "interrupted": [
+    {
+      "study": "script",
+      "day": "2026-12-15",
+      "source": "20261215T170233393763Z",
+      "attempts": 30,
+      "shared": 4,
+      "scheduled": 36,
+      "reason": "Kernel’s dashboard menu did not become ready in round five. Round six never started.",
+      "rows": [
+        {
+          "host": "Anchor Browser",
+          "values": {
+            "passed": "5/5",
+            "handover": "1,662 ms",
+            "firstPage": "4,534.5 ms",
+            "script": "2,079.5 ms",
+            "roundTrip": "25 ms",
+            "cost": "$0.010833 partial",
+            "billed": "60.0 s"
+          }
+        },
+        {
+          "host": "Browser Use",
+          "values": {
+            "passed": "5/5",
+            "handover": "561 ms",
+            "firstPage": "3,867 ms",
+            "script": "1,930.5 ms",
+            "roundTrip": "23 ms",
+            "cost": "$0.001000 partial",
+            "billed": "60.0 s"
+          }
+        },
+        {
+          "host": "Browserbase",
+          "values": {
+            "passed": "5/5",
+            "handover": "925 ms",
+            "firstPage": "6,856.5 ms",
+            "script": "3,032 ms",
+            "roundTrip": "74.5 ms",
+            "cost": "$0.000433",
+            "billed": "13.0 s"
+          }
+        },
+        {
+          "host": "Kernel",
+          "values": {
+            "passed": "4/5",
+            "handover": "857.5 ms",
+            "firstPage": "12,271 ms",
+            "script": "2,867 ms",
+            "roundTrip": "32.5 ms",
+            "cost": "$0.002200",
+            "billed": "16.5 s"
+          }
+        },
+        {
+          "host": "Oya",
+          "values": {
+            "passed": "5/5",
+            "handover": "4,521 ms",
+            "firstPage": "10,572.5 ms",
+            "script": "4,443.5 ms",
+            "roundTrip": "149.5 ms",
+            "cost": "$0.000721",
+            "billed": "26.0 s"
+          }
+        },
+        {
+          "host": "Steel",
+          "values": {
+            "passed": "5/5",
+            "handover": "1,900.5 ms",
+            "firstPage": "10,098 ms",
+            "script": "3,698.5 ms",
+            "roundTrip": "39.5 ms",
+            "cost": "$0.000486",
+            "billed": "17.5 s"
+          }
+        }
+      ]
+    },
+    {
+      "study": "script",
+      "day": "2026-12-15",
+      "source": "20261215T154043032167Z",
+      "attempts": 24,
+      "shared": 4,
+      "scheduled": 36,
+      "reason": "The run stopped after round four. These medians were reconstructed from the recorded attempts.",
+      "rows": [
+        {
+          "host": "Anchor Browser",
+          "values": {
+            "passed": "4/4",
+            "handover": "1,934.5 ms",
+            "firstPage": "4,324 ms",
+            "script": "2,023 ms",
+            "roundTrip": "24.5 ms",
+            "cost": "$0.010833 partial",
+            "billed": "60.0 s"
+          }
+        },
+        {
+          "host": "Browser Use",
+          "values": {
+            "passed": "4/4",
+            "handover": "576 ms",
+            "firstPage": "3,640 ms",
+            "script": "1,883 ms",
+            "roundTrip": "23 ms",
+            "cost": "$0.001000 partial",
+            "billed": "60.0 s"
+          }
+        },
+        {
+          "host": "Browserbase",
+          "values": {
+            "passed": "4/4",
+            "handover": "918 ms",
+            "firstPage": "6,360.5 ms",
+            "script": "2,876 ms",
+            "roundTrip": "73 ms",
+            "cost": "$0.000416",
+            "billed": "12.5 s"
+          }
+        },
+        {
+          "host": "Kernel",
+          "values": {
+            "passed": "4/4",
+            "handover": "843.5 ms",
+            "firstPage": "6,238 ms",
+            "script": "2,136 ms",
+            "roundTrip": "33 ms",
+            "cost": "$0.001333",
+            "billed": "10.0 s"
+          }
+        },
+        {
+          "host": "Oya",
+          "values": {
+            "passed": "4/4",
+            "handover": "3,707.5 ms",
+            "firstPage": "7,388 ms",
+            "script": "3,597.5 ms",
+            "roundTrip": "107.5 ms",
+            "cost": "$0.000568",
+            "billed": "20.4 s"
+          }
+        },
+        {
+          "host": "Steel",
+          "values": {
+            "passed": "4/4",
+            "handover": "1,816 ms",
+            "firstPage": "11,212.5 ms",
+            "script": "2,977 ms",
+            "roundTrip": "38 ms",
+            "cost": "$0.000500",
+            "billed": "18.0 s"
+          }
+        }
+      ]
+    }
+  ],
+  "anchorAutomation": [
+    {
+      "study": "native",
+      "task": 344,
+      "source": "20261218T235115565444Z",
+      "day": "2026-12-18",
+      "route": "Existing session",
+      "first": "Passed · 24.456 s",
+      "generation": "Failed · 61.576 s",
+      "replay": "Not attempted",
+      "usage": null
+    },
+    {
+      "study": "native",
+      "task": 344,
+      "source": "20261218T235922669836Z",
+      "day": "2026-12-18",
+      "route": "Recorded demonstration",
+      "first": "Passed · 28.722 s",
+      "generation": "Ready · 29.966 s",
+      "replay": "Passed · 15.676 s",
+      "usage": {
+        "planned": "0",
+        "steps": "0",
+        "calls": "Not reported"
+      }
+    }
+  ]
+}

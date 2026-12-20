@@ -1,0 +1,49 @@
+{
+  "revision": "417ee9c595bd61ead7e15ffea4c9e9b1bc31bb0d",
+  "date": "2026-12-12T23:35:15.526Z",
+  "model": "gemini-3.5-flash",
+  "rows": [
+    {
+      "portal": "Availity",
+      "fixture": "fa653398e5d5244f616393d0bccaa54914ff8e77060a70c94c3b581c575f9890",
+      "before": {
+        "chars": 16417,
+        "sha256": "9841239b6871b830190cb7529d0494e16850125e6c40184df2a57f94acd49553",
+        "tokens": 4730
+      },
+      "after": {
+        "chars": 6097,
+        "sha256": "e44bf94bc51357bc49d76f862af27d78f4516e8ca3e57acdfb63a989cd527b22",
+        "tokens": 1734
+      }
+    },
+    {
+      "portal": "Carelon",
+      "fixture": "edc0ad7869447b3138f5657ac2841d11a8a8943f527dee368216f7b2f8451296",
+      "before": {
+        "chars": 4480,
+        "sha256": "1732504f62f92d73aaef3ca6d276d9ece2f724a3da75f8fa0801f607c3325ce1",
+        "tokens": 1376
+      },
+      "after": {
+        "chars": 4480,
+        "sha256": "1732504f62f92d73aaef3ca6d276d9ece2f724a3da75f8fa0801f607c3325ce1",
+        "tokens": 1376
+      }
+    },
+    {
+      "portal": "RadMD",
+      "fixture": "6446a7d3ea78ea2a8090d2edcad3ee3d753d8fbc6924706d230038bea70a7b38",
+      "before": {
+        "chars": 11188,
+        "sha256": "e5350dbba4aff294e717524db3bcff5a4d2f9be00902e12259c0354c5ac7b8dd",
+        "tokens": 3413
+      },
+      "after": {
+        "chars": 4354,
+        "sha256": "ed86f958cf9f0b423bbf488261863f39156c5587db16f2c3b75cec597d92b6b6",
+        "tokens": 1295
+      }
+    }
+  ]
+}

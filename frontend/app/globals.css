@@ -1,0 +1,158 @@
+/* Report typography, page structure, index and evidence. */
+@import "./view/scoreboard.css";
+
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#fafbfc, #0c0e12);
+  --paper: light-dark(#fff, #13161c);
+  --sky: light-dark(#edf3ff, #162442);
+  --tint: light-dark(#f5f7fa, #191e26);
+  --line: light-dark(#dce0e7, #303742);
+  --track: light-dark(#edf0f5, #2b3446);
+  --control: light-dark(#798596, #818ea5);
+  --ink: light-dark(#11151c, #f4f6f9);
+  --quiet: light-dark(#515d6f, #adb7c8);
+  --blue: light-dark(#204bdb, #91afff);
+  --bar: light-dark(#315cf5, #799cff);
+  --shadow: light-dark(#121e3507, transparent);
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --small: .875rem;
+  --title: clamp(1.875rem, 3.5vw, 2.25rem);
+  --section: clamp(1.375rem, 2.2vw, 1.625rem);
+  --subheading: 1.125rem;
+  --radius: .625rem;
+  --corner: .375rem;
+  --gap: 1rem;
+  --inset: 1.25rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --index: 12.5rem;
+  --column-gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  --touch: 2.75rem;
+  --space: clamp(1.75rem, 3vw, 2.5rem);
+}
+:root[data-theme="dark"] { color-scheme: dark }
+:root[data-theme="light"] { color-scheme: light }
+*, *::before, *::after { box-sizing: border-box }
+body {
+  margin: 0; background: var(--background); color: var(--ink);
+  font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, figure, dl, dd { margin: 0 }
+h1, h2, h3, h4, .brand { line-height: 1.2; font-weight: 600; letter-spacing: -.032em; text-wrap: balance }
+h1 { font-size: var(--title); letter-spacing: -.045em }
+h2 { font-size: var(--section) }
+h3 { font-size: var(--subheading); letter-spacing: -.02em }
+h4 { font-size: 1rem; letter-spacing: -.015em }
+p { max-width: 72ch; color: var(--quiet); text-wrap: pretty }
+a { color: inherit; text-decoration: none }
+button, select { font: inherit; color: inherit; cursor: pointer; min-height: var(--touch) }
+button { border: 0; padding: 0; background: none }
+select {
+  max-width: 100%; border-radius: var(--corner); padding: .5rem .75rem; font-size: 1rem;
+  border: 1px solid var(--control); color: var(--ink); background: var(--paper);
+}
+select:hover { border-color: var(--blue) }
+a:hover, button:hover { color: var(--blue) }
+a:active, button:active { text-decoration: underline; text-underline-offset: .25em }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px }
+code { overflow-wrap: anywhere; font: var(--small)/1.5 var(--mono) }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.wrap { width: min(82rem, 100% - 2 * var(--gutter)); margin-inline: auto }
+section { scroll-margin-top: 1.5rem }
+header { background: var(--paper); border-bottom: 1px solid var(--line) }
+.nav, .nav nav, .nav a, .theme, footer, footer a { display: flex; align-items: center }
+.nav, footer { gap: var(--gap); font-size: var(--small); font-weight: 500 }
+.nav { min-height: 4rem }
+.nav a, footer a { min-height: var(--touch) }
+.brand { gap: .625rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -.045em; margin-right: var(--column-gap) }
+.nav nav { gap: 1.75rem; color: var(--quiet) }
+.credit { margin-left: auto; gap: .375rem }
+.icon { width: 1.125rem; height: 1.125rem; flex: none }
+.arrow { width: 1rem; color: var(--quiet) }
+.nav-tools { display: flex; flex: none }
+.nav-tools a, .theme { width: var(--touch); justify-content: center; border-radius: var(--corner) }
+.nav-tools a:hover, .theme:hover { background: var(--tint) }
+.github-mark { width: 1.25rem; height: 1.25rem }
+.sun, [data-theme="dark"] .moon { display: none }
+[data-theme="dark"] .sun { display: block }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .moon { display: none }
+  :root:not([data-theme]) .sun { display: block }
+}
+
+.masthead { background: var(--paper); border-bottom: 1px solid var(--line); overflow: clip }
+.lead { position: relative; display: grid; gap: .5rem; align-content: center; min-height: 10.5rem; padding-block: 1.5rem }
+.lead::after {
+  content: ""; position: absolute; inset: 0 -2.25rem 0 auto; width: 50%; background: var(--bar);
+  mask: url(/contours.svg) center right / contain no-repeat; pointer-events: none;
+}
+.summary {
+  font: 500 var(--small)/1.5 var(--mono); color: var(--blue); letter-spacing: -.015em;
+}
+.lead p { width: 53%; max-width: 100%; letter-spacing: -.01em }
+
+.layout {
+  display: grid; grid-template-columns: var(--index) minmax(0, 1fr); gap: var(--column-gap);
+  align-items: start; padding-top: var(--space);
+}
+.rail { position: sticky; top: 1.5rem; display: grid; gap: 1.75rem; font-size: var(--small); color: var(--quiet) }
+.rail .label { margin: .25rem 0 .75rem; color: var(--ink); letter-spacing: -.01em; font-weight: 600 }
+.rail a {
+  display: flex; align-items: center; gap: .5rem; min-height: 2.375rem; padding: .375rem 0 .375rem 1rem;
+  border-left: 1px solid var(--line);
+}
+.rail a[aria-current] { font-weight: 600; color: var(--blue); border-color: currentColor; box-shadow: inset 1px 0 currentColor }
+.rail > a { border-left-color: transparent }
+.rail a:hover { background: var(--tint) }
+.rail a:focus-visible { outline-offset: -2px }
+
+.report > section { padding-bottom: calc(var(--space) + 1rem) }
+.report > section + section { border-top: 1px solid var(--line); padding-top: var(--space) }
+#method > div { margin-top: 2rem }
+#method h3, #method p + p { margin-block: .875rem }
+#method a { color: var(--blue); text-decoration: underline; text-underline-offset: .18em }
+#method code { color: var(--ink); background: var(--tint); padding: .125rem .25rem; border-radius: .25rem }
+.evidence { padding-block: 1.5rem; border-block-start: 1px solid var(--line) }
+.evidence p { margin-block: .5rem 1rem; font-size: var(--small); max-width: none }
+.defs { display: grid; grid-template-columns: minmax(8rem, 1fr) 3fr; gap: .625rem 1rem }
+.defs > div { display: contents }
+.defs dt { font-weight: 600 }
+.defs dd { color: var(--quiet) }
+footer {
+  color: var(--quiet); justify-content: space-between; flex-wrap: wrap; row-gap: .25rem;
+  border-top: 1px solid var(--line); padding-block: 1rem;
+}
+
+@media (pointer: coarse) { .rail a { min-height: var(--touch) } }
+@media (max-height: 40rem) { .rail { position: static } }
+@media (max-width: 60rem) {
+  .nav .credit { display: none }
+  .nav { justify-content: space-between }
+  .brand { margin: 0 }
+  .layout { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; padding-top: 0 }
+  .rail {
+    position: static; display: flex; gap: 0; white-space: nowrap; overflow-x: auto;
+    border-bottom: 1px solid var(--line); scrollbar-width: thin;
+    mask: linear-gradient(to right, black calc(100% - 1.5rem), transparent);
+    scroll-padding-inline-end: 2rem; padding-right: 1.5rem;
+  }
+  .rail .label { display: none }
+  .rail div { display: flex }
+  .rail a { padding: .5rem .75rem; border: 0; min-height: 3.25rem }
+  .rail a[aria-current] { box-shadow: inset 0 -2px currentColor }
+  .lead p { width: 54% }
+}
+@media (max-width: 45rem) {
+  :root { --inset: 1rem }
+  .nav { min-height: 3.5rem }
+  .nav nav { display: none }
+  .lead::after { width: 60%; top: -1rem; bottom: auto; height: 5rem; opacity: .55 }
+  .lead p { width: 100% }
+  .lead h1 { position: relative; z-index: 1 }
+  .defs { display: block }
+  .defs dt { margin-top: .75rem }
+}
+@media (max-width: 30rem) {
+  footer span { flex-basis: 100% }
+}
