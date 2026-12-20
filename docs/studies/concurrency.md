@@ -11,12 +11,12 @@ All six hosts brought two browsers to readiness on December 16, 2026. The runner
 | Browser Use | 2/2 | 912 |
 | Browserbase | 2/2 | 1,754 |
 | Kernel | 2/2 | 1,400 |
-| Oya | 2/2 | 6,214 |
+| Oya (December 20, v1.0.398) | 2/2 | 3,156 |
 | Steel | 2/2 | 1,859 |
 
 ## Why the time column is unranked
 
-Readiness counts tie. Elapsed time reflects when the slower of the two starts finished. The accounts had undisclosed tiers and each host ran just once. Oya used one warm start and one Daytona start. These observations cannot isolate the contribution of the fallback.
+Readiness counts tie. Elapsed time reflects when the slower of the two starts finished. The accounts had undisclosed tiers and each host ran just once. Oya’s row is from a rerun of Oya alone on December 20, 2026 on v1.0.398. The other hosts were not run again. On December 16 it took 6,214 ms, with one warm start and one Daytona start.
 
 Two successes demonstrate that both sessions could coexist under the tested conditions. Extrapolating to ten or a thousand browsers would require controlled account limits, a larger workload and separate evidence for failures and queuing.
 

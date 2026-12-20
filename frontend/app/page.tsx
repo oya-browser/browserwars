@@ -64,6 +64,9 @@ function Method({ entries }: { entries: Entry[] }) {
         playbooks, Oya was run again by itself on December 20 with the same tasks, time limit and grader. The other
         hosts were not run again, so their results are still from December 16. Oya’s December 16 results were 10 of 20
         first runs and 6 of 10 replays.</p>
+      <p>Oya’s rows in Same script, Controlled compatibility, Session persistence, File transfer, Idle resume and
+        Concurrency are also from runs of Oya alone on December 20 on {OYA_RERUN.release}, under each study’s own
+        protocol. Shared agent was not run again, because that study needs at least two hosts in one run.</p>
       <p>For N+1, the denominator is that host’s first-run passes. Each pass gets one chance to repeat the same task
         in a fresh signed-in session. Only a saved workflow that passes the grader with zero navigation model calls counts.
         Failed first runs never count as replay misses. Hosts without paired replays receive no rank.</p>

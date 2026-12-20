@@ -25,7 +25,7 @@ configs:
 - `studies.json` describes the metric definitions, limitations, study dates and public evidence identifiers.
 - `supplements.json` keeps the interrupted script observations and the separate Anchor automation experiment outside the rankings.
 
-The evidence covers December 16 and 18, 2026 for the main comparisons, and December 20, 2026 for Oya’s rows in the own-agents study, which come from a rerun of Oya alone. Earlier supplemental observations have their own dates. No raw browser sessions, credentials, private traces or third-party task collections are included.
+The evidence covers December 16 and 18, 2026 for the main comparisons, and December 20, 2026 for Oya’s rows in every study except Shared agent, which come from reruns of Oya alone. Earlier supplemental observations have their own dates. No raw browser sessions, credentials, private traces or third-party task collections are included.
 
 ## How to use the table
 

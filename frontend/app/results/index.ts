@@ -16,6 +16,7 @@ import { alphabetical, coverHosts, NAMES } from "./hosts";
 import { diagnostics, ARCHIVE } from "./diagnostics";
 import { completeAnchor, completeScript, evidenceDay, placementNote, verifiedAgentModel } from "./evidence";
 import { infrastructure } from "./snapshots";
+import { OYA_RELEASE, RERUN_IDS, SCRIPT_RERUN, oyaScript, rerunNote as dated } from "./rerun";
 export * from "./client";
 export { alphabetical, NAMES } from "./hosts";
 export { completeScript } from "./evidence";
@@ -32,7 +33,7 @@ export function anchorInterruption({ outcome, task }: NonNullable<typeof anchor.
  * Public summaries come from the listed folders under bench/hosts/runs.
  * The native aggregator retains every completed task without exposing private attempts.
  */
-export const RUNS = { ...ARCHIVE, native: native.runs, rerun: oyaRerun.runs, script: ["20261216T200348532213Z"], interrupted: ["20261215T170233393763Z"], earlier: ["20261215T154043032167Z"] };
+export const RUNS = { ...ARCHIVE, native: native.runs, rerun: oyaRerun.runs, reruns: [...oyaRerun.runs, ...RERUN_IDS], scriptRerun: [SCRIPT_RERUN], script: ["20261216T200348532213Z"], interrupted: ["20261215T170233393763Z"], earlier: ["20261215T154043032167Z"] };
 
 /** Count graded passes across the two verified studies without exposing individual attempt records. */
 export function agentModelEvidence() {
@@ -83,14 +84,12 @@ const anchorPilot = automationPilot(automation);
  * Oya's rows come from a later run of Oya alone, after a release that changed its results. The other hosts were
  * not run again, so the report says which day and release each side is from wherever the numbers appear.
  */
-export const OYA_RERUN = { run: oyaRerun.runs[0], day: oyaRerun.day, release: "v1.0.398" };
+export const OYA_RERUN = { run: oyaRerun.runs[0], day: oyaRerun.day, release: OYA_RELEASE };
 if (oyaRerun.runs.length !== 1 || oyaRerun.rounds !== native.rounds || oyaRerun.timeout_s !== native.timeout_s ||
     oyaRerun.discarded.length || String(oyaRerun.tasks) !== String(native.tasks)) {
   throw new Error("The Oya rerun must cover the same tasks, rounds and time limit as the original native study.");
 }
-const longDate = (day: string) => new Date(day).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
-const rerunNote = `Oya was run again by itself on ${longDate(OYA_RERUN.day)} on ${OYA_RERUN.release}, on the same ${native.tasks.length} tasks. ` +
-  `The other hosts’ results are from ${longDate(native.day)}.`;
+const rerunNote = dated(OYA_RERUN.run, native.day, `, on the same ${native.tasks.length} tasks`);
 const hosts: Record<string, NativeHost> = {
   ...native.native,
   oya: oyaRerun.native.oya,
@@ -107,7 +106,11 @@ const anchorNote = anchorSample.complete
   ? `Anchor Browser ran separately on ${anchorDate} using the same ${TASKS} tasks.`
   : `Anchor Browser ran separately on ${anchorDate}. It passed ${anchor.first.passed} of ${anchorAttempts} attempts. ` +
     `${misses(anchor.first.misses)}. ${TASKS - anchorAttempts} tasks never started before the billing interruption.`;
-const providers: Record<string, ScriptHost> = script.providers;
+if (oyaScript.rounds !== script.rounds || oyaScript.providers.oya.passed !== script.rounds || oyaScript.errors.length) {
+  throw new Error("The Oya same-script rerun must pass the same number of rounds as the original study.");
+}
+const providers: Record<string, ScriptHost> = { ...script.providers, oya: oyaScript.providers.oya };
+const scriptNote = dated(SCRIPT_RERUN, evidenceDay(RUNS.script[0]), `, ${script.rounds} rounds of the same script`);
 
 /** A cell with no number: it never draws a bar and always sorts last. */
 const words = (text: string): Cell => ({ value: null, text });
@@ -243,8 +246,8 @@ export function studies(): Study[] {
     { id: "script", group: "Browser infrastructure", status: "Measured", day: evidenceDay(RUNS.script[0]),
       label: "Same script", title: "Same script",
       caveat: "Diagnostic · Provider regions are unverified. Browser builds and starting states differ or are missing. The charts use only the complete six-host run. Anchor’s estimate includes $0.01 per session." +
-        placementNote(RUNS.script[0], providers.oya.attempts), runs: RUNS.script,
-      intro: `No model. One checked-in Playwright script, run ${ROUNDS} times from the same runner over CDP on every host. Timings use the ${script.shared_rounds} rounds every host passed.`,
+        ` ${scriptNote}` + placementNote(SCRIPT_RERUN, providers.oya.attempts), runs: [...RUNS.script, SCRIPT_RERUN],
+      intro: `No model. One checked-in Playwright script, run ${ROUNDS} times from the same runner over CDP on every host. Timings use the ${script.shared_rounds} rounds every host passed. ${scriptNote}`,
       metrics: SCRIPT_METRICS, interrupted: history, hosts: alphabetical(Object.keys(providers)).map((slug) => scriptRow(slug, providers[slug])) },
   ];
   return reports.map(coverHosts);

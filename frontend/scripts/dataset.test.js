@@ -56,8 +56,9 @@ test("answer timings stop before the grader runs", () => {
 });
 
 test("duration units and incomplete prices match the report", () => {
-  expect(row("script", "billed", "Oya")).toMatchObject({ unit: "seconds", value: 14.9305 });
-  expect(row("script", "firstPage", "Oya")).toMatchObject({ unit: "ms", value: 6434 });
+  expect(row("script", "billed", "Oya")).toMatchObject({ unit: "seconds", value: 10.2, observed_from: "2026-12-20" });
+  expect(row("script", "firstPage", "Oya")).toMatchObject({ unit: "ms", value: 4925.5 });
+  expect(row("script", "firstPage", "Browserbase").observed_from).toBe("2026-12-16");
   expect(row("script", "cost", "Anchor Browser")).toMatchObject({ unit: "USD", partial: true });
 });
 

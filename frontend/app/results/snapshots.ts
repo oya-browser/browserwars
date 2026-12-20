@@ -5,7 +5,9 @@ import persistence from "./persistence.json";
 import transfer from "./transfer.json";
 import idle from "./idle.json";
 import compatibility from "./compatibility.json";
-import { measured, type Evidence } from "./infrastructure";
+import { measured, sameProtocol, type Evidence } from "./infrastructure";
+import { evidenceDay } from "./evidence";
+import { infraRerun, rerunNote } from "./rerun";
 import { plans } from "./plans";
 import type { Entry } from "./types";
 
@@ -20,8 +22,17 @@ export const snapshots: Record<string, [string, Evidence]> = {
 /** Leave unrun studies visible even when their neighbours already have observations. */
 export function infrastructure(): Entry[] {
   return plans.map((plan) => {
-    if (plan.id === "concurrency") return concurrency(plan, concurrent);
+    const rerun = infraRerun(plan.id);
+    if (plan.id === "concurrency") {
+      const original = evidenceDay(Object.keys(concurrent)[0]);
+      return concurrency(plan, concurrent, rerun && { run: rerun[0], evidence: rerun[1], note: rerunNote(rerun[0], original) });
+    }
     const snapshot = snapshots[plan.id];
-    return snapshot ? measured(plan, ...snapshot) : plan;
+    if (!snapshot) return plan;
+    const [run, evidence] = snapshot;
+    if (!rerun || !sameProtocol(plan.id, rerun[1])) return measured(plan, run, evidence);
+    // Oya's row is its own later observation. Every other row is the original one.
+    const attempts = evidence.attempts.map((a) => (a.provider === "oya" ? rerun[1].attempts[0] : a));
+    return measured(plan, run, { ...evidence, attempts }, { run: rerun[0], note: rerunNote(rerun[0], evidenceDay(run)) });
   });
 }

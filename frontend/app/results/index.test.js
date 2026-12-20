@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import native from "./native.json";
 import oyaRerun from "./oya-rerun.json";
+import oyaScript from "./script-oya-rerun.json";
 import anchor from "./anchor-native.json";
 import script from "./script.json";
 import earlier from "./script-earlier.json";
@@ -131,7 +132,7 @@ describe("studies", () => {
   test("each script value is the evidence's own, and a partial cost says so", () => {
     for (const host of scriptStudy.hosts) {
       if (host.status === "Not measured") continue;
-      const p = script.providers[host.slug];
+      const p = (host.slug === "oya" ? oyaScript : script).providers[host.slug];
       const c = host.cells;
       expect([c.passed.text, c.handover.value, c.firstPage.value, c.script.value, c.roundTrip.value, c.cost.value, c.billed.value])
         .toEqual([`${p.passed}/${p.attempts}`, p.handover_ms, p.ready_ms, p.script_ms, p.roundtrip_ms, p.usd, p.bill_ms]);
@@ -187,7 +188,7 @@ describe("evidence copies", () => {
   const source = (name) => join(import.meta.dir, "../../../bench/hosts/runs", RUNS[name].join("+"),
     ["native", "rerun"].includes(name) && RUNS[name].length === 1 ? "aggregate.json" : "summary.json");
   // runs/ is not in git, so this only checks a machine that holds the evidence.
-  for (const [name, copy] of [["native", native], ["rerun", oyaRerun], ["script", script], ["interrupted", interrupted]]) {
+  for (const [name, copy] of [["native", native], ["rerun", oyaRerun], ["scriptRerun", oyaScript], ["script", script], ["interrupted", interrupted]]) {
     test.skipIf(!existsSync(source(name)))(`the ${name} copy is unchanged from its evidence`, () => {
       expect(copy).toEqual(JSON.parse(readFileSync(source(name), "utf8")));
     });

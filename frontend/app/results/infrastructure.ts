@@ -74,16 +74,28 @@ function valid(id: string, { complete, plan, attempts }: Evidence) {
     attempts.length === expected.length;
 }
 
-/** An interrupted run keeps its protocol and never contributes partial ranks. */
-export function measured(plan: Plan, run: string, evidence: Evidence): Entry {
+/** Whether a single-host rerun followed this study's protocol and measured cleanly. Anything else keeps the original row. */
+export function sameProtocol(id: string, { complete, plan, attempts: [a] }: Evidence) {
+  return complete && plan.study === id && plan.protocol === "browserwars-infra/1" &&
+    JSON.stringify(plan.settings) === JSON.stringify(protocols[id]) &&
+    a?.outcome === "measured" && a.cleanup_failed === false;
+}
+
+/**
+ * An interrupted run keeps its protocol and never contributes partial ranks.
+ * `rerun` names a later folder some rows came from and the sentence that dates it, so the study never shows
+ * rows from two days under one date.
+ */
+export function measured(plan: Plan, run: string, evidence: Evidence, rerun?: { run: string; note: string }): Entry {
   if (!valid(plan.id, evidence)) return { ...plan, status: "Interrupted" };
   const checks = definitions[plan.id];
   const metrics = checks.some((m) => m.chart) ? checks : [coverage(checks), ...checks];
   const day = evidenceDay(run);
+  const note = rerun ? ` ${rerun.note}` : "";
   const report: Study = {
-    ...plan, status: "Measured", day, metrics, runs: [run],
+    ...plan, status: "Measured", day, metrics, runs: rerun ? [run, rerun.run] : [run], intro: `${plan.intro}${note}`,
     caveat: "Diagnostic · One observation per host across six hosts. No retries. Provider regions are unverified." +
-      placementNote(run, protocols[plan.id].sessions ?? 1),
+      note + placementNote(rerun?.run ?? run, protocols[plan.id].sessions ?? 1),
     hosts: evidence.attempts.map((a) => {
       const cells = Object.fromEntries(checks.map((m) => [m.key, cell(a, m)]));
       if (metrics.length !== checks.length) cells.passed = passed(a, Object.values(cells));

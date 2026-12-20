@@ -11,8 +11,10 @@ Every browser responded to a single evaluation after 60 seconds without commands
 | Browser Use | 21 |
 | Browserbase | 75 |
 | Kernel | 32 |
-| Oya | 77 |
+| Oya (December 20, v1.0.398) | 41 |
 | Steel | 40 |
+
+Oya’s row is from a rerun of Oya alone on December 20, 2026 on v1.0.398. The other hosts were not run again.
 
 ## What this means for an agent
 

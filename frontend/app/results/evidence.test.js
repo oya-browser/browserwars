@@ -41,7 +41,7 @@ test("model attribution expires when either verified run changes or a new run jo
 test("each panel and interruption keeps its own UTC date", () => {
   for (const study of catalogue()) {
     // Oya's later rerun is dated in the study's own words and in each of its dataset rows.
-    for (const run of study.runs.filter((id) => !RUNS.rerun.includes(id))) expect(study.day.replaceAll("-", "")).toBe(run.slice(0, 8));
+    for (const run of study.runs.filter((id) => !RUNS.reruns.includes(id))) expect(study.day.replaceAll("-", "")).toBe(run.slice(0, 8));
     for (const report of study.interrupted ?? []) expect(report.day.replaceAll("-", "")).toBe(report.source.slice(0, 8));
   }
   expect(evidenceDay("20270101T000000000001Z-infra")).toBe("2027-01-01");

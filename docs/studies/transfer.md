@@ -11,8 +11,10 @@ All six browsers received and returned the same payload intact on December 16, 2
 | Browser Use | 271 | 166 |
 | Browserbase | 886 | 562 |
 | Kernel | 399 | 231 |
-| Oya | 1,389 | 1,168 |
+| Oya (December 20, v1.0.398) | 604 | 453 |
 | Steel | 423 | 276 |
+
+Oya’s row is from a rerun of Oya alone on December 20, 2026 on v1.0.398. The other hosts were not run again.
 
 ## Reading the timings
 

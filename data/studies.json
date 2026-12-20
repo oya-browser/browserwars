@@ -141,10 +141,11 @@
       "title": "Same script",
       "group": "Browser infrastructure",
       "day": "2026-12-16",
-      "method": "No model. One checked-in Playwright script, run 6 times from the same runner over CDP on every host. Timings use the 6 rounds every host passed.",
-      "limitations": "Diagnostic · Provider regions are unverified. Browser builds and starting states differ or are missing. The charts use only the complete six-host run. Anchor’s estimate includes $0.01 per session. Oya v1.0.385 starts · 6 warm · 0 Daytona · 0 unverified.",
+      "method": "No model. One checked-in Playwright script, run 6 times from the same runner over CDP on every host. Timings use the 6 rounds every host passed. Oya was run again by itself on December 20, 2026 on v1.0.398, 6 rounds of the same script. The other hosts’ results are from December 16, 2026.",
+      "limitations": "Diagnostic · Provider regions are unverified. Browser builds and starting states differ or are missing. The charts use only the complete six-host run. Anchor’s estimate includes $0.01 per session. Oya was run again by itself on December 20, 2026 on v1.0.398, 6 rounds of the same script. The other hosts’ results are from December 16, 2026.",
       "runs": [
-        "20261216T200348532213Z"
+        "20261216T200348532213Z",
+        "20261220T135405480073Z"
       ],
       "source": "https://browserwars.ai/#script",
       "metrics": [
@@ -204,15 +205,16 @@
       "title": "Controlled compatibility",
       "group": "Browser infrastructure",
       "day": "2026-12-16",
-      "method": "Can a browser run common interactions on the same test page?",
-      "limitations": "Diagnostic · One observation per host across six hosts. No retries. Provider regions are unverified. Oya v1.0.385 starts · 1 warm · 0 Daytona · 0 unverified.",
+      "method": "Can a browser run common interactions on the same test page? Oya was run again by itself on December 20, 2026 on v1.0.398. The other hosts’ results are from December 16, 2026.",
+      "limitations": "Diagnostic · One observation per host across six hosts. No retries. Provider regions are unverified. Oya was run again by itself on December 20, 2026 on v1.0.398. The other hosts’ results are from December 16, 2026.",
       "checks": [
         "Fill a form and verify the submitted value.",
         "Check a nested frame and a shadow DOM control.",
         "Record a separate result for each check. The runner serves the page locally and contacts no third-party sites."
       ],
       "runs": [
-        "20261216T200615562507Z-infra"
+        "20261216T200615562507Z-infra",
+        "20261220T140312173944Z-infra"
       ],
       "source": "https://browserwars.ai/#compatibility",
       "metrics": [
@@ -251,15 +253,16 @@
       "title": "Session persistence",
       "group": "Browser infrastructure",
       "day": "2026-12-16",
-      "method": "What survives when the host releases a browser and reopens its profile?",
-      "limitations": "Diagnostic · One observation per host across six hosts. No retries. Provider regions are unverified. Oya v1.0.385 starts · 2 warm · 0 Daytona · 0 unverified.",
+      "method": "What survives when the host releases a browser and reopens its profile? Oya was run again by itself on December 20, 2026 on v1.0.398. The other hosts’ results are from December 16, 2026.",
+      "limitations": "Diagnostic · One observation per host across six hosts. No retries. Provider regions are unverified. Oya was run again by itself on December 20, 2026 on v1.0.398. The other hosts’ results are from December 16, 2026.",
       "checks": [
         "Write and verify a cookie and a local storage value in a fresh profile.",
         "Release the browser and reopen that profile after 10 seconds.",
         "Report each value independently. Remove the test profile after the run."
       ],
       "runs": [
-        "20261216T200746007798Z-infra"
+        "20261216T200746007798Z-infra",
+        "20261220T140319030431Z-infra"
       ],
       "source": "https://browserwars.ai/#persistence",
       "metrics": [
@@ -291,15 +294,16 @@
       "title": "File transfer",
       "group": "Browser infrastructure",
       "day": "2026-12-16",
-      "method": "Can a browser receive and return the same file intact?",
-      "limitations": "Diagnostic · One observation per host across six hosts. No retries. Provider regions are unverified. Oya v1.0.385 starts · 1 warm · 0 Daytona · 0 unverified.",
+      "method": "Can a browser receive and return the same file intact? Oya was run again by itself on December 20, 2026 on v1.0.398. The other hosts’ results are from December 16, 2026.",
+      "limitations": "Diagnostic · One observation per host across six hosts. No retries. Provider regions are unverified. Oya was run again by itself on December 20, 2026 on v1.0.398. The other hosts’ results are from December 16, 2026.",
       "checks": [
         "Send a fixed 64 KiB file to the test page.",
         "Read the bytes back through the browser connection.",
         "Check both digests and record the time in each direction."
       ],
       "runs": [
-        "20261216T200550439634Z-infra"
+        "20261216T200550439634Z-infra",
+        "20261220T140336455706Z-infra"
       ],
       "source": "https://browserwars.ai/#transfer",
       "metrics": [
@@ -338,15 +342,16 @@
       "title": "Idle resume",
       "group": "Browser infrastructure",
       "day": "2026-12-16",
-      "method": "How quickly does a session respond after a minute without commands?",
-      "limitations": "Diagnostic · One observation per host across six hosts. No retries. Provider regions are unverified. Oya v1.0.385 starts · 1 warm · 0 Daytona · 0 unverified.",
+      "method": "How quickly does a session respond after a minute without commands? Oya was run again by itself on December 20, 2026 on v1.0.398. The other hosts’ results are from December 16, 2026.",
+      "limitations": "Diagnostic · One observation per host across six hosts. No retries. Provider regions are unverified. Oya was run again by itself on December 20, 2026 on v1.0.398. The other hosts’ results are from December 16, 2026.",
       "checks": [
         "Confirm the browser is ready.",
         "Wait 60 seconds with the connection open.",
         "Send one command and record whether it succeeded and how long it took."
       ],
       "runs": [
-        "20261216T201408213399Z-infra"
+        "20261216T201408213399Z-infra",
+        "20261220T140344790350Z-infra"
       ],
       "source": "https://browserwars.ai/#idle",
       "metrics": [
@@ -371,8 +376,8 @@
       "title": "Concurrency",
       "group": "Browser infrastructure",
       "day": "2026-12-16",
-      "method": "Can the host start two sessions at the same time?",
-      "limitations": "Diagnostic · One two-session run per host. Account tiers are undisclosed. Oya starts · 1 warm · 1 Daytona · 0 unverified.",
+      "method": "Can the host start two sessions at the same time? Oya was run again by itself on December 20, 2026 on v1.0.398. The other hosts’ results are from December 16, 2026.",
+      "limitations": "Diagnostic · One two-session run per host. Account tiers are undisclosed. Oya was run again by itself on December 20, 2026 on v1.0.398. The other hosts’ results are from December 16, 2026.",
       "checks": [
         "Record the account plan for each host.",
         "Start two sessions together and hold them open until both attempts finish.",
@@ -384,7 +389,8 @@
         "20261216T201351197110Z-infra",
         "20261216T201355256792Z-infra",
         "20261216T201359505137Z-infra",
-        "20261216T201403072941Z-infra"
+        "20261216T201403072941Z-infra",
+        "20261220T140449082043Z-infra"
       ],
       "source": "https://browserwars.ai/#concurrency",
       "metrics": [
