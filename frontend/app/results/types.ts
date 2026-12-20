@@ -14,17 +14,9 @@ export type Metric = {
 /** A host's values in one study; `note` explains a host that has no values at all. */
 export type HostRow = { slug: string; name: string; status?: "Not measured" | "Not offered"; note?: string; cells: Record<string, Cell> };
 
-/** One independent pilot has no sortable values or rank. A missing replay has no usage evidence. */
-export type AutomationTrial = {
-  source: string; day: string; route: string; first: string; generation: string; replay: string;
-  usage: { planned: string; steps: string; calls: string } | null;
-};
-
 /** A study as the page shows it. `runs` are its evidence folders: more than one when a run was split. */
 export type Study = {
   group: "Agent browsers" | "Browser infrastructure"; status: "Measured"; checks?: string[]; day: string; caveat: string;
-  automation?: { task: number; trials: AutomationTrial[] };
-  interrupted?: { source: string; day: string; hosts: HostRow[]; shared: number; attempts: number; scheduled: number; reason: string }[];
   id: string; label: string; title: string; intro: string; runs: string[]; metrics: Metric[]; hosts: HostRow[];
 };
 

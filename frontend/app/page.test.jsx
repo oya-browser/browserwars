@@ -7,7 +7,6 @@ import { Chart } from "./view/Chart";
 import { Compare } from "./view/Compare";
 import { catalogue, RUNS, studies } from "./results";
 import native from "./results/native.json";
-import pilots from "./results/anchor-automation.json";
 
 const html = renderToStaticMarkup(<Home />);
 const text = html.replace(/<[^>]+>/g, " ");
@@ -82,16 +81,6 @@ test("ranks and their limits are stated once, in the methodology", () => {
     expect(section("method")).toContain(limit);
   }
   expect(text.match(/Ranks describe this run/g)).toHaveLength(1);
-});
-
-test("the current script rankings and the full table precede historical attempts", () => {
-  const report = section("script");
-  const first = report.indexOf("<figure");
-  const past = report.indexOf('class="panel interruption"');
-  expect(first).toBeGreaterThan(-1);
-  expect(past).toBeGreaterThan(report.lastIndexOf("</figure>"));
-  expect(report.indexOf("</table>")).toBeGreaterThan(first);
-  expect(past).toBeGreaterThan(report.indexOf("</table>"));
 });
 
 test("a host without the feature is listed with its reason, not left out", () => {
@@ -244,30 +233,6 @@ test("Anchor has a first-run rank, no replay rank and independent same-script re
   expect(section("script")).toContain(anchor.cells.handover.text);
 });
 
-test("the Automation Tasks pilot follows the native table without changing its ranks or inferring model calls", () => {
-  const panel = section("native");
-  const start = panel.indexOf('class="panel automation"');
-  expect(start).toBeGreaterThan(panel.lastIndexOf("</table>"));
-  const pilot = panel.slice(start).split("</article>")[0];
-  expect(pilot).toContain("Anchor Automation Tasks · Task 344");
-  expect(pilot).toContain("Excluded from N+1");
-  expect(pilot).not.toMatch(/Rank |class="bar"|<button/);
-  const [, session, demo] = pilot.split('class="automation-trial"');
-  expect(session).toContain("Existing session");
-  expect(session).toContain("Passed · 24.456 s");
-  expect(session).toContain("Failed · 61.576 s");
-  expect(session).toContain("Not attempted");
-  expect(session).not.toContain("Navigation model calls");
-  expect(demo).toContain("Recorded demonstration");
-  expect(demo).toContain("Passed · 28.722 s");
-  expect(demo).toContain("Ready · 29.966 s");
-  expect(demo).toContain("Passed · 15.676 s");
-  expect(demo).toContain("Planned AI steps</dt><dd>0</dd>");
-  expect(demo).toContain("Reported agent steps</dt><dd>0</dd>");
-  expect(demo).toContain("Navigation model calls</dt><dd>Not reported</dd>");
-  for (const { run, day } of pilots) expect(section("method")).toContain(`${day} <code>bench/hosts/runs/${run}</code>`);
-});
-
 test("shared agent orders each card independently and shows all six 2,240-token observations tied for first", () => {
   const panel = section("baseline");
   const card = (title) => panel.split(`<h3>${title}</h3>`)[1].split("</figure>")[0];
@@ -300,29 +265,6 @@ test("the public report omits archived workflow reuse and keeps native replay in
   expect(text).toContain("For N+1, the denominator is that host’s first-run passes.");
   expect(text).toContain("a cache hit with zero input and output tokens.");
   expect(text).toContain("After browser navigation ends, Gemini reads the final page for the grader.");
-});
-
-test("the interrupted run shows Anchor separately with no sort controls or ranks", () => {
-  const report = html.split('class="panel interruption"')[1].split("</article>")[0];
-  for (const item of ["30/36 attempts", "Anchor Browser", "5/5", "4/5", "2,079.5 ms", "$0.010833 partial",
-    "20261215T170233393763Z", "4 rounds all six hosts passed"]) expect(report).toContain(item);
-  expect(report).not.toMatch(/<button|class="rank"|<figure/);
-  const earlier = html.split('class="panel interruption"')[2].split("</article>")[0];
-  expect(report).toContain("started. Pass counts");
-  expect(earlier).toContain("attempts. Pass counts");
-  expect(earlier).toContain("24/36 attempts");
-  expect(earlier).toContain("20261215T154043032167Z");
-  expect(earlier).not.toMatch(/<button|class="rank"|<figure|Kernel’s dashboard/);
-});
-
-test("the main script and each earlier interruption render the date of their own evidence", () => {
-  const panel = section("script");
-  expect(panel).toContain(`dateTime="${scriptStudy.day}"`);
-  for (const [i, history] of scriptStudy.interrupted.entries()) {
-    const disclosure = panel.split('class="panel interruption"')[i + 1].split("</article>")[0];
-    expect(disclosure).toContain("Dec 15, 2026 · Interrupted");
-    expect(disclosure).toContain(history.source);
-  }
 });
 
 test("the comparison and row agree for each measured Oya and Browser Use timing", () => {

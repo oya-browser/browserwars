@@ -4,8 +4,6 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import native from "./native.json";
 import script from "./script.json";
-import earlier from "./script-earlier.json";
-import interrupted from "./script-interrupted.json";
 import { catalogue, completeScript, RUNS, TASKS, alphabetical, nextSort, ranked, sortHosts, studies } from "./index";
 import { UNMEASURED, count, millis, misses, seconds, tokens, usd } from "./format";
 
@@ -175,7 +173,7 @@ describe("evidence copies", () => {
   const source = (name) => join(import.meta.dir, "../../../bench/hosts/runs", RUNS[name].join("+"),
     name === "native" && RUNS[name].length === 1 ? "aggregate.json" : "summary.json");
   // runs/ is not in git, so this only checks a machine that holds the evidence.
-  for (const [name, copy] of [["native", native], ["script", script], ["interrupted", interrupted]]) {
+  for (const [name, copy] of [["native", native], ["script", script]]) {
     test.skipIf(!existsSync(source(name)))(`the ${name} copy is unchanged from its evidence`, () => {
       expect(copy).toEqual(JSON.parse(readFileSync(source(name), "utf8")));
     });
@@ -184,19 +182,10 @@ describe("evidence copies", () => {
 
 test("only complete schedules with common passes can supply the ranked script charts", () => {
   expect(completeScript(script)).toBe(true);
-  for (const report of [earlier, interrupted, { ...script, shared_rounds: 0 }]) {
+  for (const report of [{ ...script, rounds: 4 }, { ...script, shared_rounds: 0 }]) {
     expect(completeScript(report)).toBe(false);
   }
-  expect(scriptStudy.interrupted.map((r) => [r.attempts, r.scheduled, r.shared])).toEqual([[30, 36, 4], [24, 36, 4]]);
   expect(scriptStudy.intro).toContain(`${script.shared_rounds} rounds every host passed`);
-});
-
-test("the first interruption contains only four rounds per provider and stays separate", () => {
-  const first = scriptStudy.interrupted.find((r) => r.source === RUNS.earlier[0]);
-  for (const host of first.hosts) {
-    expect(host.cells.passed.text).toBe("4/4");
-    expect(host.cells.handover.value).toBe(earlier.providers[host.slug].handover_ms);
-  }
 });
 
 test("all 48 published study and host combinations are accounted for, with three native exceptions", () => {

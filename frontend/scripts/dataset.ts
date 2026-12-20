@@ -62,22 +62,6 @@ function describe(study: Study) {
   };
 }
 
-function histories(study: Study) {
-  return (study.interrupted ?? []).map(({ day, source, attempts, shared, scheduled, reason, hosts }) => ({
-    study: study.id, day, source, attempts, shared, scheduled, reason,
-    rows: hosts.map(host => ({
-      host: host.name, values: Object.fromEntries(study.metrics.map(m => [m.key, host.cells[m.key].text])),
-    })),
-  }));
-}
-
-function trials(study: Study) {
-  return (study.automation?.trials ?? []).map(({ source, day, route, first, generation, replay, usage }) => ({
-    study: study.id, task: study.automation?.task, source, day, route, first, generation, replay,
-    usage: usage && { planned: usage.planned, steps: usage.steps, calls: usage.calls },
-  }));
-}
-
 function json(data: object) {
   return JSON.stringify(data, null, INDENT) + "\n";
 }
@@ -89,10 +73,6 @@ export function publicFiles() {
     "measurements.csv": csv(studies),
     "studies.json": json({
       publisher: PUBLISHER, method: `${HOME}#method`, studies: studies.map(describe),
-    }),
-    "supplements.json": json({
-      publisher: PUBLISHER, excludedFromRankings: true,
-      interrupted: studies.flatMap(histories), anchorAutomation: studies.flatMap(trials),
     }),
   };
 }

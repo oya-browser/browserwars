@@ -29,8 +29,6 @@ function Measured({ entries }: { entries: Entry[] }) {
     {entries.filter((s) => s.status === "Measured").map((s) => <div key={s.id} className="evidence">
       <h4>{s.label}</h4>
       <p>Evidence:{s.runs.map((run) => <span key={run}> <code>bench/hosts/runs/{run}</code></span>)}</p>
-      {s.automation?.trials.map(({ route, day, source }) =>
-        <p key={source}>Anchor Automation Tasks · {route} · {day} <code>bench/hosts/runs/{source}</code></p>)}
       <dl className="defs">{s.metrics.map((m) => <div key={m.key}><dt>{m.label}</dt><dd>{m.define}</dd></div>)}</dl>
     </div>)}
   </div>;
@@ -71,11 +69,6 @@ function Method({ entries }: { entries: Entry[] }) {
         navigation count and included in the time. These results do not establish that the entire process ran without a model.</p>
       <p>Anchor Browser ran the same tasks in the same run with <a href="https://docs.anchorbrowser.io/agentic-browser-control/ai-task-completion">Perform Web Task</a>.
         None of Anchor’s {ANCHOR_PASSED} passing runs saved a workflow for replay.</p>
-      <p>For task 344 we separately tested conversion of a finished session and an <a href="https://docs.anchorbrowser.io/advanced/demonstrations-api">agent-recorded demonstration</a>.
-        Generation time includes submission and workflow checks. First run and replay times include the shared answer reader.
-        We replayed the saved version once with <a href="https://docs.anchorbrowser.io/advanced/self-healing#turning-ai-fallback-off">AI fallback off</a> in a fresh signed-in browser.
-        The <a href="https://docs.anchorbrowser.io/api-reference/browser-sessions/get-browser-session">session</a> reported zero agent steps.
-        The <a href="https://docs.anchorbrowser.io/api-reference/tasks/get-task-run-status">run status</a> did not report navigation model calls.</p>
     </div>
     <Measured entries={entries} />
     <div><h3>What this cannot show</h3>

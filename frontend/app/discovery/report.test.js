@@ -50,17 +50,8 @@ test("every full section preserves the visible cells, units, caveats and run pro
   }
 });
 
-test("paired zeroes, unpaired trials and interrupted schedules stay distinct", () => {
+test("paired zeroes and unpaired replays stay distinct", () => {
   expect(report).toContain("0/9 (0%)");
   expect(report).toContain("No paired replays for 9 passes");
   expect(report).toContain("Gemini reads the final answer afterward");
-  expect(report).toContain("excluded from N+1");
-  expect(report).toContain("Navigation model calls Not reported");
-  for (const study of catalogue()) {
-    for (const trial of study.automation?.trials ?? []) expect(report).toContain(trial.source);
-    for (const history of study.interrupted ?? []) {
-      expect(report).toContain(`Interrupted on ${history.day} (excluded from rankings)`);
-      expect(report).toContain(history.reason);
-    }
-  }
 });

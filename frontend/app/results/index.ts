@@ -1,12 +1,8 @@
 // Published studies, read from unchanged copies of their evidence summaries, as metrics per host.
 import native from "./native.json";
-import automation from "./anchor-automation.json";
-import { automationPilot } from "./automation";
 import { FULL_RATE, replayRate, type Replay } from "./replay";
 import baseline from "./baseline.json";
 import script from "./script.json";
-import earlier from "./script-earlier.json";
-import interrupted from "./script-interrupted.json";
 import { count, millis, misses, seconds, tokens, usd } from "./format";
 import type { Cell, Entry, HostRow, Metric, Study } from "./types";
 
@@ -21,7 +17,7 @@ export { completeScript } from "./evidence";
  * Public summaries come from the listed folders under bench/hosts/runs.
  * The native aggregator retains every completed task without exposing private attempts.
  */
-export const RUNS = { ...ARCHIVE, native: native.runs, script: ["20261220T163843753520Z"], interrupted: ["20261215T170233393763Z"], earlier: ["20261215T154043032167Z"] };
+export const RUNS = { ...ARCHIVE, native: native.runs, script: ["20261220T163843753520Z"] };
 
 /** Where the runner sat, as its operator declared it. Timings include the distance from there to each host. */
 export const RUNNER = script.runner_region;
@@ -70,7 +66,6 @@ type ScriptHost = {
   roundtrip_ms: number | null; usd: number | null; bill_ms: number | null;
 };
 
-const anchorPilot = automationPilot(automation);
 // Perform Web Task keeps nothing to replay, and "Saves as" is about what a host keeps.
 const hosts: Record<string, NativeHost> = { ...native.native, anchor: { ...native.native.anchor, mechanism: "No workflow saved" } };
 /** First runs that passed on the one host that saves nothing to replay, for the methodology's sentence about it. */
@@ -179,19 +174,6 @@ function scriptRow(slug: string, p: ScriptHost): HostRow {
   } };
 }
 
-/** Each interrupted schedule retains its own denominator and never contributes to the charts. */
-function interruption(source: string, report: { providers: Record<string, ScriptHost>; rounds: number; shared_rounds: number }, reason: string) {
-  const data: Record<string, ScriptHost> = report.providers;
-  const rows = alphabetical(Object.keys(data)).map((slug) => scriptRow(slug, data[slug]));
-  const attempts = Object.values(data).reduce((sum, p) => sum + p.attempts, 0);
-  return { source, day: evidenceDay(source), hosts: rows, shared: report.shared_rounds, attempts, scheduled: rows.length * report.rounds, reason };
-}
-
-const history = [
-  interruption(RUNS.interrupted[0], interrupted, "Kernel’s dashboard menu did not become ready in round five. Round six never started."),
-  interruption(RUNS.earlier[0], earlier, "The run stopped after round four. These medians were reconstructed from the recorded attempts."),
-];
-
 /** Original studies, hosts A–Z. Built on the server: only these display values reach the browser, never the raw evidence. */
 export function studies(): Study[] {
   if (!completeScript(script)) throw new Error("The primary script snapshot requires a complete schedule and shared rounds.");
@@ -202,13 +184,13 @@ export function studies(): Study[] {
         " Anchor Browser used Perform Web Task without workflow capture. No saved workflows were available for N+1.",
       runs: RUNS.native,
       intro: `${TASKS} tasks, one round each, ${TIMEOUT_S} seconds per run. N+1 measures how often a first-run success repeats without an LLM navigating the browser. A model still reads the final answer.`,
-      metrics: NATIVE_METRICS, hosts: alphabetical(Object.keys(hosts)).map(nativeRow), automation: anchorPilot },
+      metrics: NATIVE_METRICS, hosts: alphabetical(Object.keys(hosts)).map(nativeRow) },
     { id: "script", group: "Browser infrastructure", status: "Measured", day: evidenceDay(RUNS.script[0]),
       label: "Same script", title: "Same script",
       caveat: "Diagnostic · Provider regions are unverified. Browser builds and starting states differ or are missing. The charts use only the complete six-host run. Anchor’s estimate includes $0.01 per session.",
       runs: RUNS.script,
       intro: `No model. One checked-in Playwright script, run ${ROUNDS} times from the same runner over CDP on every host. Timings use the ${script.shared_rounds} rounds every host passed.`,
-      metrics: SCRIPT_METRICS, interrupted: history, hosts: alphabetical(Object.keys(providers)).map((slug) => scriptRow(slug, providers[slug])) },
+      metrics: SCRIPT_METRICS, hosts: alphabetical(Object.keys(providers)).map((slug) => scriptRow(slug, providers[slug])) },
   ];
   return reports.map(coverHosts);
 }

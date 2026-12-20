@@ -14,36 +14,8 @@
   background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0;
   box-shadow: 0 2px 4px var(--shadow);
 }
-.protocol, .interruption { padding: var(--inset) }
+.protocol { padding: var(--inset) }
 .protocol li + li { margin-top: .5rem }
-.interruption { background: var(--tint); font-size: var(--small) }
-.interruption h3 { font-size: 1rem; margin-bottom: .625rem }
-.interruption p { max-width: none }
-.interruption .scroll { margin-block: var(--gap) }
-.interruption code { display: block; margin-top: .75rem }
-
-.automation { padding: var(--inset); font-size: var(--small); container-type: inline-size }
-.automation h3 { display: flex; align-items: center; gap: .625rem }
-.automation .table-heading > span, .automation time, .automation dt, .automation p { color: var(--quiet) }
-.automation p { max-width: none; margin-top: .625rem; text-wrap: pretty }
-.automation-trial {
-  display: grid; grid-template-columns: 1fr 3fr; align-items: baseline; gap: .875rem;
-  border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem;
-}
-.automation-trial h4 { font-size: 1em; margin-bottom: .25rem; letter-spacing: -.01em }
-.automation-trial dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: .875rem }
-.automation-trial dd { font-weight: 500; font-variant-numeric: tabular-nums }
-.automation-usage { grid-column: 2 }
-@container (max-width: 46rem) {
-  .automation-trial { grid-template-columns: 1fr }
-  .automation-trial > div { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap }
-  .automation-usage { grid-column: 1 }
-}
-@container (max-width: 32rem) {
-  .automation-trial dl { grid-template-columns: 1fr; gap: .5rem }
-  .automation-trial dl > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .125rem .75rem }
-}
-
 .mark {
   display: inline-block; flex: none; vertical-align: middle; width: 1.125rem; height: 1.125rem;
   border-radius: .25rem; overflow: hidden;

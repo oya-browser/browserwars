@@ -62,20 +62,6 @@ test("duration units and incomplete prices match the report", () => {
   expect(row("script", "cost", "Anchor Browser")).toMatchObject({ unit: "USD", partial: true });
 });
 
-test("unranked trials and earlier interruptions never supply a main observation", () => {
-  const summary = JSON.parse(files["studies.json"]);
-  const extra = JSON.parse(files["supplements.json"]);
-  expect(summary.publisher).toContain("Oya Browser");
-  expect(extra.excludedFromRankings).toBe(true);
-  expect(extra.anchorAutomation).toHaveLength(2);
-  expect(extra.interrupted).toHaveLength(2);
-  const mainRuns = summary.studies.flatMap(study => study.runs);
-  for (const trial of [...extra.interrupted, ...extra.anchorAutomation]) {
-    expect(mainRuns).not.toContain(trial.source);
-    expect(files["measurements.csv"]).not.toContain(trial.source);
-  }
-});
-
 test("CSV escapes punctuation, separates blanks and refuses formulas", () => {
   expect(csvField('a,b"c\n')).toBe('"a,b""c\n"');
   expect(csvField(null)).toBe("");

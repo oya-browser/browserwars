@@ -20,7 +20,7 @@ Handover ends when Playwright connects. First page includes sign-in, the dashboa
 
 The runner was a Google Cloud VM in us-central1, the region Oya’s cloud runs in. The other hosts’ regions are unverified. Builds were unmatched, so the table cannot identify a cause.
 
-Billing increments and session charges can change cost ordering. Partial estimates exclude some charges. The [supplement](../../data/supplements.json) preserves earlier interrupted observations separately.
+Billing increments and session charges can change cost ordering. Partial estimates exclude some charges.
 
 ## Preview the protocol
 

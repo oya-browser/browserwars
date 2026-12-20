@@ -197,7 +197,7 @@ The report prints one row per host and task:
 
 - Browser Use Cloud's rerunnable scripts, because they cannot be pointed at the shared model.
 - The Steel and Kernel rows describe the vendor documentation read on 2026-12-13. They start no session and carry no figures. Their runner-owned Playwright script stays in the reuse study.
-- The 20-task Anchor sample used Perform Web Task alone. It saved no workflows and attempted no replays. A separate pilot tested Automation Tasks.
+- The 20-task Anchor sample used Perform Web Task alone. It saved no workflows and attempted no replays.
 
 **Checking a separate Anchor sample**
 
@@ -207,20 +207,7 @@ The published study ran Anchor Browser in the same run as the other hosts, so it
 
 **Anchor Automation Tasks pilot**
 
-On December 18, 2026, Anchor's agent counted the shop's reviews in two new first runs of read-only task 344. Both used the same prepared hosted WebArena page, prompt and 120-second solve limit as the native study. Action Index and human intervention were disabled. The shared reader extracted each answer independently for the official grader. No action script or human supplied the demonstration.
-
-| Workflow source | First run | Generation and checks | Replay in a new session |
-| --- | --- | --- | --- |
-| [Finished session](https://docs.anchorbrowser.io/api-reference/tasks/generate-a-task) | Passed in 24.456 s | Failed after 61.576 s | Not attempted |
-| [Recorded demonstration](https://docs.anchorbrowser.io/advanced/demonstrations-api) | Passed in 28.722 s | Ready in 29.966 s | Passed in 15.676 s |
-
-For the demonstration the runner submitted the captured actions only after the first grade passed. Generation time adds submission to polling and configuration time, excluding fixture release and setup. Solve times include shared answer extraction and exclude browser setup. The runner checked the task's ownership, disabled [AI fallback](https://docs.anchorbrowser.io/advanced/self-healing#turning-ai-fallback-off), and replayed the pinned version once on a fresh signed-in session.
-
-The workflow contained zero planned AI segments. The [session](https://docs.anchorbrowser.io/api-reference/browser-sessions/get-browser-session) reported zero agent steps. The [run status](https://docs.anchorbrowser.io/api-reference/tasks/get-task-run-status) supplied no navigation model-call count. The replay passed the grader, but these counters cannot establish zero navigation model calls. Neither pilot changes the 9/20 first-run score or supplies a ranked replay.
-
-In `bench/hosts`, run `.venv/bin/python anchor_pilot.py` for an offline plan. Adding `--run` starts the billable finished-session trial. Adding both `--demonstration` and `--run` selects the billable recording trial instead. Each invocation allows one first run, workflow generation and at most one replay. Use only the synthetic hosted fixture. The runner requests removal of its own generated task after either outcome. Check cleanup before starting another trial if interrupted.
-
-Use `.venv/bin/python anchor_pilot.py --export runs/RUN` offline for each dated folder listed in the report. Only the two validated summaries belong in `frontend/app/results/anchor-automation.json`. Keep raw journals, provider identifiers, browser data and generated code private.
+In `bench/hosts`, run `.venv/bin/python anchor_pilot.py` for an offline plan of a separate test of Anchor's Automation Tasks on task 344. Adding `--run` starts the billable trial. No pilot result is published in the current report.
 
 ### Same-script study
 

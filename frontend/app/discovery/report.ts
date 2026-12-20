@@ -56,28 +56,7 @@ function anchorNotes(study: Study) {
   return [
     "### Anchor Browser",
     `Anchor Browser ran in the same run with Perform Web Task. It passed ${ANCHOR_PASSED} first runs. None saved a workflow, so no paired replays were recorded.`,
-    ...separateTrials(study.automation),
   ];
-}
-
-function separateTrials(pilot: Study["automation"]) {
-  if (!pilot) return [];
-  const rows = pilot.trials.map(({ route, day, first, generation, replay, usage, source }) =>
-    `- ${route} · ${day} · ${source}. First run ${first}. Workflow generation ${generation}. Fresh session replay ${replay}.` +
-    (usage ? ` Planned AI steps ${usage.planned}. Agent steps ${usage.steps}. Navigation model calls ${usage.calls}.` : ""));
-  return [
-    `### Separate Anchor Automation Tasks test for task ${pilot.task} (excluded from N+1)`,
-    "Neither session used a first run from the ranked study. AI fallback was off. Zero reported agent steps alone cannot establish zero navigation model calls.",
-    rows.join("\n"),
-  ];
-}
-
-function histories(study: Study) {
-  return (study.interrupted ?? []).flatMap(previous => [
-    `### Interrupted on ${previous.day} (excluded from rankings)`,
-    `${previous.attempts}/${previous.scheduled} attempts · ${previous.shared} shared rounds · ${previous.source}. ${previous.reason}`,
-    table(study, previous.hosts),
-  ]);
 }
 
 function section(entry: Entry) {
@@ -88,7 +67,7 @@ function section(entry: Entry) {
     heading, `${entry.group} · ${entry.day} · ${entry.status}`, entry.intro, entry.caveat,
     table(entry, entry.hosts), "### Metric definitions and ranks", definitions(entry),
     `Evidence IDs · ${entry.runs.join(", ")}`, checks,
-    ...(entry.id === "native" ? anchorNotes(entry) : []), ...histories(entry),
+    ...(entry.id === "native" ? anchorNotes(entry) : []),
   ];
 }
 
