@@ -1,76 +1,76 @@
 {
   "providers": {
-    "oya": {
+    "anchor": {
       "attempts": 1,
-      "passed": 1,
-      "success_pct": 100.0,
+      "completion_ms": 2839,
       "input_tokens": 2240,
-      "output_tokens": 307,
-      "tokens_per_success": 2547.0,
-      "startup_ms": 8460,
       "matched_successes": 1,
-      "completion_ms": 2513,
-      "total_tokens": 2547
+      "output_tokens": 521,
+      "passed": 1,
+      "startup_ms": 4934,
+      "success_pct": 100.0,
+      "tokens_per_success": 2761.0,
+      "total_tokens": 2761
     },
     "browser-use": {
       "attempts": 1,
-      "passed": 1,
-      "success_pct": 100.0,
+      "completion_ms": 2120,
       "input_tokens": 2240,
-      "output_tokens": 436,
-      "tokens_per_success": 2676.0,
-      "startup_ms": 4203,
       "matched_successes": 1,
-      "completion_ms": 5277,
-      "total_tokens": 2676
+      "output_tokens": 317,
+      "passed": 1,
+      "startup_ms": 3789,
+      "success_pct": 100.0,
+      "tokens_per_success": 2557.0,
+      "total_tokens": 2557
     },
     "browserbase": {
       "attempts": 1,
-      "passed": 1,
-      "success_pct": 100.0,
+      "completion_ms": 3064,
       "input_tokens": 2240,
-      "output_tokens": 385,
-      "tokens_per_success": 2625.0,
-      "startup_ms": 7236,
       "matched_successes": 1,
-      "completion_ms": 4408,
-      "total_tokens": 2625
-    },
-    "steel": {
-      "attempts": 1,
+      "output_tokens": 475,
       "passed": 1,
+      "startup_ms": 5502,
       "success_pct": 100.0,
-      "input_tokens": 2240,
-      "output_tokens": 554,
-      "tokens_per_success": 2794.0,
-      "startup_ms": 6232,
-      "matched_successes": 1,
-      "completion_ms": 3662,
-      "total_tokens": 2794
+      "tokens_per_success": 2715.0,
+      "total_tokens": 2715
     },
     "kernel": {
       "attempts": 1,
-      "passed": 1,
-      "success_pct": 100.0,
+      "completion_ms": 1885,
       "input_tokens": 2240,
-      "output_tokens": 535,
-      "tokens_per_success": 2775.0,
-      "startup_ms": 6148,
       "matched_successes": 1,
-      "completion_ms": 3204,
-      "total_tokens": 2775
+      "output_tokens": 374,
+      "passed": 1,
+      "startup_ms": 6541,
+      "success_pct": 100.0,
+      "tokens_per_success": 2614.0,
+      "total_tokens": 2614
     },
-    "anchor": {
+    "oya": {
       "attempts": 1,
-      "passed": 1,
-      "success_pct": 100.0,
+      "completion_ms": 3996,
       "input_tokens": 2240,
-      "output_tokens": 492,
-      "tokens_per_success": 2732.0,
-      "startup_ms": 5978,
       "matched_successes": 1,
-      "completion_ms": 3140,
-      "total_tokens": 2732
+      "output_tokens": 677,
+      "passed": 1,
+      "startup_ms": 7029,
+      "success_pct": 100.0,
+      "tokens_per_success": 2917.0,
+      "total_tokens": 2917
+    },
+    "steel": {
+      "attempts": 1,
+      "completion_ms": 3664,
+      "input_tokens": 2240,
+      "matched_successes": 1,
+      "output_tokens": 651,
+      "passed": 1,
+      "startup_ms": 5520,
+      "success_pct": 100.0,
+      "tokens_per_success": 2891.0,
+      "total_tokens": 2891
     }
   },
   "exclusions": [

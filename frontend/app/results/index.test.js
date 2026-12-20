@@ -3,9 +3,6 @@ import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import native from "./native.json";
-import oyaRerun from "./oya-rerun.json";
-import oyaScript from "./script-oya-rerun.json";
-import anchor from "./anchor-native.json";
 import script from "./script.json";
 import earlier from "./script-earlier.json";
 import interrupted from "./script-interrupted.json";
@@ -42,7 +39,7 @@ describe("format", () => {
 
 describe("studies", () => {
   test("hosts default to alphabetical order of their names, covering the evidence plus any missing host", () => {
-    for (const [study, hosts] of [[nativeStudy, { ...native.native, anchor }], [scriptStudy, script.providers]]) {
+    for (const [study, hosts] of [[nativeStudy, native.native], [scriptStudy, script.providers]]) {
       const names = study.hosts.map((h) => h.name);
       expect(names).toEqual([...names].sort((a, b) => (a < b ? -1 : 1)));
       expect(study.hosts.filter((h) => h.status !== "Not measured").map((h) => h.slug).sort()).toEqual(Object.keys(hosts).sort());
@@ -51,19 +48,14 @@ describe("studies", () => {
     expect(alphabetical(["browserbase", "browser-use"])).toEqual(["browser-use", "browserbase"]);
   });
 
-  test("Anchor keeps its 20 first runs without borrowing an unrelated replay or scoring skipped sessions", () => {
-    expect(anchor.reference).toBe(native.runs[0]);
-    expect(anchor.tasks).toEqual(native.tasks);
-    expect(anchor.rounds).toBe(native.rounds);
-    expect(anchor.timeout_s).toBe(native.timeout_s);
+  test("Anchor keeps its 20 first runs from the same run and has no replay to rank", () => {
+    const anchor = native.native.anchor;
     const host = nativeStudy.hosts.find((h) => h.slug === "anchor");
     expect(host.status).toBeUndefined();
     expect(host.cells.firstPassed).toEqual({ value: anchor.first.passed, text: `${anchor.first.passed}/${TASKS}` });
-    expect(anchor.sources.flatMap((s) => s.tasks)).toEqual(native.tasks);
-    expect(anchor.sources.map((s) => s.tasks.length)).toEqual([16, 0, 4]);
     expect(host.cells.firstMisses.text).toBe(misses(anchor.first.misses));
     expect(host.cells.firstTime.text).toContain(seconds(anchor.first.completion_ms));
-    expect(anchor.replay).toBeNull();
+    expect(anchor.replay.passed).toBeNull();
     const skipped = { saves: "No workflow saved", replayPassed: "No paired replays for 9 passes",
       replayTime: "No paired replays", replayCalls: "No paired replays", replayMisses: "No paired replays" };
     for (const [key, text] of Object.entries(skipped)) {
@@ -73,7 +65,7 @@ describe("studies", () => {
 
   test("each native value is the evidence's own", () => {
     for (const slug of ["browser-use", "browserbase", "oya"]) {
-      const { first, replay } = (slug === "oya" ? oyaRerun : native).native[slug];
+      const { first, replay } = native.native[slug];
       expect(cell(nativeStudy, slug, "firstPassed")).toEqual({ value: first.passed, text: `${first.passed}/${TASKS}` });
       expect(cell(nativeStudy, slug, "replayPassed").value).toBe(replay.passed / first.passed * 100);
       expect(cell(nativeStudy, slug, "replayMisses").text).toBe(String(first.passed - replay.passed));
@@ -81,27 +73,22 @@ describe("studies", () => {
       expect(cell(nativeStudy, slug, "firstTime").text).toBe(`${seconds(first.completion_ms)} (${first.passed} runs)`);
       expect(cell(nativeStudy, slug, "firstTokens").text).toBe(`${tokens(first.input, first.output)} (${first.passed} runs)`);
     }
-    const { replay } = oyaRerun.native.oya;
+    const { replay } = native.native.oya;
     expect(cell(nativeStudy, "oya", "replayTime").text).toBe(`${seconds(replay.completion_ms)} (${replay.passed} runs)`);
     expect(cell(nativeStudy, "oya", "replayCalls").text).toBe(`0 in ${replay.passed} runs`);
   });
 
-  test("one successful replay has a singular sample size in both columns", () => {
-    expect(cell(nativeStudy, "browserbase", "replayTime").text).toBe("13.4 s (1 run)");
-    expect(cell(nativeStudy, "browserbase", "replayCalls").text).toBe("0 in 1 run");
-  });
-
-  test("the archived denominator includes placeholders for failed first runs", () => {
-    for (const slug of ["browser-use", "browserbase", "oya"]) {
-      for (const arm of ["first", "replay"]) {
-        const { passed, misses: missed } = native.native[slug][arm];
-        expect(passed + Object.values(missed).reduce((a, b) => a + b, 0)).toBe(TASKS);
-      }
+  test("first runs account for every task and replays for every first-run pass", () => {
+    for (const slug of ["anchor", "browser-use", "browserbase", "oya"]) {
+      const { first, replay } = native.native[slug];
+      const total = ({ passed, misses: missed }) => passed + Object.values(missed).reduce((x, y) => x + y, 0);
+      expect(total(first)).toBe(TASKS);
+      if (replay.passed !== null) expect(total(replay)).toBe(first.passed);
     }
   });
 
   test("a measured zero keeps its number; a median with no passed run has words and no number", () => {
-    expect(cell(nativeStudy, "browser-use", "replayPassed")).toEqual({ value: 0, text: "0/11 (0%)" });
+    expect(cell(nativeStudy, "browser-use", "replayPassed")).toEqual({ value: 0, text: "0/9 (0%)" });
     expect(cell(nativeStudy, "browser-use", "replayTime")).toEqual({ value: null, text: "No replay passed" });
     expect(cell(nativeStudy, "browser-use", "replayCalls")).toEqual({ value: null, text: "No replay passed" });
   });
@@ -115,8 +102,8 @@ describe("studies", () => {
   });
 
   test("the current run never inherits a previous interruption", () => {
-    expect(nativeStudy.runs).toEqual([...native.runs, ...RUNS.rerun]);
-    expect(nativeStudy.caveat.includes("Task 183 was rerun")).toBe(native.discarded.length > 0);
+    expect(nativeStudy.runs).toEqual(native.runs);
+    expect(native.discarded).toEqual([]);
     expect(native.tasks.length).toBe(20);
     expect(new Set(native.tasks).size).toBe(20);
   });
@@ -132,7 +119,7 @@ describe("studies", () => {
   test("each script value is the evidence's own, and a partial cost says so", () => {
     for (const host of scriptStudy.hosts) {
       if (host.status === "Not measured") continue;
-      const p = (host.slug === "oya" ? oyaScript : script).providers[host.slug];
+      const p = script.providers[host.slug];
       const c = host.cells;
       expect([c.passed.text, c.handover.value, c.firstPage.value, c.script.value, c.roundTrip.value, c.cost.value, c.billed.value])
         .toEqual([`${p.passed}/${p.attempts}`, p.handover_ms, p.ready_ms, p.script_ms, p.roundtrip_ms, p.usd, p.bill_ms]);
@@ -186,9 +173,9 @@ describe("sort", () => {
 
 describe("evidence copies", () => {
   const source = (name) => join(import.meta.dir, "../../../bench/hosts/runs", RUNS[name].join("+"),
-    ["native", "rerun"].includes(name) && RUNS[name].length === 1 ? "aggregate.json" : "summary.json");
+    name === "native" && RUNS[name].length === 1 ? "aggregate.json" : "summary.json");
   // runs/ is not in git, so this only checks a machine that holds the evidence.
-  for (const [name, copy] of [["native", native], ["rerun", oyaRerun], ["scriptRerun", oyaScript], ["script", script], ["interrupted", interrupted]]) {
+  for (const [name, copy] of [["native", native], ["script", script], ["interrupted", interrupted]]) {
     test.skipIf(!existsSync(source(name)))(`the ${name} copy is unchanged from its evidence`, () => {
       expect(copy).toEqual(JSON.parse(readFileSync(source(name), "utf8")));
     });

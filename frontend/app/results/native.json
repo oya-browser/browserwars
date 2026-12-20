@@ -1,5 +1,5 @@
 {
-  "day": "2026-12-16",
+  "day": "2026-12-20",
   "discarded": [],
   "errors": [],
   "exclusions": [
@@ -7,27 +7,50 @@
     "merged from 1 runs"
   ],
   "native": {
-    "browser-use": {
+    "anchor": {
       "blocks": 20,
+      "eligible": 9,
       "first": {
-        "completion_ms": 80911,
-        "input": 73703,
+        "completion_ms": 60579,
+        "input": null,
         "misses": {
           "extraction_failed": 1,
           "fail": 2,
-          "hosted_site_error": 1,
-          "timeout": 5
+          "timeout": 8
         },
-        "output": 8018,
-        "passed": 11
+        "output": null,
+        "passed": 9
       },
-      "generated": 11,
+      "generated": null,
+      "mechanism": "Perform Web Task",
+      "replay": {
+        "completion_ms": null,
+        "misses": {},
+        "model_calls": null,
+        "passed": null
+      },
+      "replayed": null
+    },
+    "browser-use": {
+      "blocks": 20,
+      "eligible": 9,
+      "first": {
+        "completion_ms": 83791,
+        "input": 71757,
+        "misses": {
+          "fail": 1,
+          "hosted_site_error": 1,
+          "timeout": 9
+        },
+        "output": 7475,
+        "passed": 9
+      },
+      "generated": 9,
       "mechanism": "workflow definition",
       "replay": {
         "completion_ms": null,
         "misses": {
-          "no_artifact": 9,
-          "timeout": 11
+          "timeout": 9
         },
         "model_calls": null,
         "passed": 0
@@ -36,84 +59,34 @@
     },
     "browserbase": {
       "blocks": 20,
+      "eligible": 9,
       "first": {
-        "completion_ms": 76748,
-        "input": 164315,
-        "misses": {
-          "fail": 4,
-          "generation_failed": 1,
-          "hosted_site_error": 1,
-          "timeout": 3
-        },
-        "output": 287,
-        "passed": 11
-      },
-      "generated": 11,
-      "mechanism": "action cache",
-      "replay": {
-        "completion_ms": 13395,
-        "misses": {
-          "bridge_output": 1,
-          "fail": 5,
-          "no_artifact": 9,
-          "timeout": 4
-        },
-        "model_calls": 0,
-        "passed": 1
-      },
-      "replayed": 1
-    },
-    "kernel": {
-      "blocks": 20,
-      "first": {
-        "completion_ms": null,
-        "input": null,
-        "misses": {
-          "not_offered": 20
-        },
-        "output": null,
-        "passed": 0
-      },
-      "generated": 0,
-      "mechanism": null,
-      "replay": {
-        "completion_ms": null,
-        "misses": {
-          "not_offered": 20
-        },
-        "model_calls": null,
-        "passed": 0
-      },
-      "replayed": 0
-    },
-    "oya": {
-      "blocks": 20,
-      "first": {
-        "completion_ms": 42362,
-        "input": 75834,
+        "completion_ms": 37873,
+        "input": 55695,
         "misses": {
           "extraction_failed": 1,
-          "fail": 1,
-          "timeout": 8
+          "fail": 5,
+          "generation_failed": 5
         },
-        "output": 158,
-        "passed": 10
+        "output": 177,
+        "passed": 9
       },
-      "generated": 10,
-      "mechanism": "generated Playwright",
+      "generated": 9,
+      "mechanism": "action cache",
       "replay": {
-        "completion_ms": 15662,
+        "completion_ms": 10002,
         "misses": {
-          "fail": 4,
-          "no_artifact": 10
+          "fail": 2,
+          "timeout": 1
         },
         "model_calls": 0,
         "passed": 6
       },
       "replayed": 6
     },
-    "steel": {
+    "kernel": {
       "blocks": 20,
+      "eligible": 0,
       "first": {
         "completion_ms": null,
         "input": null,
@@ -127,19 +100,65 @@
       "mechanism": null,
       "replay": {
         "completion_ms": null,
+        "misses": {},
+        "model_calls": null,
+        "passed": null
+      },
+      "replayed": null
+    },
+    "oya": {
+      "blocks": 20,
+      "eligible": 12,
+      "first": {
+        "completion_ms": 43496,
+        "input": 77366,
+        "misses": {
+          "extraction_failed": 1,
+          "hosted_site_error": 1,
+          "timeout": 6
+        },
+        "output": 222,
+        "passed": 12
+      },
+      "generated": 12,
+      "mechanism": "generated Playwright",
+      "replay": {
+        "completion_ms": 16048,
+        "misses": {
+          "extraction_failed": 1
+        },
+        "model_calls": 0,
+        "passed": 11
+      },
+      "replayed": 11
+    },
+    "steel": {
+      "blocks": 20,
+      "eligible": 0,
+      "first": {
+        "completion_ms": null,
+        "input": null,
         "misses": {
           "not_offered": 20
         },
-        "model_calls": null,
+        "output": null,
         "passed": 0
       },
-      "replayed": 0
+      "generated": 0,
+      "mechanism": null,
+      "replay": {
+        "completion_ms": null,
+        "misses": {},
+        "model_calls": null,
+        "passed": null
+      },
+      "replayed": null
     }
   },
   "providers": {},
   "rounds": 1,
   "runs": [
-    "20261216T230610083662Z"
+    "20261220T173040008729Z"
   ],
   "study": "native",
   "tasks": [

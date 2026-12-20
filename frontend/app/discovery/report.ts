@@ -1,7 +1,7 @@
 // Publish only the catalogue's formatted rows and explicit evidence fields. Raw attempts stay private.
 import {
-  agentModelEvidence, alphabetical, anchorAttempts, anchorEvidence, anchorInterruption, catalogue, DOCS_READ, NAMES,
-  ranked, TASKS, type Entry, type HostRow, type Study,
+  agentModelEvidence, alphabetical, ANCHOR_PASSED, catalogue, DOCS_READ, NAMES,
+  ranked, RUNNER, TASKS, type Entry, type HostRow, type Study,
 } from "../results";
 import { BRAND, HOME, PUBLIC_CACHE, SECTION, studyLink } from "./constants";
 
@@ -53,15 +53,9 @@ function definitions(study: Study) {
 }
 
 function anchorNotes(study: Study) {
-  const evidence = anchorEvidence.sources.map(({ day, tasks, run, interruption }) =>
-    `- ${day} · ${tasks.length} first runs · ${run}` +
-    (interruption ? `. ${anchorInterruption(interruption)}. Excluded from scoring.` : ""));
-  const models = Object.entries(anchorEvidence.agent_models).map(([name, count]) =>
-    `${name} in ${count} of ${anchorAttempts} attempts`);
   return [
     "### Anchor Browser",
-    `Anchor reported ${models.join(", ")} for navigation. The answer reader reported ${anchorEvidence.extraction_model} for ${anchorEvidence.first.passed} passes. No paired replays were recorded.`,
-    evidence.join("\n"),
+    `Anchor Browser ran in the same run with Perform Web Task. It passed ${ANCHOR_PASSED} first runs. None saved a workflow, so no paired replays were recorded.`,
     ...separateTrials(study.automation),
   ];
 }
@@ -105,9 +99,9 @@ function methodology() {
     "### What counts as a model-free replay?",
     `The own-agent study used ${TASKS} WebArena Verified 1.2.3 shopping_admin tasks and the official grader. Each first-run pass gets one fresh signed-in session to repeat the task with a saved workflow. Failed first runs are excluded from the denominator. An unpaired result receives no rank.`,
     "Navigation must use zero model calls. Oya checks requests and fallback, Browser Use stops on any model call, and Browserbase requires a Stagehand cache hit with zero input and output tokens. Gemini reads the final answer afterward. Its call counts toward elapsed time and is excluded from the navigation count.",
-    model && `The original shared-agent and own-agent studies and Oya’s later rerun requested ${model.requested}. The API reported ${model.reported} for ${model.passed} passing attempts. In the own-agent study this applies only to answer extraction.`,
+    model && `The shared-agent and own-agent studies requested ${model.requested}. The API reported ${model.reported} for ${model.passed} passing attempts. In the own-agent study this applies only to answer extraction.`,
     "### How should the measurements be compared?",
-    "Ranks describe one metric in one study. Ties share a rank. Provider regions are unverified, so timings include network distance. A single round per task limits precision. Native medians cover different sets of successful tasks. Costs use estimated public list rates.",
+    `Every study ran on one day from one runner, declared by its operator in the Same script evidence as ${RUNNER}. Ranks describe one metric in one study. Ties share a rank. Provider regions are unverified, so timings include network distance. A single round per task limits precision. Native medians cover different sets of successful tasks. Costs use estimated public list rates.`,
     `Not measured means the host was outside the run or the metric could not be verified. Not offered reflects vendor documentation read on ${DOCS_READ}.`,
   ];
 }

@@ -3,24 +3,24 @@
 
 [View results](https://browserwars.ai/#idle) · [CSV](../../data/measurements.csv) · [Definitions](../../data/studies.json)
 
-Every browser responded to a single evaluation after 60 seconds without commands on December 16, 2026. The CDP connection stayed attached throughout the wait. The clock for the following table starts when the runner sends the evaluation.
+Every browser responded to a single evaluation after 60 seconds without commands on December 20, 2026. The CDP connection stayed attached throughout the wait. The clock for the following table starts when the runner sends the evaluation.
 
 | Host | First response (ms) |
 | --- | ---: |
-| Anchor Browser | 20 |
-| Browser Use | 21 |
-| Browserbase | 75 |
-| Kernel | 32 |
-| Oya (December 20, v1.0.398) | 41 |
-| Steel | 40 |
+| Anchor Browser | 29 |
+| Browser Use | 24 |
+| Browserbase | 38 |
+| Kernel | 35 |
+| Oya | 46 |
+| Steel | 35 |
 
-Oya’s row is from a rerun of Oya alone on December 20, 2026 on v1.0.398. The other hosts were not run again.
+The runner was a Google Cloud VM in us-central1, the region Oya’s cloud runs in. The other hosts’ regions are unverified.
 
 ## What this means for an agent
 
 An agent may leave a browser open while a human checks a proposed action or a model processes a large document. The first response measures a small part of the delay the agent experiences when it resumes work. It includes command transport and browser execution.
 
-A one-millisecond gap between Anchor Browser and Browser Use in a single observation tells us little about repeatability. Network paths and provider regions were unverified. A useful follow-up would measure each session immediately before the pause as well as after it and compare the paired differences across repeated trials.
+A five-millisecond gap between Browser Use and Anchor Browser in a single observation tells us little about repeatability. Network paths and provider regions were unverified. A useful follow-up would measure each session immediately before the pause as well as after it and compare the paired differences across repeated trials.
 
 This test leaves the connection open. Use the [persistence study](persistence.md) for the distinct case where a browser is released and a new session reopens a saved profile.
 

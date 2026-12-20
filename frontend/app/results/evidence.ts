@@ -11,18 +11,10 @@ type ScriptSummary = {
   providers: Record<string, { attempts: number; passed: number }>;
 };
 
-type NativeSample = { tasks: number[]; rounds: number; timeout_s: number };
-type AnchorSample = NativeSample & {
-  reference: string; requested: string; extraction_model: string | null;
-  sources: { run: string; day: string; tasks: number[]; interruption: { task: number; outcome: string } | null }[];
-  agent_models: Record<string, number>; first: { passed: number; misses: Record<string, number> }; replay: null;
-};
-
 /** Plans record the request and passing attempts record the response version. Recheck both on refresh. */
-export function verifiedAgentModel({ native, baseline, rerun }: { native: string[]; baseline: string[]; rerun: string[] }) {
-  if (native.length !== 1 || native[0] !== "20261216T230610083662Z" ||
-      baseline.length !== 1 || baseline[0] !== "20261216T205846989134Z" ||
-      rerun.length !== 1 || rerun[0] !== "20261220T103642044766Z") return null;
+export function verifiedAgentModel({ native, baseline }: { native: string[]; baseline: string[] }) {
+  if (native.length !== 1 || native[0] !== "20261220T173040008729Z" ||
+      baseline.length !== 1 || baseline[0] !== "20261220T221634808526Z") return null;
   return { requested: "gemini-3.5-flash", reported: "gemini-3.6-flash" };
 }
 
@@ -34,42 +26,6 @@ export function evidenceDay(source: string): string {
   const iso = `${year}-${month}-${day}`;
   if (!new Date(iso).toISOString().startsWith(iso)) throw new Error("Invalid benchmark evidence date.");
   return iso;
-}
-
-/** Each contributing source identifies its own tasks. A rejected startup contributes no score. */
-function anchorSources({ reference, sources, tasks }: AnchorSample) {
-  const seen = new Set([reference]);
-  const attempted = sources.flatMap((s) => s.tasks);
-  if (new Set(tasks).size !== tasks.length || attempted.some((id, i) => id !== tasks[i])) return 0;
-  for (const { run, day, interruption } of sources) {
-    if (seen.has(run) || evidenceDay(run) !== day || (interruption && !tasks.includes(interruption.task))) return 0;
-    seen.add(run);
-  }
-  return attempted.length;
-}
-
-/** Verify each reported model independently. Requests cancelled at timeout can lack navigation metadata. */
-function agentCounts(sample: AnchorSample, attempts: number, model: NonNullable<ReturnType<typeof verifiedAgentModel>>) {
-  const { passed, misses } = sample.first;
-  const counts = [passed, ...Object.values(misses)];
-  if (!counts.every((n) => Number.isSafeInteger(n) && n >= 0) || counts.reduce((a, n) => a + n, 0) !== attempts) return false;
-  const agents = Object.entries(sample.agent_models);
-  const responses = agents.reduce((total, [, n]) => total + n, 0);
-  return (passed === 0 || sample.extraction_model === model.reported) && responses > 0 && responses <= attempts &&
-    responses >= attempts - (misses.timeout ?? 0) &&
-    agents.every(([id, n]) => (id === model.requested || id === model.reported) && Number.isSafeInteger(n) && n > 0);
-}
-
-/** Never rank a shorter run or a supplement from a different primary study. */
-export function completeAnchor(sample: AnchorSample, primary: NativeSample & { runs: string[] },
-  model: ReturnType<typeof verifiedAgentModel>) {
-  if (!model || sample.requested !== model.requested || sample.replay !== null) return null;
-  if (primary.runs.length !== 1 || sample.reference !== primary.runs[0] ||
-      primary.timeout_s !== sample.timeout_s || sample.rounds !== primary.rounds) return null;
-  if (sample.tasks.length !== primary.tasks.length || sample.tasks.some((id, i) => id !== primary.tasks[i])) return null;
-  const attempts = anchorSources(sample);
-  if (!attempts || !agentCounts(sample, attempts, model)) return null;
-  return { attempts, complete: attempts === primary.tasks.length };
 }
 
 /** An unobserved worker may have used either runtime. Never label it as a fallback. */

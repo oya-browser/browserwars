@@ -12,12 +12,12 @@
       "builds": [
         "136.0.7103.25"
       ],
-      "handover_ms": 1573.5,
+      "handover_ms": 1463.5,
       "partial": true,
       "passed": 6,
-      "ready_ms": 4606.5,
-      "roundtrip_ms": 23.5,
-      "script_ms": 2080.5,
+      "ready_ms": 3690.0,
+      "roundtrip_ms": 23.0,
+      "script_ms": 1878.5,
       "usd": 0.010833333
     },
     "browser-use": {
@@ -26,55 +26,55 @@
       "builds": [
         "158.0.8127.88"
       ],
-      "handover_ms": 612.5,
+      "handover_ms": 502.5,
       "partial": true,
       "passed": 6,
-      "ready_ms": 3608.0,
-      "roundtrip_ms": 23.0,
-      "script_ms": 2132.0,
+      "ready_ms": 3446.0,
+      "roundtrip_ms": 22.0,
+      "script_ms": 1830.5,
       "usd": 0.001
     },
     "browserbase": {
       "attempts": 6,
-      "bill_ms": 12249.5,
+      "bill_ms": 9218.0,
       "builds": [
-        "159.0.8154.59"
+        "159.0.8154.113"
       ],
-      "handover_ms": 929.5,
+      "handover_ms": 500.5,
       "partial": false,
       "passed": 6,
-      "ready_ms": 6305.5,
-      "roundtrip_ms": 72.5,
-      "script_ms": 2792.0,
-      "usd": 0.0004083165
+      "ready_ms": 5508.0,
+      "roundtrip_ms": 35.0,
+      "script_ms": 2223.5,
+      "usd": 0.0003072665
     },
     "kernel": {
       "attempts": 6,
-      "bill_ms": 9000.0,
+      "bill_ms": 8500.0,
       "builds": [
         "158.0.8127.107"
       ],
-      "handover_ms": 803.0,
+      "handover_ms": 755.5,
       "partial": false,
       "passed": 6,
-      "ready_ms": 5101.5,
-      "roundtrip_ms": 32.5,
-      "script_ms": 2063.5,
-      "usd": 0.001200002
+      "ready_ms": 4942.5,
+      "roundtrip_ms": 33.0,
+      "script_ms": 2026.5,
+      "usd": 0.0011333354999999998
     },
     "oya": {
       "attempts": 6,
-      "bill_ms": 14930.5,
+      "bill_ms": 11324.0,
       "builds": [
         "152.0.7977.130"
       ],
-      "handover_ms": 1724.0,
+      "handover_ms": 1398.0,
       "partial": false,
       "passed": 6,
-      "ready_ms": 6434.0,
-      "roundtrip_ms": 73.5,
-      "script_ms": 3247.0,
-      "usd": 0.00041473599999999997
+      "ready_ms": 6022.5,
+      "roundtrip_ms": 37.5,
+      "script_ms": 2232.5,
+      "usd": 0.0003145555
     },
     "steel": {
       "attempts": 6,
@@ -82,12 +82,12 @@
       "builds": [
         "159.1.0.28"
       ],
-      "handover_ms": 1410.5,
+      "handover_ms": 1288.0,
       "partial": false,
       "passed": 6,
-      "ready_ms": 4890.5,
-      "roundtrip_ms": 37.0,
-      "script_ms": 2489.5,
+      "ready_ms": 4542.0,
+      "roundtrip_ms": 34.0,
+      "script_ms": 2365.0,
       "usd": 0.000277778
     }
   },
@@ -146,7 +146,7 @@
     "valid_through": "2026-12-31"
   },
   "rounds": 6,
-  "runner_region": null,
+  "runner_region": "gcp-us-central1",
   "shared_rounds": 6,
   "study": "script",
   "tasks": {}

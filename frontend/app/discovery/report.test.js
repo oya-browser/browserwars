@@ -5,7 +5,7 @@ import { GET as wellKnown } from "../.well-known/llms.txt/route";
 import { GET as docs } from "../docs.txt/route";
 import { GET as singular } from "../llm.txt/route";
 import { GET as full } from "../llms-full.txt/route";
-import { anchorEvidence, catalogue } from "../results";
+import { catalogue } from "../results";
 
 const HOME = "https://browserwars.ai/";
 const index = await summary().text();
@@ -50,19 +50,12 @@ test("every full section preserves the visible cells, units, caveats and run pro
   }
 });
 
-test("only the confirmed billing rejection is attributed to billing", () => {
-  expect(report).toContain("Billing blocked startup for task 291.");
-  expect(report).toContain("Startup failed for task 288.");
-  expect(report).not.toContain("Billing blocked startup for task 288");
-});
-
 test("paired zeroes, unpaired trials and interrupted schedules stay distinct", () => {
-  expect(report).toContain("0/11 (0%)");
+  expect(report).toContain("0/9 (0%)");
   expect(report).toContain("No paired replays for 9 passes");
   expect(report).toContain("Gemini reads the final answer afterward");
   expect(report).toContain("excluded from N+1");
   expect(report).toContain("Navigation model calls Not reported");
-  for (const { run } of anchorEvidence.sources) expect(report).toContain(run);
   for (const study of catalogue()) {
     for (const trial of study.automation?.trials ?? []) expect(report).toContain(trial.source);
     for (const history of study.interrupted ?? []) {

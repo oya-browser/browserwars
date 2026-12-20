@@ -3,7 +3,7 @@
 
 [View results](https://browserwars.ai/#compatibility) · [CSV](../../data/measurements.csv) · [Definitions](../../data/studies.json)
 
-Anchor Browser, Browser Use, Browserbase, Kernel, Oya and Steel each passed three checks on December 16, 2026. The test asks whether the same Playwright client can drive three common interactions in a remote browser.
+Anchor Browser, Browser Use, Browserbase, Kernel, Oya and Steel each passed three checks on December 20, 2026. The test asks whether the same Playwright client can drive three common interactions in a remote browser.
 
 | Check | Interaction | Hosts passing |
 | --- | --- | ---: |

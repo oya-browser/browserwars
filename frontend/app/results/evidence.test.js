@@ -3,35 +3,13 @@ import { expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { catalogue, RUNS } from "./index";
-import { completeAnchor, completeScript, evidenceDay, placementNote, verifiedAgentModel } from "./evidence";
+import { completeScript, evidenceDay, placementNote, verifiedAgentModel } from "./evidence";
 import script from "./script.json";
 import placements from "./placements.json";
 
-test("an Anchor supplement must account for every first run with the same tasks, model and budget", () => {
-  const primary = { runs: RUNS.native, tasks: [0, 5], rounds: 1, timeout_s: 120 };
-  const model = verifiedAgentModel(RUNS);
-  const source = { run: "20261218T000000000001Z", day: "2026-12-18", tasks: primary.tasks, interruption: null };
-  const sample = { ...primary, reference: primary.runs[0], sources: [source],
-    requested: model.requested, agent_models: { [model.requested]: 1 }, extraction_model: model.reported,
-    first: { passed: 1, misses: { timeout: 1 } }, replay: null };
-  expect(completeAnchor(sample, primary, model)).toEqual({ attempts: 2, complete: true });
-  expect(completeAnchor(sample, primary, null)).toBeNull();
-  const split = [{ ...source, tasks: [0] }, { ...source, tasks: [5], run: "20261218T000000000002Z" }];
-  expect(completeAnchor({ ...sample, sources: split }, primary, model)).toEqual({ attempts: 2, complete: true });
-  expect(completeAnchor({ ...sample, sources: [split[0]], first: { passed: 1, misses: {} } }, primary, model))
-    .toEqual({ attempts: 1, complete: false });
-  for (const change of [{ reference: "different" }, { tasks: [5, 5] }, { rounds: 2 }, { timeout_s: 90 },
-    { agent_models: {} }, { agent_models: { unknown: 1 } }, { requested: "other" }, { extraction_model: "other" },
-    { first: { passed: 1, misses: {} } }, { first: { passed: -1, misses: { timeout: 3 } } },
-    { replay: { passed: 0 } }, { sources: [{ ...source, day: "2026-12-16" }] }, { sources: [source, source] },
-    { sources: [split[0]] }, { sources: [split[0], { ...split[1], tasks: [0] }] }]) {
-    expect(completeAnchor({ ...sample, ...change }, primary, model)).toBeNull();
-  }
-});
-
 test("model attribution expires when either verified run changes or a new run joins the study", () => {
   expect(verifiedAgentModel(RUNS)).toEqual({ requested: "gemini-3.5-flash", reported: "gemini-3.6-flash" });
-  for (const name of ["native", "baseline", "rerun"]) {
+  for (const name of ["native", "baseline"]) {
     for (const sources of [[], ["different"], [...RUNS[name], "additional"]]) {
       expect(verifiedAgentModel({ ...RUNS, [name]: sources })).toBeNull();
     }
@@ -40,8 +18,7 @@ test("model attribution expires when either verified run changes or a new run jo
 
 test("each panel and interruption keeps its own UTC date", () => {
   for (const study of catalogue()) {
-    // Oya's later rerun is dated in the study's own words and in each of its dataset rows.
-    for (const run of study.runs.filter((id) => !RUNS.reruns.includes(id))) expect(study.day.replaceAll("-", "")).toBe(run.slice(0, 8));
+    for (const run of study.runs) expect(study.day.replaceAll("-", "")).toBe(run.slice(0, 8));
     for (const report of study.interrupted ?? []) expect(report.day.replaceAll("-", "")).toBe(report.source.slice(0, 8));
   }
   expect(evidenceDay("20270101T000000000001Z-infra")).toBe("2027-01-01");

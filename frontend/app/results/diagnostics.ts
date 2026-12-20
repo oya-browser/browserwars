@@ -7,7 +7,7 @@ import { evidenceDay, placementNote } from "./evidence";
 import type { Cell, Metric, Study } from "./types";
 
 /** Only aggregate fields from these reports are public. Attempts may carry private trace details. */
-export const ARCHIVE = { baseline: ["20261216T205846989134Z"], reuse: ["20261216T210806028489Z"] };
+export const ARCHIVE = { baseline: ["20261220T221634808526Z"], reuse: ["20261216T210806028489Z"] };
 const SPEED_DIGITS = 2;
 const ATTEMPTS_PER_BLOCK = 3;
 const SHARED_ATTEMPTS = 1;

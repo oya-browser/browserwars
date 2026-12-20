@@ -6,7 +6,7 @@ import { metadata } from "./layout";
 import { Chart } from "./view/Chart";
 import { Compare } from "./view/Compare";
 import { catalogue, RUNS, studies } from "./results";
-import anchorReport from "./results/anchor-native.json";
+import native from "./results/native.json";
 import pilots from "./results/anchor-automation.json";
 
 const html = renderToStaticMarkup(<Home />);
@@ -110,7 +110,7 @@ test("nothing on the page calls a winner or singles out a host", () => {
 test("the first run uses all 20 tasks and replay uses each host’s first-run passes", () => {
   const panel = section("native");
   const table = panel.split("<tbody>")[1].split("</tbody>")[0];
-  for (const grade of ["13/14 (92.9%)", "1/11 (9.1%)", "0/11 (0%)"]) {
+  for (const grade of ["11/12 (91.7%)", "6/9 (66.7%)", "0/9 (0%)"]) {
     expect(panel.split("</figure>")[1]).toContain(grade);
     expect(table).toContain(grade);
   }
@@ -128,11 +128,13 @@ test("the report uses plain punctuation in the browser title and table controls"
   expect([metadata.title, metadata.description, text].join(" ")).not.toMatch(/[\u2013\u2014]/);
 });
 
-test("the methodology separates the historical rerun from the current study", () => {
+test("the methodology says every study ran on one day from one declared runner", () => {
   expect(text).toContain("completed all 20 WebArena Verified 1.2.3 shopping_admin tasks in one run");
-  expect(text).toContain("earlier December 14 study stopped during task 183");
-  expect(text).toContain("replay count from 3 to 4 in that earlier study");
-  expect(nativeStudy.caveat).not.toContain("Task 183");
+  const method = section("method");
+  expect(method).toContain("ran on December 20, 2026 from one runner");
+  expect(method).toContain("<code>gcp-us-central1</code>");
+  expect(method).toContain("Oya’s cloud runs in the same Google Cloud region as this runner.");
+  expect(text).not.toMatch(/December 1[468]|run again by itself/);
 });
 
 test("the methodology separates the requested Gemini ID from the version reported by shared calls", () => {
@@ -140,11 +142,9 @@ test("the methodology separates the requested Gemini ID from the version reporte
   expect(method).toContain("Both agent studies requested <code>gemini-3.5-flash</code>");
   expect(method).toContain('href="https://aistudio.google.com/docs/changelog#10-08-2026"');
   expect(method).toContain("to <code>gemini-3.6-flash</code>");
-  expect(method).toContain("all 56 passing attempts");
+  expect(method).toContain("all 62 passing attempts");
   expect(method).toContain("only to the shared step that reads the final answer");
-  expect(method).toContain("for navigation in");
-  expect(method).toContain("Two startup requests failed before the agent reached the prepared page.");
-  for (const { run } of anchorReport.sources) expect(method).toContain(`bench/hosts/runs/${run}`);
+  expect(method).toContain(`None of Anchor’s ${native.native.anchor.first.passed} passing runs saved a workflow for replay.`);
 });
 
 test("a measured zero keeps an empty track; a host with no number gets words and no track", () => {
@@ -152,8 +152,8 @@ test("a measured zero keeps an empty track; a host with no number gets words and
   const chart = renderToStaticMarkup(<Chart metric={metric} hosts={nativeStudy.hosts} />);
   expect(chart.match(/class="bar/g)).toHaveLength(2);
   expect(chart.match(/class="track"/g)).toHaveLength(3);
-  expect(chart).toContain(">0/11 (0%)<");
-  expect(chart).toContain(`width:${13 / 14 * 100}%`);
+  expect(chart).toContain(">0/9 (0%)<");
+  expect(chart).toContain(`width:${11 / 12 * 100}%`);
   expect(chart).not.toContain("width:100%");
   expect(chart.match(/>Not offered</g)).toHaveLength(2);
   expect(chart).toContain("Higher is better");
@@ -213,14 +213,14 @@ test("unrun methods explain the protocol without empty scores or comparisons", (
 test("the native comparison and table keep standalone demonstrations outside N+1", () => {
   const pick = renderToStaticMarkup(<Compare metrics={nativeStudy.metrics} hosts={nativeStudy.hosts}
     pair={["anchor", "oya"]} pick={() => {}} />);
-  expect(pick).toContain(`<dt>First run passed</dt><dd>${anchorReport.first.passed}/20</dd>`);
+  expect(pick).toContain(`<dt>First run passed</dt><dd>${native.native.anchor.first.passed}/20</dd>`);
   expect(pick).toContain(nativeStudy.hosts.find((h) => h.slug === "oya").cells.firstPassed.text);
   const row = section("native").split("<tbody>")[1].split("Anchor Browser</th>")[1].split("</tr>")[0];
   for (const label of ["No workflow saved", "No paired replays for 9 passes", "No paired replays"]) {
     expect(pick).toContain(`<dd>${label}</dd>`);
     expect(row).toContain(`<td>${label}</td>`);
   }
-  expect(pick).toContain("<dt>N+1 replay pass rate</dt><dd>No paired replays for 9 passes</dd><dd>13/14 (92.9%)</dd>");
+  expect(pick).toContain("<dt>N+1 replay pass rate</dt><dd>No paired replays for 9 passes</dd><dd>11/12 (91.7%)</dd>");
   expect(pick).toContain("<dt>Replay misses</dt><dd>No paired replays</dd><dd>1</dd>");
   expect(row + pick).not.toMatch(/Pilot|15\.676 s|0\/9|Not measured/);
   expect(html).not.toContain("no integration for Anchor Browser");
@@ -232,12 +232,12 @@ test("Anchor has a first-run rank, no replay rank and independent same-script re
   expect(cards).toHaveLength(2);
   const [first, replay] = cards.map((card) => card.split('data-host="anchor"')[1].split("</li>")[0]);
   expect(first).toContain("Rank ");
-  expect(first).toContain(`>${anchorReport.first.passed}/20<`);
+  expect(first).toContain(`>${native.native.anchor.first.passed}/20<`);
   expect(replay).toContain('class="val none">No paired replays for 9 passes</span>');
   expect(cards[1]).toContain("verified zero model calls during navigation");
   expect(cards[1]).toContain("Gemini reads the answer afterward.");
   expect(replay).not.toMatch(/Rank |class="bar"/);
-  expect(section("method")).toContain("Anchor Browser ran the same tasks separately with");
+  expect(section("method")).toContain("Anchor Browser ran the same tasks in the same run with");
   expect(section("method")).toContain("saved a workflow for replay");
   const anchor = scriptStudy.hosts.find((h) => h.slug === "anchor");
   expect(anchor.cells.passed.text).toBe("6/6");
@@ -272,8 +272,8 @@ test("shared agent orders each card independently and shows all six 2,240-token 
   const panel = section("baseline");
   const card = (title) => panel.split(`<h3>${title}</h3>`)[1].split("</figure>")[0];
   expect(places(card("Startup"))[0]).toEqual(["1", "Browser Use"]);
-  expect(places(card("Completion"))[0]).toEqual(["1", "Oya"]);
-  expect(places(card("Output tokens"))[0]).toEqual(["1", "Oya"]);
+  expect(places(card("Completion"))[0]).toEqual(["1", "Kernel"]);
+  expect(places(card("Output tokens"))[0]).toEqual(["1", "Browser Use"]);
   expect(card("Input tokens").match(/>2,240</g)).toHaveLength(6);
   expect(places(card("Input tokens")).map(([rank]) => rank)).toEqual(["1", "1", "1", "1", "1", "1"]);
   expect(panel).not.toContain("No ranks.");

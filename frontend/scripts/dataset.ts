@@ -1,21 +1,15 @@
 // Export only fields already visible in the public report. No directory or environment discovery.
 import { mkdir, writeFile } from "node:fs/promises";
-import { anchorEvidence, catalogue, OYA_RERUN, ranked, RUNS, type HostRow, type Metric, type Study } from "../app/results";
+import { catalogue, ranked, type HostRow, type Metric, type Study } from "../app/results";
 import { HOME } from "../app/discovery";
 
 const OUTPUT = new URL("../../data/", import.meta.url);
 const MILLISECONDS_PER_SECOND = 1_000;
-const DATES = anchorEvidence.sources.map(source => source.day).sort();
 const INDENT = 2;
 const PUBLISHER = "Oya Browser publishes BrowserWars and is one of the hosts tested.";
 
-function dates(study: Study, host: HostRow) {
-  const anchor = study.id === "native" && host.slug === "anchor";
-  const rerun = host.slug === "oya" && study.runs.some((run) => RUNS.reruns.includes(run));
-  return {
-    observed_from: anchor ? DATES[0] : rerun ? OYA_RERUN.day : study.day,
-    observed_to: anchor ? DATES.at(-1) : rerun ? OYA_RERUN.day : study.day,
-  };
+function dates(study: Study) {
+  return { observed_from: study.day, observed_to: study.day };
 }
 
 function score(text: string) {
@@ -39,7 +33,7 @@ function observation(study: Study, host: HostRow, metric: Metric) {
 export function measurements(studies: Study[]) {
   return studies.flatMap(study => study.metrics.flatMap(metric =>
     ranked(metric.key, metric.direction, study.hosts).map(({ host, rank }) => ({
-      study: study.id, ...dates(study, host), host: host.name, metric: metric.key, label: metric.label,
+      study: study.id, ...dates(study), host: host.name, metric: metric.key, label: metric.label,
       ...observation(study, host, metric), direction: metric.direction, rank,
       source: `${HOME}#${study.id}`,
     }))));
@@ -95,7 +89,6 @@ export function publicFiles() {
     "measurements.csv": csv(studies),
     "studies.json": json({
       publisher: PUBLISHER, method: `${HOME}#method`, studies: studies.map(describe),
-      anchorFirstRuns: anchorEvidence.sources.map(({ run, day, tasks }) => ({ run, day, attempts: tasks.length })),
     }),
     "supplements.json": json({
       publisher: PUBLISHER, excludedFromRankings: true,

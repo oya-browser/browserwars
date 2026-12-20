@@ -21,11 +21,11 @@ configs:
 
 ## What is in the data
 
-- `measurements.csv` has 228 rows, one per study, host and metric, including gaps. These are summary cells. A row does not represent an individual trial.
+- `measurements.csv` has 222 rows, one per study, host and metric, including gaps. These are summary cells. A row does not represent an individual trial.
 - `studies.json` describes the metric definitions, limitations, study dates and public evidence identifiers.
 - `supplements.json` keeps the interrupted script observations and the separate Anchor automation experiment outside the rankings.
 
-The evidence covers December 16 and 18, 2026 for the main comparisons, and December 20, 2026 for Oya’s rows in every study except Shared agent, which come from reruns of Oya alone. Earlier supplemental observations have their own dates. No raw browser sessions, credentials, private traces or third-party task collections are included.
+Every study’s evidence is from December 20, 2026, run from one Google Cloud VM in us-central1. Earlier supplemental observations have their own dates. No raw browser sessions, credentials, private traces or third-party task collections are included.
 
 ## How to use the table
 

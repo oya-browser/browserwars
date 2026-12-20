@@ -5,7 +5,6 @@ import { join } from "node:path";
 import { catalogue, ranked } from "./index";
 import { measured } from "./infrastructure";
 import { plans } from "./plans";
-import { infraRerun, oyaInfra } from "./rerun";
 import { snapshots } from "./snapshots";
 
 const [id, original] = snapshots.compatibility;
@@ -19,23 +18,9 @@ for (const [study, [run, evidence]] of Object.entries(snapshots)) {
   test(`${study} retains one row per host and reports its source`, () => {
     const report = catalogue().find((s) => s.id === study);
     expect(report.status).toBe("Measured");
-    expect(report.runs).toEqual([run, infraRerun(study)[0]]);
-    expect(report.intro).toContain("Oya was run again by itself on December 20, 2026 on v1.0.398.");
+    expect(report.runs).toEqual([run]);
     expect(report.hosts.map((h) => h.slug)).toEqual(["anchor", "browser-use", "browserbase", "kernel", "oya", "steel"]);
     expect(report.hosts.every((h) => report.metrics.every((m) => h.cells[m.key]))).toBe(true);
-  });
-}
-
-for (const [run, evidence] of Object.entries(oyaInfra)) {
-  const path = join(import.meta.dir, "../../../bench/hosts/runs", run, "summary.json");
-  test.skipIf(!existsSync(path))(`Oya's ${evidence.plan.study} rerun matches the completed evidence file`, () => {
-    expect(evidence).toEqual(JSON.parse(readFileSync(path, "utf8")));
-  });
-  test(`Oya's ${evidence.plan.study} rerun supplies only Oya's row`, () => {
-    const report = catalogue().find((s) => s.id === evidence.plan.study);
-    expect(evidence.plan.providers).toEqual(["oya"]);
-    expect(report.runs).toContain(run);
-    expect(report.caveat).toContain("The other hosts’ results are from December 16, 2026.");
   });
 }
 

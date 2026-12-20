@@ -4,9 +4,9 @@
       "cleanup_failed": false,
       "metrics": {
         "download_intact": true,
-        "download_ms": 1168,
+        "download_ms": 281,
         "upload_intact": true,
-        "upload_ms": 1389
+        "upload_ms": 413
       },
       "outcome": "measured",
       "provider": "oya"
@@ -15,9 +15,9 @@
       "cleanup_failed": false,
       "metrics": {
         "download_intact": true,
-        "download_ms": 166,
+        "download_ms": 139,
         "upload_intact": true,
-        "upload_ms": 271
+        "upload_ms": 231
       },
       "outcome": "measured",
       "provider": "browser-use"
@@ -26,9 +26,9 @@
       "cleanup_failed": false,
       "metrics": {
         "download_intact": true,
-        "download_ms": 562,
+        "download_ms": 247,
         "upload_intact": true,
-        "upload_ms": 886
+        "upload_ms": 376
       },
       "outcome": "measured",
       "provider": "browserbase"
@@ -37,9 +37,9 @@
       "cleanup_failed": false,
       "metrics": {
         "download_intact": true,
-        "download_ms": 276,
+        "download_ms": 234,
         "upload_intact": true,
-        "upload_ms": 423
+        "upload_ms": 354
       },
       "outcome": "measured",
       "provider": "steel"
@@ -48,9 +48,9 @@
       "cleanup_failed": false,
       "metrics": {
         "download_intact": true,
-        "download_ms": 231,
+        "download_ms": 228,
         "upload_intact": true,
-        "upload_ms": 399
+        "upload_ms": 390
       },
       "outcome": "measured",
       "provider": "kernel"
@@ -59,9 +59,9 @@
       "cleanup_failed": false,
       "metrics": {
         "download_intact": true,
-        "download_ms": 138,
+        "download_ms": 145,
         "upload_intact": true,
-        "upload_ms": 239
+        "upload_ms": 245
       },
       "outcome": "measured",
       "provider": "anchor"

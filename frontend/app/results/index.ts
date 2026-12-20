@@ -1,7 +1,5 @@
 // Published studies, read from unchanged copies of their evidence summaries, as metrics per host.
 import native from "./native.json";
-import oyaRerun from "./oya-rerun.json";
-import anchor from "./anchor-native.json";
 import automation from "./anchor-automation.json";
 import { automationPilot } from "./automation";
 import { FULL_RATE, replayRate, type Replay } from "./replay";
@@ -14,32 +12,25 @@ import type { Cell, Entry, HostRow, Metric, Study } from "./types";
 
 import { alphabetical, coverHosts, NAMES } from "./hosts";
 import { diagnostics, ARCHIVE } from "./diagnostics";
-import { completeAnchor, completeScript, evidenceDay, placementNote, verifiedAgentModel } from "./evidence";
+import { completeScript, evidenceDay, verifiedAgentModel } from "./evidence";
 import { infrastructure } from "./snapshots";
-import { OYA_RELEASE, RERUN_IDS, SCRIPT_RERUN, oyaScript, rerunNote as dated } from "./rerun";
 export * from "./client";
 export { alphabetical, NAMES } from "./hosts";
 export { completeScript } from "./evidence";
-export { anchor as anchorEvidence };
-
-/** Only an explicit billing rejection supports attributing a startup failure to billing. */
-export function anchorInterruption({ outcome, task }: NonNullable<typeof anchor.sources[number]["interruption"]>) {
-  return outcome === "anchor_start_http_402"
-    ? `Billing blocked startup for task ${task}`
-    : `Startup failed for task ${task}`;
-}
-
 /**
  * Public summaries come from the listed folders under bench/hosts/runs.
  * The native aggregator retains every completed task without exposing private attempts.
  */
-export const RUNS = { ...ARCHIVE, native: native.runs, rerun: oyaRerun.runs, reruns: [...oyaRerun.runs, ...RERUN_IDS], scriptRerun: [SCRIPT_RERUN], script: ["20261216T200348532213Z"], interrupted: ["20261215T170233393763Z"], earlier: ["20261215T154043032167Z"] };
+export const RUNS = { ...ARCHIVE, native: native.runs, script: ["20261220T163843753520Z"], interrupted: ["20261215T170233393763Z"], earlier: ["20261215T154043032167Z"] };
+
+/** Where the runner sat, as its operator declared it. Timings include the distance from there to each host. */
+export const RUNNER = script.runner_region;
 
 /** Count graded passes across the two verified studies without exposing individual attempt records. */
 export function agentModelEvidence() {
   const model = verifiedAgentModel(RUNS);
   if (!model) return null;
-  const own = Object.values({ ...native.native, oya: oyaRerun.native.oya }).reduce((total, h) => total + h.first.passed + (h.replay.passed ?? 0), 0);
+  const own = Object.values(native.native).reduce((total, h) => total + h.first.passed + (h.replay.passed ?? 0), 0);
   const shared = Object.values(baseline.providers).reduce((total, h) => total + h.passed, 0);
   return { ...model, passed: own + shared };
 }
@@ -80,37 +71,11 @@ type ScriptHost = {
 };
 
 const anchorPilot = automationPilot(automation);
-/**
- * Oya's rows come from a later run of Oya alone, after a release that changed its results. The other hosts were
- * not run again, so the report says which day and release each side is from wherever the numbers appear.
- */
-export const OYA_RERUN = { run: oyaRerun.runs[0], day: oyaRerun.day, release: OYA_RELEASE };
-if (oyaRerun.runs.length !== 1 || oyaRerun.rounds !== native.rounds || oyaRerun.timeout_s !== native.timeout_s ||
-    oyaRerun.discarded.length || String(oyaRerun.tasks) !== String(native.tasks)) {
-  throw new Error("The Oya rerun must cover the same tasks, rounds and time limit as the original native study.");
-}
-const rerunNote = dated(OYA_RERUN.run, native.day, `, on the same ${native.tasks.length} tasks`);
-const hosts: Record<string, NativeHost> = {
-  ...native.native,
-  oya: oyaRerun.native.oya,
-  anchor: { mechanism: "No workflow saved", first: anchor.first, replay: anchor.replay },
-};
-const anchorSample = completeAnchor(anchor, native, verifiedAgentModel(RUNS));
-if (!anchorSample) throw new Error("Anchor first runs must match the original native study.");
-/** Only sessions that reached the agent contribute to the denominator and model disclosure. */
-export const anchorAttempts = anchorSample.attempts;
-const dates = new Set(anchor.sources.map((source) => source.day));
-const anchorDate = [...dates].map((day) =>
-  new Date(day).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })).join(" and ");
-const anchorNote = anchorSample.complete
-  ? `Anchor Browser ran separately on ${anchorDate} using the same ${TASKS} tasks.`
-  : `Anchor Browser ran separately on ${anchorDate}. It passed ${anchor.first.passed} of ${anchorAttempts} attempts. ` +
-    `${misses(anchor.first.misses)}. ${TASKS - anchorAttempts} tasks never started before the billing interruption.`;
-if (oyaScript.rounds !== script.rounds || oyaScript.providers.oya.passed !== script.rounds || oyaScript.errors.length) {
-  throw new Error("The Oya same-script rerun must pass the same number of rounds as the original study.");
-}
-const providers: Record<string, ScriptHost> = { ...script.providers, oya: oyaScript.providers.oya };
-const scriptNote = dated(SCRIPT_RERUN, evidenceDay(RUNS.script[0]), `, ${script.rounds} rounds of the same script`);
+// Perform Web Task keeps nothing to replay, and "Saves as" is about what a host keeps.
+const hosts: Record<string, NativeHost> = { ...native.native, anchor: { ...native.native.anchor, mechanism: "No workflow saved" } };
+/** First runs that passed on the one host that saves nothing to replay, for the methodology's sentence about it. */
+export const ANCHOR_PASSED = native.native.anchor.first.passed;
+const providers: Record<string, ScriptHost> = script.providers;
 
 /** A cell with no number: it never draws a bar and always sorts last. */
 const words = (text: string): Cell => ({ value: null, text });
@@ -176,8 +141,7 @@ function nativeRow(slug: string): HostRow {
   }
   return { slug, name, cells: {
     saves: words(mechanism.charAt(0).toUpperCase() + mechanism.slice(1)),
-    firstPassed: slug === "anchor" && anchorAttempts < TASKS
-      ? words(`${first.passed}/${anchorAttempts} · Unranked`) : passed(first.passed),
+    firstPassed: passed(first.passed),
     firstMisses: words(misses(first.misses)),
     firstTime: over(seconds(first.completion_ms), first.passed, NO_FIRST),
     firstTokens: over(tokens(first.input, first.output), first.passed, NO_FIRST),
@@ -235,19 +199,15 @@ export function studies(): Study[] {
     { id: "native", group: "Agent browsers", status: "Measured", day: NATIVE_DAY,
       label: "Own agents and replay", title: "Own agents and replay",
       caveat: "Diagnostic · One round per task. Provider regions are unverified." +
-        ` ${anchorNote}` +
-        " Those runs used Perform Web Task without workflow capture. No saved workflows were available for N+1." +
-        (native.discarded.length ? " Task 183 was rerun after an interruption." : "") +
-        ` ${rerunNote}` +
-        placementNote(OYA_RERUN.run, oyaRerun.native.oya.blocks + oyaRerun.native.oya.generated),
-      runs: [...RUNS.native, OYA_RERUN.run],
-      intro: `${TASKS} tasks, one round each, ${TIMEOUT_S} seconds per run. N+1 measures how often a first-run success repeats without an LLM navigating the browser. A model still reads the final answer. ${rerunNote}`,
+        " Anchor Browser used Perform Web Task without workflow capture. No saved workflows were available for N+1.",
+      runs: RUNS.native,
+      intro: `${TASKS} tasks, one round each, ${TIMEOUT_S} seconds per run. N+1 measures how often a first-run success repeats without an LLM navigating the browser. A model still reads the final answer.`,
       metrics: NATIVE_METRICS, hosts: alphabetical(Object.keys(hosts)).map(nativeRow), automation: anchorPilot },
     { id: "script", group: "Browser infrastructure", status: "Measured", day: evidenceDay(RUNS.script[0]),
       label: "Same script", title: "Same script",
-      caveat: "Diagnostic · Provider regions are unverified. Browser builds and starting states differ or are missing. The charts use only the complete six-host run. Anchor’s estimate includes $0.01 per session." +
-        ` ${scriptNote}` + placementNote(SCRIPT_RERUN, providers.oya.attempts), runs: [...RUNS.script, SCRIPT_RERUN],
-      intro: `No model. One checked-in Playwright script, run ${ROUNDS} times from the same runner over CDP on every host. Timings use the ${script.shared_rounds} rounds every host passed. ${scriptNote}`,
+      caveat: "Diagnostic · Provider regions are unverified. Browser builds and starting states differ or are missing. The charts use only the complete six-host run. Anchor’s estimate includes $0.01 per session.",
+      runs: RUNS.script,
+      intro: `No model. One checked-in Playwright script, run ${ROUNDS} times from the same runner over CDP on every host. Timings use the ${script.shared_rounds} rounds every host passed.`,
       metrics: SCRIPT_METRICS, interrupted: history, hosts: alphabetical(Object.keys(providers)).map((slug) => scriptRow(slug, providers[slug])) },
   ];
   return reports.map(coverHosts);

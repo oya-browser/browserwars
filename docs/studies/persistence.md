@@ -3,7 +3,7 @@
 
 [View results](https://browserwars.ai/#persistence) · [CSV](../../data/measurements.csv) · [Definitions](../../data/studies.json)
 
-All six hosts recovered both a cookie and a local storage entry after releasing and reopening a browser on December 16, 2026. That result depends on the ten-second interval between sessions.
+All six hosts recovered both a cookie and a local storage entry after releasing and reopening a browser on December 20, 2026. That result depends on the ten-second interval between sessions.
 
 ## The two-session test
 

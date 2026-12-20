@@ -203,9 +203,7 @@ The report prints one row per host and task:
 
 From `bench/hosts`, run `.venv/bin/python anchor_evidence.py runs/ORIGINAL runs/ANCHOR` with the two dated folders. The exporter checks the journals, task IDs, prompt hashes, settings, model reports and cleanup before printing an aggregate. A 120-second timeout counts as a miss. A cancelled request may return no navigation model information. Keep the original study and this supplement separate. Never copy raw responses or private session records to the site.
 
-The December 18 sample used three Anchor evidence folders. Browser creation failed before task 288. A second request, for task 291, returned HTTP 402. Neither reached the agent. The continuation covered only the four tasks the agent had never seen, in their original order. No completed attempt was repeated.
-
-To reproduce this aggregate, append the billing rejection and continuation folders to the command, in that order. Omitting the continuation gives the unranked prefix. The exporter rejects a partial continuation, any overlapping attempt or a startup failure that reached a browser. The original 20-task study keeps its own evidence and model counts.
+The published study ran Anchor Browser in the same run as the other hosts, so it uses no supplement.
 
 **Anchor Automation Tasks pilot**
 

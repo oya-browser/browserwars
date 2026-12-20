@@ -37,13 +37,13 @@ test("each of the eight studies links a technical article and covers all host an
 
 test("missing replays are distinct from measured zero and ties share a rank", () => {
   expect(row("native", "replayPassed", "Browser Use")).toMatchObject({
-    value: 0, numerator: "0", denominator: "11", rank: 3,
+    value: 0, numerator: "0", denominator: "9", rank: 3,
   });
   expect(row("native", "replayPassed", "Anchor Browser")).toMatchObject({
-    rank: null, value: null, observed_from: "2026-12-18", note: "No paired replays for 9 passes",
+    rank: null, value: null, observed_from: "2026-12-20", note: "No paired replays for 9 passes",
   });
   expect(row("native", "firstPassed", "Oya")).toMatchObject({ rank: 1, observed_from: "2026-12-20", observed_to: "2026-12-20" });
-  for (const host of ["Browser Use", "Browserbase"]) expect(row("native", "firstPassed", host).rank).toBe(2);
+  for (const host of ["Anchor Browser", "Browser Use", "Browserbase"]) expect(row("native", "firstPassed", host).rank).toBe(2);
   expect(row("concurrency", "time", "Oya").rank).toBeNull();
 });
 
@@ -56,9 +56,9 @@ test("answer timings stop before the grader runs", () => {
 });
 
 test("duration units and incomplete prices match the report", () => {
-  expect(row("script", "billed", "Oya")).toMatchObject({ unit: "seconds", value: 10.2, observed_from: "2026-12-20" });
-  expect(row("script", "firstPage", "Oya")).toMatchObject({ unit: "ms", value: 4925.5 });
-  expect(row("script", "firstPage", "Browserbase").observed_from).toBe("2026-12-16");
+  expect(row("script", "billed", "Oya")).toMatchObject({ unit: "seconds", value: 11.324, observed_from: "2026-12-20" });
+  expect(row("script", "firstPage", "Oya")).toMatchObject({ unit: "ms", value: 6022.5 });
+  expect(row("script", "firstPage", "Browserbase").observed_from).toBe("2026-12-20");
   expect(row("script", "cost", "Anchor Browser")).toMatchObject({ unit: "USD", partial: true });
 });
 

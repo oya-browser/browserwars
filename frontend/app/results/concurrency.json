@@ -1,10 +1,10 @@
 {
-  "20261216T201229390745Z-infra": {
+  "20261220T223326053367Z-infra": {
     "attempts": [
       {
         "cleanup_failed": false,
         "metrics": {
-          "all_ready_ms": 6214,
+          "all_ready_ms": 3645,
           "ready": 2,
           "requested": 2
         },
@@ -26,12 +26,12 @@
       "study": "concurrency"
     }
   },
-  "20261216T201348218778Z-infra": {
+  "20261220T223334079671Z-infra": {
     "attempts": [
       {
         "cleanup_failed": false,
         "metrics": {
-          "all_ready_ms": 912,
+          "all_ready_ms": 872,
           "ready": 2,
           "requested": 2
         },
@@ -53,12 +53,12 @@
       "study": "concurrency"
     }
   },
-  "20261216T201351197110Z-infra": {
+  "20261220T223337571122Z-infra": {
     "attempts": [
       {
         "cleanup_failed": false,
         "metrics": {
-          "all_ready_ms": 1754,
+          "all_ready_ms": 953,
           "ready": 2,
           "requested": 2
         },
@@ -80,12 +80,12 @@
       "study": "concurrency"
     }
   },
-  "20261216T201355256792Z-infra": {
+  "20261220T223341176525Z-infra": {
     "attempts": [
       {
         "cleanup_failed": false,
         "metrics": {
-          "all_ready_ms": 1859,
+          "all_ready_ms": 1783,
           "ready": 2,
           "requested": 2
         },
@@ -107,12 +107,12 @@
       "study": "concurrency"
     }
   },
-  "20261216T201359505137Z-infra": {
+  "20261220T223345836075Z-infra": {
     "attempts": [
       {
         "cleanup_failed": false,
         "metrics": {
-          "all_ready_ms": 1400,
+          "all_ready_ms": 1214,
           "ready": 2,
           "requested": 2
         },
@@ -134,12 +134,12 @@
       "study": "concurrency"
     }
   },
-  "20261216T201403072941Z-infra": {
+  "20261220T223349760783Z-infra": {
     "attempts": [
       {
         "cleanup_failed": false,
         "metrics": {
-          "all_ready_ms": 1737,
+          "all_ready_ms": 2030,
           "ready": 2,
           "requested": 2
         },

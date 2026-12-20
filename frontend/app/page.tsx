@@ -2,7 +2,7 @@
 import { Theme } from "./Theme";
 import { GitHubMark, Icon } from "./Icons";
 import { reportJson } from "./discovery";
-import { OYA_RERUN, TASKS, TIMEOUT_S, agentModelEvidence, anchorAttempts, anchorEvidence, anchorInterruption, catalogue, type Entry } from "./results";
+import { ANCHOR_PASSED, RUNNER, TASKS, TIMEOUT_S, agentModelEvidence, catalogue, type Entry } from "./results";
 import { Results } from "./view";
 
 const REPOSITORY = "https://github.com/oya-browser/browserwars";
@@ -29,11 +29,6 @@ function Measured({ entries }: { entries: Entry[] }) {
     {entries.filter((s) => s.status === "Measured").map((s) => <div key={s.id} className="evidence">
       <h4>{s.label}</h4>
       <p>Evidence:{s.runs.map((run) => <span key={run}> <code>bench/hosts/runs/{run}</code></span>)}</p>
-      {s.id === "native" && anchorEvidence.sources.map(({ run, day, tasks, interruption }) =>
-        <p key={run}>Anchor Browser · {day} · {tasks.length} first runs
-          {interruption && ` · ${anchorInterruption(interruption)}`}{" "}
-          <code>bench/hosts/runs/{run}</code>
-        </p>)}
       {s.automation?.trials.map(({ route, day, source }) =>
         <p key={source}>Anchor Automation Tasks · {route} · {day} <code>bench/hosts/runs/{source}</code></p>)}
       <dl className="defs">{s.metrics.map((m) => <div key={m.key}><dt>{m.label}</dt><dd>{m.define}</dd></div>)}</dl>
@@ -51,22 +46,21 @@ function Method({ entries }: { entries: Entry[] }) {
       <p>Shared agent uses one agent across hosts.</p>
       {model && <p>Both agent studies requested <code>{model.requested}</code>.{" "}
         <a href="https://aistudio.google.com/docs/changelog#10-08-2026">Google automatically routes these requests</a> to <code>{model.reported}</code>.
-        In the original December 16 studies and Oya’s December 20 rerun, the Gemini API reported that version for all {model.passed} passing attempts.
-        In Own agents and replay, the version applies only to the shared step that reads the final answer.
-        Navigation models are reported separately where available.</p>}
+        In these studies, the Gemini API reported that version for all {model.passed} passing attempts.
+        In Own agents and replay, the version applies only to the shared step that reads the final answer.</p>}
       <p>Same script measures handover, first page, script execution, command latency and estimated cost without a model.</p>
     </div>
+    <div><h3>Where and when the studies ran</h3>
+      <p>Every study on this page ran on December 20, 2026 from one runner: a Google Cloud <code>e2-standard-4</code> VM
+        running Ubuntu 24.04 in <code>us-central1</code>, recorded in the Same script evidence as <code>{RUNNER}</code>. Results from
+        earlier days and from other runners were removed, so every row in a study shares the same day, runner and schedule.</p>
+      <p>Oya’s cloud runs in the same Google Cloud region as this runner. The other hosts’ regions are not verified,
+        so the timings may favor hosts closer to it. <code>bench/hosts/SETUP.md</code> describes how to start the same runner.</p>
+    </div>
     <div><h3>How Own agents and replay was run</h3>
-      <p>The December 16 study completed all {TASKS} WebArena Verified 1.2.3 shopping_admin tasks in one run. Each attempt got a
-        fresh signed-in session, {TIMEOUT_S} seconds and the official grader. Browser Use was also told to use its extract action.
-        First-run scores use all {TASKS} tasks.</p>
-      <p>Oya’s results in this study are from a later run. After Oya {OYA_RERUN.release} changed how it saves and replays
-        playbooks, Oya was run again by itself on December 20 with the same tasks, time limit and grader. The other
-        hosts were not run again, so their results are still from December 16. Oya’s December 16 results were 10 of 20
-        first runs and 6 of 10 replays.</p>
-      <p>Oya’s rows in Same script, Controlled compatibility, Session persistence, File transfer, Idle resume and
-        Concurrency are also from runs of Oya alone on December 20 on {OYA_RERUN.release}, under each study’s own
-        protocol. Shared agent was not run again, because that study needs at least two hosts in one run.</p>
+      <p>The December 20 study completed all {TASKS} WebArena Verified 1.2.3 shopping_admin tasks in one run, with all six hosts
+        in the same schedule. Each attempt got a fresh signed-in session, {TIMEOUT_S} seconds and the official grader.
+        Browser Use was also told to use its extract action. First-run scores use all {TASKS} tasks.</p>
       <p>For N+1, the denominator is that host’s first-run passes. Each pass gets one chance to repeat the same task
         in a fresh signed-in session. Only a saved workflow that passes the grader with zero navigation model calls counts.
         Failed first runs never count as replay misses. Hosts without paired replays receive no rank.</p>
@@ -75,20 +69,13 @@ function Method({ entries }: { entries: Entry[] }) {
         a cache hit with zero input and output tokens.</p>
       <p>After browser navigation ends, Gemini reads the final page for the grader. Its call is excluded from the
         navigation count and included in the time. These results do not establish that the entire process ran without a model.</p>
-      <p>Anchor Browser ran the same tasks separately with <a href="https://docs.anchorbrowser.io/agentic-browser-control/ai-task-completion">Perform Web Task</a>.
-        {Object.entries(anchorEvidence.agent_models).map(([model, count]) =>
-          <span key={model}> Anchor reported <code>{model}</code> for navigation in {count} of {anchorAttempts} attempts.</span>)}{" "}
-        The shared answer reader reported <code>{anchorEvidence.extraction_model}</code> for all {anchorEvidence.first.passed} passes.
-        Two startup requests failed before the agent reached the prepared page. We excluded both from scoring.
-        None of Anchor’s {anchorEvidence.first.passed} passing runs saved a workflow for replay.</p>
+      <p>Anchor Browser ran the same tasks in the same run with <a href="https://docs.anchorbrowser.io/agentic-browser-control/ai-task-completion">Perform Web Task</a>.
+        None of Anchor’s {ANCHOR_PASSED} passing runs saved a workflow for replay.</p>
       <p>For task 344 we separately tested conversion of a finished session and an <a href="https://docs.anchorbrowser.io/advanced/demonstrations-api">agent-recorded demonstration</a>.
         Generation time includes submission and workflow checks. First run and replay times include the shared answer reader.
         We replayed the saved version once with <a href="https://docs.anchorbrowser.io/advanced/self-healing#turning-ai-fallback-off">AI fallback off</a> in a fresh signed-in browser.
         The <a href="https://docs.anchorbrowser.io/api-reference/browser-sessions/get-browser-session">session</a> reported zero agent steps.
         The <a href="https://docs.anchorbrowser.io/api-reference/tasks/get-task-run-status">run status</a> did not report navigation model calls.</p>
-      <p>The earlier December 14 study stopped during task 183. It discarded the partial results for every host and reran the
-        whole task with the same settings. That changed Browserbase&apos;s replay count from 3 to 4 in that earlier study.
-        Those earlier attempts are excluded from the current results.</p>
     </div>
     <Measured entries={entries} />
     <div><h3>What this cannot show</h3>

@@ -9,6 +9,7 @@ This guide describes every setup option for the BrowserWars benchmark. For the s
 - [Configuring credentials](#configuring-credentials)
 - [Choosing a test site](#choosing-a-test-site)
 - [Setting the time zone and Region](#setting-the-time-zone-and-region)
+- [Running from a cloud VM](#running-from-a-cloud-vm)
 - [Installing the optional integrations](#installing-the-optional-integrations)
 - [Running the unit tests](#running-the-unit-tests)
 - [Cleaning up](#cleaning-up)
@@ -141,6 +142,22 @@ For each attempt the hook receives a bearer-authenticated POST with `{"image":"s
 **Region.** Region is optional. Where a browser is hosted depends on your provider account settings. The runner records unknown placement as diagnostic and still saves the measurements. If you independently confirm the same Region for every provider, add `BENCH_REGION=us-east`, substituting your verified value. This records your declaration. It cannot set or verify where a provider places a browser.
 
 **Runner location.** The same-script study prints where the runner sits, because its round-trip and script times depend mostly on that distance. Set `BENCH_RUNNER_REGION` to a short label of lowercase letters, digits and hyphens, for example `us-east`. The value is stored in the plan in plain text and printed as declared, not verified.
+
+## Running from a cloud VM
+
+The published results were run from a cloud VM, so that a home network and a laptop add nothing to the timings. Anyone can start the same runner.
+
+**To start the runner used for the published results**
+
+1. Create a Google Cloud `e2-standard-4` VM with Ubuntu 24.04 and a 40 GB disk in `us-central1`.
+2. Install git, curl, make, `libatomic1` (Playwright's driver needs it), [uv](https://docs.astral.sh/uv/) and Node.js 24.
+3. Copy the repository to the VM, then follow [Installing the benchmark](#installing-the-benchmark) and [Installing the optional integrations](#installing-the-optional-integrations).
+4. Copy your `.env` over SSH, set its permissions to owner-only and add `BENCH_RUNNER_REGION=gcp-us-central1`.
+5. Run each study inside `tmux`, so that a dropped connection does not stop it.
+6. Copy `bench/hosts/runs` back, then delete the VM. Deleting it removes the copy of your keys.
+
+> **Note**
+> Oya's cloud runs in `us-central1`. A runner there may favor Oya's timings over hosts whose browsers run elsewhere. Choose another Region to test that, and keep the results from each Region separate.
 
 ## Installing the optional integrations
 
