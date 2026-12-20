@@ -4,15 +4,9 @@
   display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap;
 }
 .study-heading + p { max-width: 100%; margin-top: -.5rem; text-wrap: pretty }
-.dateline, .notice, .provenance, .chart figcaption, .chart .head span { color: var(--quiet); font-size: var(--small) }
+.dateline, .chart figcaption, .chart .head span { color: var(--quiet); font-size: var(--small) }
 .dateline { gap: .375rem .75rem; justify-content: start; font-variant-numeric: tabular-nums }
 .dateline span { border-left: 1px solid var(--line); padding-left: .75rem }
-.notice { display: flex; align-items: baseline; gap: .625rem; margin-top: -.375rem }
-.notice > span { text-wrap: pretty }
-.notice::before {
-  content: "i" / ""; display: inline-grid; place-items: center; flex: none; width: 1rem; height: 1rem;
-  border: 1.5px solid var(--control); border-radius: 50%; font-size: .75rem; line-height: 1; font-weight: 600;
-}
 .checks { margin-top: .875rem }
 .checks ol { margin: .75rem 0 0; color: var(--quiet); padding-left: 1.5rem }
 .checks li + li { margin-top: .25rem }
@@ -91,7 +85,6 @@ th .mark, dd .mark { margin: -.125rem .625rem 0 0 }
   border-top: 1px solid var(--line); padding: .875rem var(--inset);
   line-height: 1.5; text-wrap: pretty; flex: 1;
 }
-.study .provenance { margin-top: -.25rem; max-width: none }
 
 .compare {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem;

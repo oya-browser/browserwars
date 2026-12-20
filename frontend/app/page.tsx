@@ -85,9 +85,12 @@ function Method({ entries }: { entries: Entry[] }) {
     </div>
     <Measured entries={entries} />
     <div><h3>What this cannot show</h3>
+      <p>Built by Oya Browser, one of the hosts tested.</p>
       <p>Provider regions are not verified, so timings mix each host&apos;s speed with its distance from the runner and the test site.
-        The ranks compare these measurements only. Own agents and replay used one round per task,
+        Ranks describe this run. Ties share a rank. Own agents and replay used one round per task,
         so a few tasks either way may be chance.
+        Controlled compatibility, Session persistence, File transfer and Idle resume observed each host once, with no retries.
+        Account tiers are undisclosed in Concurrency, and browser builds and starting states differ or are missing in Shared agent and Same script.
         In Own agents and replay, median times and tokens cover only the runs that passed, which are different tasks for each host, so they are not
         like-for-like and are not charted. Costs are estimates at public list rates, not invoices.
         &quot;Not measured&quot; means a host was outside that run or we could not verify a metric. &quot;Not offered&quot; reflects vendor docs read on 2026-12-13 and may change.</p>
@@ -96,7 +99,7 @@ function Method({ entries }: { entries: Entry[] }) {
   </section>;
 }
 
-/** Results first, ranked per metric, with the caveat above them; the page states ranks and leaves the conclusion to the reader. */
+/** Results first, ranked per metric, with their limits stated once in the methodology; the page states ranks and leaves the conclusion to the reader. */
 export default function Home() {
   const entries = catalogue();
   const measured = entries.filter((s) => s.status === "Measured").length;

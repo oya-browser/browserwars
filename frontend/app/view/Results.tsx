@@ -18,8 +18,6 @@ function Measurements({ study }: { study: Study }) {
   const sortLabel = study.metrics.find((m) => m.key === s.sort?.key)?.label;
   return <>
     <div className="cards">{s.charted.map((m) => <Chart key={m.key} metric={m} hosts={study.hosts} />)}</div>
-    <p className="provenance">{s.charted.some((m) => m.direction !== "none")
-      ? "Ranks describe this run. Ties share a rank." : "These samples have no common basis for ranking."} The table starts in alphabetical order.</p>
     <Compare metrics={study.metrics} hosts={study.hosts} pair={s.pair} pick={s.pick} />
     <div className="table-heading">
       <h3>All numbers</h3>
@@ -96,7 +94,6 @@ function StudySection({ study }: { study: Entry }) {
     </div>
     <p>{study.intro}</p>
     {study.status === "Measured" ? <>
-      <div role="note" className="notice"><span>{study.caveat} Built by Oya Browser, one of the hosts tested.</span></div>
       <Measurements study={study} />
       <SupportingEvidence study={study} />
     </> : <div className="panel protocol">

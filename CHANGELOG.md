@@ -1,6 +1,7 @@
 <!-- Product changes and the reason for each release. -->
 # Unreleased
 
+- Removed the caveat notice and the repeated ranking line from every study so the charts follow the introduction. The publisher disclosure and the shared study limits now appear once in the methodology, and the text exports and dataset keep each study’s caveat.
 - Linked the report header and footer to the public GitHub repository so readers can inspect the benchmark code and data.
 - Added a one-command local report, contribution and security guides, eight study articles and a reproducible CSV and JSON export.
 - Restricted production deployments to pushes to the upstream main branch.

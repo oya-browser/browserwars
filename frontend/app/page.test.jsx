@@ -1,4 +1,4 @@
-// Verify the first response carries the results with their caveats, works before hydration, and ranks hosts only by a metric's own numbers.
+// Verify the first response carries the results, states their limits once in the methodology, works before hydration, and ranks hosts only by a metric's own numbers.
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import Home from "./page";
@@ -64,7 +64,7 @@ test("all studies and methodology are readable without hydration or opening a di
     if (study.status === "Measured") {
       expect(report).toContain("<table>");
       expect(report).toContain("Compare two hosts");
-      expect(report).toContain("Built by Oya Browser, one of the hosts tested.");
+      for (const gone of ['role="note"', "Diagnostic ·", 'class="provenance"']) expect(report).not.toContain(gone);
       for (const run of study.runs) expect(section("method")).toContain(`bench/hosts/runs/${run}`);
     }
     if (study.checks) expect(report.indexOf("Test method")).toBeGreaterThan(report.lastIndexOf("</table>"));
@@ -72,12 +72,23 @@ test("all studies and methodology are readable without hydration or opening a di
   expect(section("method")).toContain("What this cannot show");
 });
 
-test("the current script rankings follow the caveat and the full table precedes historical attempts", () => {
+test("the publisher disclosure appears once, in the methodology", () => {
+  expect(section("method")).toContain("<p>Built by Oya Browser, one of the hosts tested.</p>");
+  expect(html.split("one of the hosts tested")).toHaveLength(2);
+});
+
+test("ranks and their limits are stated once, in the methodology", () => {
+  for (const limit of ["Ranks describe this run. Ties share a rank.", "Account tiers are undisclosed", "with no retries"]) {
+    expect(section("method")).toContain(limit);
+  }
+  expect(text.match(/Ranks describe this run/g)).toHaveLength(1);
+});
+
+test("the current script rankings and the full table precede historical attempts", () => {
   const report = section("script");
   const first = report.indexOf("<figure");
   const past = report.indexOf('class="panel interruption"');
-  expect(report.indexOf('role="note"')).toBeGreaterThan(-1);
-  expect(first).toBeGreaterThan(report.indexOf('role="note"'));
+  expect(first).toBeGreaterThan(-1);
   expect(past).toBeGreaterThan(report.lastIndexOf("</figure>"));
   expect(report.indexOf("</table>")).toBeGreaterThan(first);
   expect(past).toBeGreaterThan(report.indexOf("</table>"));
@@ -115,7 +126,6 @@ test("the first run uses all 20 tasks and replay uses each host’s first-run pa
 test("the report uses plain punctuation in the browser title and table controls", () => {
   expect(metadata.title).toBe("BrowserWars | Agent browser and infrastructure benchmarks");
   expect([metadata.title, metadata.description, text].join(" ")).not.toMatch(/[\u2013\u2014]/);
-  expect(text).toContain("The table starts in alphabetical order.");
 });
 
 test("the methodology separates the historical rerun from the current study", () => {
@@ -227,9 +237,8 @@ test("Anchor has a first-run rank, no replay rank and independent same-script re
   expect(cards[1]).toContain("verified zero model calls during navigation");
   expect(cards[1]).toContain("Gemini reads the answer afterward.");
   expect(replay).not.toMatch(/Rank |class="bar"/);
-  const note = section("native").split("<figure")[0];
-  expect(note).toContain("Anchor Browser ran separately on December 18, 2026 using the same 20 tasks.");
-  expect(note).toContain("Those runs used Perform Web Task without workflow capture.");
+  expect(section("method")).toContain("Anchor Browser ran the same tasks separately with");
+  expect(section("method")).toContain("saved a workflow for replay");
   const anchor = scriptStudy.hosts.find((h) => h.slug === "anchor");
   expect(anchor.cells.passed.text).toBe("6/6");
   expect(section("script")).toContain(anchor.cells.handover.text);
