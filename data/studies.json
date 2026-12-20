@@ -7,7 +7,7 @@
       "title": "Own agents and replay",
       "group": "Agent browsers",
       "day": "2026-12-16",
-      "method": "20 tasks, one round each, 120 seconds per run. N+1 measures how often a first-run success repeats without an LLM navigating the browser. Oya was run again by itself on December 20, 2026 on v1.0.398, on the same 20 tasks. The other hosts’ results are from December 16, 2026.",
+      "method": "20 tasks, one round each, 120 seconds per run. N+1 measures how often a first-run success repeats without an LLM navigating the browser. A model still reads the final answer. Oya was run again by itself on December 20, 2026 on v1.0.398, on the same 20 tasks. The other hosts’ results are from December 16, 2026.",
       "limitations": "Diagnostic · One round per task. Provider regions are unverified. Anchor Browser ran separately on December 18, 2026 using the same 20 tasks. Those runs used Perform Web Task without workflow capture. No saved workflows were available for N+1. Oya was run again by itself on December 20, 2026 on v1.0.398, on the same 20 tasks. The other hosts’ results are from December 16, 2026.",
       "runs": [
         "20261216T230610083662Z",
@@ -85,7 +85,7 @@
       "title": "Shared agent",
       "group": "Agent browsers",
       "day": "2026-12-16",
-      "method": "One agent attempted WebArena task 41 once per host. 6 of 6 attempts passed. Timings cover only rounds every host passed.",
+      "method": "One agent attempted WebArena task 41 once per host. 6 of 6 attempts passed. Timings cover only rounds every host passed. Input tokens match on every host because the agent made one model call with the same prompt and page.",
       "limitations": "Diagnostic · Provider regions are unverified. Browser builds and starting states differ or are missing. Oya v1.0.385 starts · 1 warm · 0 Daytona · 0 unverified.",
       "runs": [
         "20261216T205846989134Z"
@@ -407,13 +407,6 @@
           "define": "Elapsed time until both sessions were ready. Only shown for two successes.",
           "direction": "none",
           "unit": "ms"
-        },
-        {
-          "key": "plan",
-          "label": "Plan",
-          "define": "Account tier at the time of the run. Undisclosed tiers cannot be compared.",
-          "direction": "none",
-          "unit": ""
         }
       ]
     }

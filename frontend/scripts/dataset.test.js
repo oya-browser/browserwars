@@ -18,7 +18,7 @@ test("the checked-in CSV and JSON are byte-for-byte reproducible", () => {
 test("each of the eight studies links a technical article and covers all host and metric pairs", () => {
   const guide = read("README.md");
   expect(studies).toHaveLength(8);
-  expect(rows).toHaveLength(228);
+  expect(rows).toHaveLength(222);
   for (const study of studies) {
     const path = `docs/studies/${study.id}.md`;
     const article = read(path);

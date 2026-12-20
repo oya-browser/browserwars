@@ -11,8 +11,6 @@ const metrics: Metric[] = [
     define: "How many of the two concurrent sessions became ready." },
   { key: "time", label: "Both ready", unit: "ms", direction: "none", chart: false,
     define: "Elapsed time until both sessions were ready. Only shown for two successes." },
-  { key: "plan", label: "Plan", unit: "", direction: "none", chart: false,
-    define: "Account tier at the time of the run. Undisclosed tiers cannot be compared." },
 ];
 
 function valid({ plan, attempts, complete }: Evidence) {
@@ -26,7 +24,7 @@ function valid({ plan, attempts, complete }: Evidence) {
   return requested === SESSIONS && typeof ready === "number" && Number.isInteger(ready) && ready >= 0 && ready <= SESSIONS;
 }
 
-function row({ attempts, plan }: Evidence) {
+function row({ attempts }: Evidence) {
   const [a] = attempts;
   const ready = a.metrics?.ready;
   const ms = a.metrics?.all_ready_ms;
@@ -36,7 +34,7 @@ function row({ attempts, plan }: Evidence) {
   const words = (text: string): Cell => ({ text, value: null });
   return { slug: a.provider, name: NAMES[a.provider], cells: {
     ready: { value, text: value === null ? missing : `${value}/${SESSIONS}` },
-    time: words(value === null ? missing : time), plan: words(plan.plan_label ?? "Undisclosed"),
+    time: words(value === null ? missing : time),
   } };
 }
 

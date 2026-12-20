@@ -241,7 +241,7 @@ export function studies(): Study[] {
         ` ${rerunNote}` +
         placementNote(OYA_RERUN.run, oyaRerun.native.oya.blocks + oyaRerun.native.oya.generated),
       runs: [...RUNS.native, OYA_RERUN.run],
-      intro: `${TASKS} tasks, one round each, ${TIMEOUT_S} seconds per run. N+1 measures how often a first-run success repeats without an LLM navigating the browser. ${rerunNote}`,
+      intro: `${TASKS} tasks, one round each, ${TIMEOUT_S} seconds per run. N+1 measures how often a first-run success repeats without an LLM navigating the browser. A model still reads the final answer. ${rerunNote}`,
       metrics: NATIVE_METRICS, hosts: alphabetical(Object.keys(hosts)).map(nativeRow), automation: anchorPilot },
     { id: "script", group: "Browser infrastructure", status: "Measured", day: evidenceDay(RUNS.script[0]),
       label: "Same script", title: "Same script",

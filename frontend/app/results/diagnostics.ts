@@ -36,7 +36,7 @@ function shared({ providers, exclusions }: typeof baseline): Study {
   return {
     id: "baseline", group: "Agent browsers", status: "Measured", day: evidenceDay(ARCHIVE.baseline[0]), label: "Shared agent",
     title: "Shared agent", runs: ARCHIVE.baseline,
-    intro: `One agent attempted WebArena task 41 once per host. ${passed} of ${attempts} attempts passed. Timings cover only rounds every host passed.`,
+    intro: `One agent attempted WebArena task 41 once per host. ${passed} of ${attempts} attempts passed. Timings cover only rounds every host passed. Input tokens match on every host because the agent made one model call with the same prompt and page.`,
     caveat: "Diagnostic · Provider regions are unverified. Browser builds and starting states differ or are missing." +
       placementNote(ARCHIVE.baseline[0], providers.oya.attempts),
     metrics: [

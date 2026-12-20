@@ -221,9 +221,3 @@ concurrency,2026-12-16,2026-12-16,Browserbase,time,Both ready,"1,754 ms",,ms,,,f
 concurrency,2026-12-16,2026-12-16,Kernel,time,Both ready,"1,400 ms",,ms,,,false,"1,400 ms",none,,https://browserwars.ai/#concurrency
 concurrency,2026-12-20,2026-12-20,Oya,time,Both ready,"3,156 ms",,ms,,,false,"3,156 ms",none,,https://browserwars.ai/#concurrency
 concurrency,2026-12-16,2026-12-16,Steel,time,Both ready,"1,859 ms",,ms,,,false,"1,859 ms",none,,https://browserwars.ai/#concurrency
-concurrency,2026-12-16,2026-12-16,Anchor Browser,plan,Plan,Undisclosed,,,,,false,Undisclosed,none,,https://browserwars.ai/#concurrency
-concurrency,2026-12-16,2026-12-16,Browser Use,plan,Plan,Undisclosed,,,,,false,Undisclosed,none,,https://browserwars.ai/#concurrency
-concurrency,2026-12-16,2026-12-16,Browserbase,plan,Plan,Undisclosed,,,,,false,Undisclosed,none,,https://browserwars.ai/#concurrency
-concurrency,2026-12-16,2026-12-16,Kernel,plan,Plan,Undisclosed,,,,,false,Undisclosed,none,,https://browserwars.ai/#concurrency
-concurrency,2026-12-20,2026-12-20,Oya,plan,Plan,Undisclosed,,,,,false,Undisclosed,none,,https://browserwars.ai/#concurrency
-concurrency,2026-12-16,2026-12-16,Steel,plan,Plan,Undisclosed,,,,,false,Undisclosed,none,,https://browserwars.ai/#concurrency

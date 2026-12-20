@@ -22,7 +22,7 @@ test("only ready counts have ranks across separate account runs", () => {
   expect(report.caveat).toContain("Account tiers are undisclosed.");
   expect(report.hosts.map((h) => h.slug)).toEqual(["anchor", "browser-use", "browserbase", "kernel", "oya", "steel"]);
   for (const { cells } of report.hosts) {
-    expect(cells.plan.text).toBe("Undisclosed");
+    expect(cells.plan).toBeUndefined();
     expect(cells.ready.text).toBe("2/2");
   }
 });

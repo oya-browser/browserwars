@@ -1,6 +1,7 @@
 <!-- Product changes and the reason for each release. -->
 # Unreleased
 
+- Own agents and replay now says in its introduction that a model still reads the final answer after a replay. Shared agent explains why every host shows the same input token count. Concurrency no longer has a Plan column, which read “Undisclosed” for every host; the study’s limits still say account tiers are undisclosed.
 - Replaced Oya’s rows in Same script, Controlled compatibility, Session persistence, File transfer, Idle resume and Concurrency with reruns of Oya alone on December 20, 2026 on v1.0.398. The other hosts keep their December 16 results, and each study states both dates. Shared agent is unchanged because its runner needs at least two hosts.
 - Replaced Oya’s results in Own agents and replay with a rerun of Oya alone on December 20, 2026 on v1.0.398: 14 of 20 first runs and 13 of 14 replays, from 10 of 20 and 6 of 10. The other hosts were not run again and keep their December 16 results. The study introduction, the methodology, the dataset rows and the study article state both dates.
 - Removed the caveat notice and the repeated ranking line from every study so the charts follow the introduction. The publisher disclosure and the shared study limits now appear once in the methodology, and the text exports and dataset keep each study’s caveat.
